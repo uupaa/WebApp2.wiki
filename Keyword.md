@@ -4,11 +4,22 @@
 
 ## HTTP/2
 
-新しいHTTPの仕様です。接続を維持したまま連続でデータを送受信できます。速くて無駄がないという特徴があります。
+新しいHTTPの仕様です。接続を維持したまま連続でデータを送受信できます。
+ヘッダが圧縮され、余計なCookieを送らない、再接続の手間がないといった特徴があり、通信周りが最適化されます。
 
 ## ESModules
 
 ES6 で追加された仕様です。import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
+
+[各ブラウザの実装状況](https://jakearchibald.com/2017/es-modules-in-browsers/)は以下のようになります。
+
+| Browser | Version | Shipped   | State        |
+|--------|----|-------|--------------|
+| Chrome | 60 | 2017/05 | experimental |
+| Chrome for Android | 60 | 2017/05 | experimental |
+| Mac Safari | 10.2 | 2017/01 [TechPreview 21](https://developer.apple.com/safari/technology-preview/release-notes/#r21) | experimental |
+| Mobile Safari |  |  |  |
+| Firefox | 54 | 2017/06 | experimental |
 
 ## transpile
 
