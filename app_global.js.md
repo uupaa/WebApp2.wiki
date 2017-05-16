@@ -44,16 +44,19 @@ Appの起動直後に app_global.flags.set(...) を行い設定を行います�
 | **verbose**:UINT8 = 0 | VERBOSE モードにする場合に 1 以上の値にします |
 
 - app_global.flags.debug
+  - 0 = リリースモード
   - 1 = 通常のデバッグモード
   - 2 = 詳細なデバッグモード
 
 - app_global.flags.verify
+  - 0 = 型や値のチェックをしない
   - 1 = 通常のチェック
   - 2 = 詳細なチェック(配列やオブジェクトの内部まで再帰的にチェック)
 
 - app_global.flags.verbose
-  - 1 - 通常のVERBOSE情報を出力
-  - 2 - 詳細なVERBOSE情報を出力
+  - 0 = デバッグ用の情報を出力しない
+  - 1 = 通常のVERBOSE情報を出力
+  - 2 = 詳細なVERBOSE情報を出力
 
 ## app_global.vars
 
