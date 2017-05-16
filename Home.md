@@ -6,6 +6,7 @@ Docker + HTTP/2 + ESModules を合わせて使う事で、 Webフロントエン
 
 ## keyword
 
+- Docker: コンテナと呼ばれるVMに似た軽量な仮想化環境。ポータビリティに優れており、既存の環境を汚染せずに開発が行える
 - HTTP/2: 新しいHTTPの仕様。接続を維持したまま連続でデータを送受信できる。速くて無駄がない
 - ESModules: ES6 で追加された仕様。import と export キーワードを使い、他の言語のようにプログラミングが可能になる
 - transpile: ES6 や TypeScript を古いブラウザでも動作するように ES5 に変換する
