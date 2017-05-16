@@ -31,7 +31,7 @@ export var app_global = {
 
 app_global.flags は、アプリ全体で使用する設定情報(Application level global flags)です。
 
-値の設定は、app_global.flags.set({ debug:UINT8 = 0, verify:UINT8 = 0, verbose: UINT8 = 0 }) で行い、
+値の設定は、app_global.flags.set({ **debug**:UINT8 = 0, **verify**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行い、
 値の参照は、直接 app_global.flags.* で行います。
 
 Appの起動直後に app_global.flags.set(...) を行い設定を行います。
@@ -39,9 +39,9 @@ Appの起動直後に app_global.flags.set(...) を行い設定を行います�
 
 | app_global.flags.* |                      |
 |-------------------|-----------------------|
-| debug:UINT8   = 0 | デバッグを行う場合に 1 以上の値にします |
-| verify:UINT8  = 0 | 型や値のチェックを行う場合に 1 以上の値にします |
-| verbose:UINT8 = 0 | VERBOSE モードにする場合に 1 以上の値にします |
+| **debug**:UINT8   = 0 | デバッグを行う場合に 1 以上の値にします |
+| **verify**:UINT8  = 0 | 型や値のチェックを行う場合に 1 以上の値にします |
+| **verbose**:UINT8 = 0 | VERBOSE モードにする場合に 1 以上の値にします |
 
 - app_global.flags.debug
   - 1 = 通常のデバッグモード
