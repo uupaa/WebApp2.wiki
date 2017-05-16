@@ -1,9 +1,9 @@
 [Overview](Home)
 
-- [app.js](app.js)
-- [app_global.js](app_global.js)
-    - [app_global.flags](app_global.js#app_globalflags)
-    - [app_global.vars](app_global.js#app_globalvars)
+- [App.js](App.js)
+- [AppGlobal.js](AppGlobal.js)
+    - [AppGlobal.flags](AppGlobal.js#appglobalflags)
+    - [AppGlobal.vars](AppGlobal.js#appglobalvars)
 
 
 - [Keyword](Keyword)
