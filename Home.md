@@ -47,7 +47,7 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 2018年から状況は一変します
 
 - HTTP/2 になります
-- IE対応は基本的に不要となります(IEはブラウザではなく[ランタイム](Keyword#runtime)になりました)
+- IE対応は基本的に不要となります(IEはブラウザではなく[ランタイム](Keywords#runtime)になりました)
 - Chrome, Safari, Firefox, Edge で ES6がそのまま利用できます
 - Chrome, Safari, Firefox, Edge で ESModules が利用できます
 
@@ -70,3 +70,4 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 | programming language | ES5, ES6, TypeScript, flow | ES6, TypeScript, flow |
 
 現状だと TypeScript と ESModules はうまく連携できません。その点は注意する必要があります。
+
