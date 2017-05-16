@@ -27,7 +27,7 @@ export var app_global = {
 };
 ```
 
-app.js からは、このように使用します。
+[app.js](app.js) からは、このように使用します。
 
 ```js
 // app.js
@@ -78,7 +78,7 @@ app_global.flags.set({ **debug**:UINT8 = 0, **verify**:UINT8 = 0, **verbose**: U
   - 1 = 通常のVERBOSE情報を出力
   - 2 = 詳細なVERBOSE情報を出力
 
-Appの起動直後に一度だけ app_global.flags.set(...) を行ってください。通常これは app.js で実行するのが良いでしょう。
+Appの起動直後に一度だけ app_global.flags.set(...) を行ってください。通常これは [app.js](app.js) で実行するのが良いでしょう。
 一度設定すると app_global.flags 以下は変更不能になります。
 
 ## app_global.vars
