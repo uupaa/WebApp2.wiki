@@ -1,4 +1,4 @@
-App のグローバルな設定と、グローバル変数を管理するファイルです。
+app_global.js は App 全体のグローバルな設定と、グローバル変数を管理するモジュールです。
 
 ```js
 var flags = {
@@ -26,6 +26,26 @@ export var app_global = {
   vars: vars,
 };
 ```
+
+app.js からは、このように使用します。
+
+```js
+// app.js
+
+import { app_global } from "./app_global.js";
+
+app_global.flags.set({ debug: 2, verify: 1, verbose: 0 });
+app_global.vars.publish();
+```
+
+他のモジュールからは、このように使用します。
+
+```js
+import { app_global } from "./app_global.js";
+
+app_global.vars["map"] = new google.maps.Map(...);
+```
+
 
 ## app_global.flags
 
