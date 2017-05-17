@@ -60,6 +60,15 @@ IE 11 のシェアは PC で 6%, PC+モバイルで 3% です([2017/05](http://g
 Webフロントエンドの開発に直接携わらない方々は、IEに関する知識が更新されておらず「IE対応は当然でしょ?」という反応を示す事がありますが、
 このようなケースでD2ESを利用したい場合は、このような客観的な数字を根拠に、説明と説得が必要となります。
 
-## 主要ブラウザ
+## Browsers
 
-Chrome, Safari, Firefox, Edge が主要ブラウザです。
+Chrome, Safari, Firefox, Edge が現在の主要なブラウザです。 IE は既に主要なブラウザから外れています。
+
+- Chromium は Chrome の元となる OSS のブラウザです
+- Opera, Vivaldi は Chromium をベースにUI部分を構築した Chrome based browser です
+- Android 4.4 以上の Android System WebView は Chromium based browser です。 Android 4.4 以下では WebKit をベースとした独自のブラウザが使用されていました
+- Safari は WebKit を元に UI部分を構築した WebKit based browser です
+- iOS で利用できるブラウザは Safari または、UIWebKit, WKWebKit をベースとしたブラウザに限定されています。iOS Chrome も WKWebKit をベースにUI部分を構築したブラウザです
+- IE 6/7/8/9/10 の開発とサポートは既に終了しています
+- IE 11 は Windows 7/8.1/10 で利用できますが既に開発は終了しています。 IE 11 に搭載されている機能は 2012年相当の水準しかありません
+- IE 11 は Windows 7/8.1 のデフォルトブラウザです。Windows 10 では Edge がデフォルトブラウザです
