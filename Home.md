@@ -64,7 +64,7 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 | bundler         | gulp, webpack        | 基本的に不要            |
 | transpiler      | babel                | 基本的に不要            |
 | css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
-| programming language | ES5, ES6, TypeScript, flow | ES6, TypeScript, flow |
+| programming language | ES5, ES6, TypeScript, ES6 + flow | ES6, TypeScript, ES6 + flow |
 
 ### 留意点
 
