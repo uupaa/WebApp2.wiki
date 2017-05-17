@@ -44,16 +44,13 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 
 ## これからのWebフロントエンド開発手法
 
-2018年から状況は一変します
+2018年から状況は一変し、HTTP/2 と ESModules を活用する環境が整っていきます。
 
-- HTTP/2 になります
-- IE対応は基本的に不要となります(IEはブラウザではなく[ランタイム](Keywords#runtime)になりました)
-- Chrome, Safari, Firefox, Edge で ES6がそのまま利用できます
-- Chrome, Safari, Firefox, Edge で ESModules が利用できます
+- HTTP/HTTPS ではなく、HTTP/2 になります
+- [主要なブラウザ](Keywords#browsers) で ES6 が動作します
+- [主要なブラウザ](Keywords#browsers) で ESModules が試験的に動作します
 
-このように HTTP/2 と ESModules を活用する環境が整いつつあります。
-
-これからの開発に必要なのは、コードを一つにまとめたり ES5 に変換することではなく、 Docker, HTTP/2, import, export の使い方を学ぶことです。
+これからの開発に必要なのは、コードを一つにまとめたり ES5 に変換する手法ではなく、 Docker, HTTP/2, import, export の使い方を学ぶことです。
 
 > もちろんパフォーマンスを測定した結果、 従来の手法(bundler, transpile)を採用したほうが良い結果となる場合もあると思いますが、それはあくまで実際の環境で測定してからになります
 
@@ -69,5 +66,9 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 | css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
 | programming language | ES5, ES6, TypeScript, flow | ES6, TypeScript, flow |
 
-現状だと TypeScript と ESModules はうまく連携できません。その点は注意する必要があります。
+### 留意点
+
+- 現状では TypeScript と ESModules はうまく連携できません
+- [IE 対応が必須とされる案件で D2ES を使うのはおすすめできません](Keywords#ie-11)
+
 
