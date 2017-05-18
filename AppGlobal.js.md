@@ -1,4 +1,4 @@
-AppGlobal.js は App 全体から利用するグローバル変数と設定を管理するモジュールです。
+AppGlobal.js は App 全体から利用する変数と設定を管理するモジュールです。
 
 ```js
 var vars = {
