@@ -28,51 +28,44 @@ export var AppGlobal = {
 
 AppGlobal.flags は、アプリ全体で使用する設定情報(Application level global flags)です。
 
-値の設定は AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行い、
-参照は `AppGlobal.flags.debug` と `AppGlobal.flags.verbose` で行います。
+値の設定は AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行います。一度設定したら変更できません。
 
-| AppGlobal.flags       |                       |
-|-----------------------|-----------------------|
-| **debug**:UINT8 = 0   | デバッグモードにする場合に 1 以上の値にします |
-| **verbose**:UINT8 = 0 | デバッグ用の情報を出力する場合に 1 以上の値にします |
+値の参照は `AppGlobal.flags.debug` と `AppGlobal.flags.verbose` で行います。
 
-| AppGlobal.flags.debug   | publish | verify |                       |
-|-------------------------|---------|--------|-----------------------|
-| 0                       | no      | no     | デバッグモードをOFFにします |
-| 1                       | yes     | no     | AppGlobal.vars を window.vars として公開します |
-| 2                       | yes     | yes    | 上記に加えて、型と値のチェックを行います |
-
-| AppGlobal.flags.verbose | verbose |                       |
-|-------------------------|---------|-----------------------|
-| 0                       | no      | デバッグ用の情報を出力しません     |
-| 1                       | yes     | デバッグ用の情報を出力します       |
-| 2                       | yes     | デバッグ用の情報を過剰に出力します |
-
-
-App の起動直後に AppGlobal.flags.set(...) を行い値を設定してください。
-一度設定したら値の変更はできません。
+| AppGlobal.flags       |                                        |
+|-----------------------|----------------------------------------|
+| **debug**:UINT8 = 0   | 0 = デバッグモードをOFFにします        |
+|                       | 1 = AppGlobal.vars を window.vars として公開します |
+|                       | 2 = 上記に加え、型と値のチェックを行います |
+| **verbose**:UINT8 = 0 | 0 = デバッグ用の情報を出力しません     |
+|                       | 1 = デバッグ用の情報を出力します       |
+|                       | 2 = デバッグ用の情報を過剰に出力します |
 
 ```js
 // App.js
 import { AppGlobal } from "./AppGlobal.js";
 
 AppGlobal.flags.set({ debug: 2, verbose: 0 });
+
+AppGlobal.flags.debug   // -> 2
+AppGlobal.flags.verbose // -> 0
 ```
 
 ## AppGlobal.vars
 
 AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)です。
 
-あるモジュールで AppGlobal.vars に要素を追加すると、別のモジュールからその値を参照することができます。
+AppGlobal.vars に要素を追加すると、他のモジュールから要素を参照することができます。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-AppGlobal.vars["center"] = { lat: 35.658, lng: 139.702 }; // 追加
+AppGlobal.vars["center"] = { lat: 35.658, lng: 139.702 }; // 要素を追加
 ```
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-console.dir(AppGlobal.vars.center); // 参照
+console.dir(AppGlobal.vars.center); // 要素を参照
 ```
+
