@@ -8,12 +8,12 @@ var flags = {
   debug:    0, // debug mode
   verbose:  0, // verbose mode
   set: function(options = { debug: 0, verbose: 0 }) {
-    this.debug = options.debug;
-    this.verbose = options.verbose;
-    Object.freeze(this);
-    if (flags.debug >= 0) {
+    this.debug   = options.debug   || 0;
+    this.verbose = options.verbose || 0;
+    if (this.debug) {
       window.vars = vars; // publish to window.vars
     }
+    Object.freeze(this);
   }
 };
 
