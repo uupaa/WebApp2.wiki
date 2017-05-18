@@ -42,17 +42,18 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
 | 1                       | yes     | no     |
 | 2                       | yes     | yes    |
 
+- publish
+  - AppGlobal.vars を window.vars として公開します
+  - DevTools のコンソールで `vars.` とタイプすると AppGlobalVars を参照することができます
+- verify
+  - 型と値を実行時にチェックします
+
 | AppGlobal.flags.verbose | verbose |
 |-------------------------|---------|
 | 0                       | no      |
 | 1                       | yes     |
 | 2                       | yes     |
 
-- publish
-  - AppGlobal.vars を window.vars として公開します
-  - DevTools のコンソールで `vars.` とタイプすると AppGlobalVars を参照することができます
-- verify
-  - 型と値を実行時にチェックします
 - verbose
   - デバッグ用の情報を出力します
     - 1 で最低限の情報を出力します
