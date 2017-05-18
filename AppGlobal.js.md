@@ -23,25 +23,6 @@ export var AppGlobal = {
 };
 ```
 
-[App.js](App.js) からは、このように使用します。
-
-```js
-// App.js
-
-import { AppGlobal } from "./AppGlobal.js";
-
-AppGlobal.flags.set({ debug: 2, verbose: 0 });
-AppGlobal.vars.publish();
-```
-
-他のモジュールから利用する場合は、このようにします。
-
-```js
-import { AppGlobal } from "./AppGlobal.js";
-
-AppGlobal.vars["map"] = new google.maps.Map(...);
-```
-
 
 ## AppGlobal.flags
 
@@ -77,8 +58,15 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
     - 1 で最低限の情報を出力します
     - 2 で過剰に情報を出力します
 
-App の起動直後に AppGlobal.flags.set(...) を行ってください。通常これは [App.js](App.js) の中で実行するのが良いでしょう。
-値の再設定はできません。
+App の起動直後に AppGlobal.flags.set(...) を行い値を設定してください。
+一度設定したら値の変更はできません。
+
+```js
+// App.js
+import { AppGlobal } from "./AppGlobal.js";
+
+AppGlobal.flags.set({ debug: 2, verbose: 0 });
+```
 
 ## AppGlobal.vars
 
@@ -87,15 +75,13 @@ AppGlobal.vars は、アプリ全体で使用するグローバル変数(Applica
 あるモジュールで AppGlobal.vars に要素を追加すると、別のモジュールからその値を参照することができます。
 
 ```js
-// Module A
 import { AppGlobal } from "./AppGlobal.js";
 
-AppGlobal.vars.center = { lat: 35.658, lng: 139.702 }; // add AppGlobalVars
+AppGlobal.vars["center"] = { lat: 35.658, lng: 139.702 }; // 追加
 ```
 
 ```js
-// Module B
 import { AppGlobal } from "./AppGlobal.js";
 
-console.log( AppGlobal.vars.center ); // ref AppGlobalVars
+console.dir(AppGlobal.vars.center); // 参照
 ```
