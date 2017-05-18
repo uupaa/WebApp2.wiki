@@ -30,7 +30,7 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
 
 値の設定は AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行います。一度設定したら変更できません。
 
-値の参照は `AppGlobal.flags.debug` と `AppGlobal.flags.verbose` で行います。
+値の参照は `AppGlobal.flags.debug` や `AppGlobal.flags.verbose` で出来ます。
 
 | AppGlobal.flags       |                                        |
 |-----------------------|----------------------------------------|
@@ -45,8 +45,10 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
 // App.js
 import { AppGlobal } from "./AppGlobal.js";
 
+// 設定
 AppGlobal.flags.set({ debug: 2, verbose: 0 });
 
+// 参照
 AppGlobal.flags.debug   // -> 2
 AppGlobal.flags.verbose // -> 0
 ```
@@ -60,12 +62,14 @@ AppGlobal.vars に要素を追加すると、他のモジュールから要素�
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-AppGlobal.vars["center"] = { lat: 35.658, lng: 139.702 }; // 要素を追加
+// 要素を追加
+AppGlobal.vars["center"] = { lat: 35.658, lng: 139.702 };
 ```
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-console.dir(AppGlobal.vars.center); // 要素を参照
+// 要素を参照
+console.dir(AppGlobal.vars.center);
 ```
 
