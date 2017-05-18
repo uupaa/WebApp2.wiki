@@ -1,44 +1,40 @@
 AppGlobal.js は App 全体のグローバルな設定と、グローバル変数を管理するモジュールです。
 
 ```js
-var flags = {
-  debug:    0, // vars publish to global ( window.vars[key] = value )
-  verify:   0, // type assert
-  verbose:  0, // verbose mode
-  set: function(options = { debug: false, verify: false, verbose: false }) {
-    this.debug = options.debug;
-    this.verify = options.verify;
-    this.verbose = options.verbose;
-    Object.freeze(this);
-  },
+var vars = {
 };
 
-var vars = {
-  publish: () => {
-    if (flags.publish) {
+var flags = {
+  debug:    0, // debug mode
+  verbose:  0, // verbose mode
+  set: function(options = { debug: 0, verbose: 0 }) {
+    this.debug = options.debug;
+    this.verbose = options.verbose;
+    Object.freeze(this);
+    if (flags.debug >= 0) {
       window.vars = vars;
     }
-  },
+  }
 };
 
 export var AppGlobal = {
-  flags: flags,
-  vars: vars,
+  vars:  vars,  // AppGlobal.vars
+  flags: flags, // AppGlobal.flags
 };
 ```
 
-[app.js](app.js) からは、このように使用します。
+[App.js](App.js) からは、このように使用します。
 
 ```js
-// app.js
+// App.js
 
 import { AppGlobal } from "./AppGlobal.js";
 
-AppGlobal.flags.set({ debug: 2, verify: 1, verbose: 0 });
+AppGlobal.flags.set({ debug: 2, verbose: 0 });
 AppGlobal.vars.publish();
 ```
 
-他のモジュールからは、このように使用します。
+他のモジュールから利用する場合は、このようにします。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
@@ -51,35 +47,38 @@ AppGlobal.vars["map"] = new google.maps.Map(...);
 
 AppGlobal.flags は、アプリ全体で使用する設定情報(Application level global flags)です。
 
-AppGlobal.flags に対する設定は、
-AppGlobal.flags.set({ **debug**:UINT8 = 0, **verify**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行います。
+値の設定は AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行い、
+参照は `AppGlobal.flags.debug` と `AppGlobal.flags.verbose` で行います。
 
-個々の値の参照は、 AppGlobal.flags.{ debug | verify | verbose } で直接参照してください。
-
-
-| AppGlobal.flags.*     |                      |
+| AppGlobal.flags       |                       |
 |-----------------------|-----------------------|
-| **debug**:UINT8   = 0 | デバッグを行う場合に 1 以上の値にします |
-| **verify**:UINT8  = 0 | 型や値のチェックを行う場合に 1 以上の値にします |
-| **verbose**:UINT8 = 0 | VERBOSE モードにする場合に 1 以上の値にします |
+| **debug**:UINT8 = 0   | デバッグモードを使用する場合に 1 以上の値にします |
+| **verbose**:UINT8 = 0 | VERBOSE モードを使用する場合に 1 以上の値にします |
 
-- AppGlobal.flags.debug
-  - 0 = リリースモード
-  - 1 = 通常のデバッグモード
-  - 2 = 詳細なデバッグモード
+| AppGlobal.flags.debug   | publish | verify |
+|-------------------------|---------|--------|
+| 0                       | no      | no     |
+| 1                       | yes     | no     |
+| 2                       | yes     | yes    |
 
-- AppGlobal.flags.verify
-  - 0 = 型や値のチェックをしない
-  - 1 = 通常のチェック
-  - 2 = 詳細なチェック(配列やオブジェクトの内部まで再帰的にチェック)
+| AppGlobal.flags.verbose | verbose |
+|-------------------------|---------|
+| 0                       | no      |
+| 1                       | yes     |
+| 2                       | yes     |
 
-- AppGlobal.flags.verbose
-  - 0 = デバッグ用の情報を出力しない
-  - 1 = 通常のVERBOSE情報を出力
-  - 2 = 詳細なVERBOSE情報を出力
+- publish
+  - AppGlobal.vars を window.vars として公開します
+  - DevTools のコンソールで `vars.` とタイプすると AppGlobalVars を参照することができます
+- verify
+  - 型と値を実行時にチェックします
+- verbose
+  - デバッグ用の情報を出力します
+    - 1 で最低限の情報を出力します
+    - 2 で過剰に情報を出力します
 
-Appの起動直後に一度だけ AppGlobal.flags.set(...) を行ってください。通常これは [app.js](app.js) で実行するのが良いでしょう。
-一度設定すると AppGlobal.flags 以下は変更不能になります。
+App の起動直後に AppGlobal.flags.set(...) を行ってください。通常これは [App.js](App.js) の中で実行するのが良いでしょう。
+値の再設定はできません。
 
 ## AppGlobal.vars
 
@@ -100,18 +99,3 @@ import { AppGlobal } from "./AppGlobal.js";
 
 console.log( AppGlobal.vars.center ); // ref AppGlobalVars
 ```
-
-### DevTools で AppGlobalVars を参照できるようにする
-
-AppGlobal.vars.publish() を実行すると、
-`window.vars` で AppGlobal.vars を参照することができます。
-
-```js
-import { AppGlobal } from "./AppGlobal.js";
-
-AppGlobal.vars.publish(); // window.vars が生える
-```
-
-DevTools のコンソールで `vars.` とタイプすると AppGlobalVars を参照することができます。
-
-
