@@ -22,14 +22,38 @@ export var AppGlobal = {
 };
 ```
 
+## AppGlobal.vars
+
+AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)を保持する Object です。
+
+AppGlobal.vars に要素を設定すると他のモジュールから参照することができます。
+
+```js
+import { AppGlobal } from "./AppGlobal.js";
+
+AppGlobal.vars.center = { lat: 35.658, lng: 139.702 }; // 要素を設定
+```
+
+```js
+import { AppGlobal } from "./AppGlobal.js";
+
+if ( "center" in AppGlobal.vars ) { // 要素の存在を確認
+  console.dir(AppGlobal.vars.center); // 要素を参照
+}
+```
+
+```js
+import { AppGlobal } from "./AppGlobal.js";
+
+delete AppGlobal.vars.center; // 要素を削除
+```
 
 ## AppGlobal.flags
 
 AppGlobal.flags は、アプリ全体で使用する設定情報(Application level global flags)です。
 
-値の設定は AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で行います。一度設定したら変更できません。
-
-値の参照は `AppGlobal.flags.debug` や `AppGlobal.flags.verbose` で出来ます。
+AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で設定します(設定は一度だけ行えます)。
+設定した値は、`AppGlobal.flags.debug` や `AppGlobal.flags.verbose` で参照できます。
 
 | AppGlobal.flags       |                                        |
 |-----------------------|----------------------------------------|
@@ -44,41 +68,10 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
 // App.js
 import { AppGlobal } from "./AppGlobal.js";
 
-// 設定
-AppGlobal.flags.set({ debug: 2, verbose: 0 });
+AppGlobal.flags.set({ debug: 2, verbose: 0 }); // 設定
 
 // 参照
 AppGlobal.flags.debug   // -> 2
 AppGlobal.flags.verbose // -> 0
 ```
-
-## AppGlobal.vars
-
-AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)を保持する Object です。
-
-AppGlobal.vars に要素を設定すると他のモジュールから要素を参照することができます。
-
-```js
-import { AppGlobal } from "./AppGlobal.js";
-
-// 要素を設定
-AppGlobal.vars.center = { lat: 35.658, lng: 139.702 };
-```
-
-```js
-import { AppGlobal } from "./AppGlobal.js";
-
-// 要素の存在確認と参照
-if ( "center" in AppGlobal.vars ) {
-  console.dir(AppGlobal.vars.center);
-}
-```
-
-```js
-import { AppGlobal } from "./AppGlobal.js";
-
-// 要素を削除
-delete AppGlobal.vars.center;
-```
-
 
