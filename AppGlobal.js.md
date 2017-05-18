@@ -33,31 +33,21 @@ AppGlobal.flags は、アプリ全体で使用する設定情報(Application lev
 
 | AppGlobal.flags       |                       |
 |-----------------------|-----------------------|
-| **debug**:UINT8 = 0   | デバッグモードを使用する場合に 1 以上の値にします |
-| **verbose**:UINT8 = 0 | VERBOSE モードを使用する場合に 1 以上の値にします |
+| **debug**:UINT8 = 0   | デバッグモードにする場合に 1 以上の値にします |
+| **verbose**:UINT8 = 0 | デバッグ用の情報を出力する場合に 1 以上の値にします |
 
-| AppGlobal.flags.debug   | publish | verify |
-|-------------------------|---------|--------|
-| 0                       | no      | no     |
-| 1                       | yes     | no     |
-| 2                       | yes     | yes    |
+| AppGlobal.flags.debug   | publish | verify |                       |
+|-------------------------|---------|--------|-----------------------|
+| 0                       | no      | no     | デバッグモードをOFFにします |
+| 1                       | yes     | no     | AppGlobal.vars を window.vars として公開します |
+| 2                       | yes     | yes    | 上記に加えて、型と値のチェックを行います |
 
-- publish
-  - AppGlobal.vars を window.vars として公開します
-  - DevTools のコンソールで `vars.` とタイプすると AppGlobalVars を参照することができます
-- verify
-  - 型と値を実行時にチェックします
+| AppGlobal.flags.verbose | verbose |                       |
+|-------------------------|---------|-----------------------|
+| 0                       | no      | デバッグ用の情報を出力しません     |
+| 1                       | yes     | デバッグ用の情報を出力します       |
+| 2                       | yes     | デバッグ用の情報を過剰に出力します |
 
-| AppGlobal.flags.verbose | verbose |
-|-------------------------|---------|
-| 0                       | no      |
-| 1                       | yes     |
-| 2                       | yes     |
-
-- verbose
-  - デバッグ用の情報を出力します
-    - 1 で最低限の情報を出力します
-    - 2 で過剰に情報を出力します
 
 App の起動直後に AppGlobal.flags.set(...) を行い値を設定してください。
 一度設定したら値の変更はできません。
