@@ -12,7 +12,7 @@ var flags = {
     this.verbose = options.verbose;
     Object.freeze(this);
     if (flags.debug >= 0) {
-      window.vars = vars;
+      window.vars = vars; // publish to window.vars
     }
   }
 };
