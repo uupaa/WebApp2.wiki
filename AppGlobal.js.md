@@ -1,7 +1,7 @@
 AppGlobal.js は App 全体から利用する変数と設定を管理するモジュールです。
 
 ```js
-var vars = new WeakMap();
+var vars = Object.create(null);
 
 var flags = {
   debug:    0, // debug mode
@@ -54,23 +54,23 @@ AppGlobal.flags.verbose // -> 0
 
 ## AppGlobal.vars
 
-AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)を保持する [WeakMap](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/WeakMap) です。
+AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)を保持する Object です。
 
-AppGlobal.vars に要素を設定すると、他のモジュールから要素を参照することができます。削除は delete(key) で行います。
+AppGlobal.vars に要素を設定すると他のモジュールから要素を参照することができます。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
 // 要素を設定
-AppGlobal.vars.set("center", { lat: 35.658, lng: 139.702 });
+AppGlobal.vars.center = { lat: 35.658, lng: 139.702 };
 ```
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-// 要素を参照
-if ( AppGlobal.vars.has("center") ) {
-  console.dir( AppGlobal.vars.get("center") );
+// 要素の存在確認と参照
+if ( "center" in AppGlobal.vars ) {
+  console.dir(AppGlobal.vars.center);
 }
 ```
 
@@ -78,5 +78,7 @@ if ( AppGlobal.vars.has("center") ) {
 import { AppGlobal } from "./AppGlobal.js";
 
 // 要素を削除
-AppGlobal.vars.delete("center");
+delete AppGlobal.vars.center;
 ```
+
+
