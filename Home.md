@@ -15,7 +15,7 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 
 ## ESModules実装までの流れ
 
-ブラウザに ESModules(import / export)の実装が入るまでの歴史をたどると、このような流れになります。
+ブラウザに ESModules([import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import) / [export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export))の実装が入るまでの歴史をたどると、このような流れになります。
 
 - 1998年頃からブラウザの利用者が増え、ブラウザ上でアプリケーションを実装する仕事が生まれました
 - 2009年にNode.jsとnpmが生まれた事で「JavaScriptで部品を作ろう」「様々な環境で動くようにしよう」という流れが発生しました
@@ -24,17 +24,22 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 - 部品を作りたいというニーズを満たすため AMD, CommonJS, UMD といった発明や実装がなされ「あれが良い」「いやこっちが良い」という論争が繰り返し行われました
 
 2011年頃に[ES6(Harmony)の策定がスタート](https://brendaneich.com/2011/01/harmony-of-my-dreams/)し ESModulesの仕様も策定が開始しました。
-そしていよいよ2017/05に Chrome, Safari, Firefox, Edge に実装が入り、試験的に利用可能な状況になりました。
+そしていよいよ2017/05に Chrome, Safari, Firefox, Edge に実装が入り、試験的利用可能な状況になりました。
 
 ## これからのWebフロントエンド開発手法
 
-2017/05 から状況は一変し、HTTP/2 と ESModules を活用する環境が整っていきます。
+2015年頃から、これからは HTTP を使わず HTTPS を使いましょうという流れが発生します。
 
-- HTTP/HTTPS ではなく、HTTP/2 になります
-- [主要なブラウザ](Keywords#browsers) で ES6 が動作します
-- [主要なブラウザ](Keywords#browsers) で ESModules が試験的に動作します
+- HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016/4 に運用を開始しました
+- [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only) や [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) といった先進的な一部の JavaScript API は HTTPS のみで動作するように後から制限が加えられています。また、今後実装される新しい API も基本的に HTTP では動作しないと発表されています
+- [今後「HTTPサイトは安全ではないと明示する」という発表](https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure)がChromeセキュリティチームからありました
 
-これからの開発に必要なのは、コードを一つにまとめたり ES5 に変換する手法ではなく、 Docker, HTTP/2, import, export の使い方を学ぶことです。そして後述する WebApp2 を使う事です。
+また、2017/05 頃から HTTP/2 と ESModules を活用する環境が整っていきます。
+- Chrome, Firefox 34+, Edge, Safari 9+ で HTTP/2 が利用できます
+- [主要なブラウザ](Keywords#browsers) で [ES6 が利用できます](https://kangax.github.io/compat-table/es6/)
+- [主要なブラウザ](Keywords#browsers) で [ESModules が試験的に利用できます](https://jakearchibald.com/2017/es-modules-in-browsers/)
+
+これからの開発に必要なのは、コードを一つにまとめたり ES5 に変換する手法ではなく、 Container(Docker), HTTP/2, import, export の使い方を学ぶことです。
 
 > もちろんパフォーマンスを測定した結果、 従来の手法(bundler, transpile)を採用したほうが良い結果となる場合もあると思いますが、それはあくまで実際の環境で測定してからになります
 
