@@ -18,19 +18,16 @@ AppGlobal.js は App 全体から利用する変数と設定を管理するモ�
 let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 
 // Environment Detection
-let env = {};
-{
-  let hasGlobal     = !!GLOBAL.global;              // Node.js, NW.js, Electron
-  let processType   = !!(GLOBAL.process || 0).type; // Electron(render and main)
-  let nativeTimer   = !!/native/.test(setTimeout);  // Node.js, Electron(main)
-  env = {
-    isBrowser: !hasGlobal && "document"       in GLOBAL,   // Browser and Worker
-    isWorker:  !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
-    isNode:     hasGlobal && !processType && !nativeTimer, // Node.js
-    isNW:       hasGlobal && !processType &&  nativeTimer, // NW.js
-    isEL:       hasGlobal &&  processType,                 // Electron(render and main)
-  };
-}
+let hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
+let processType = !!(GLOBAL.process || 0).type; // Electron(render and main)
+let nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
+let env = {
+  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser and Worker
+  isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
+  isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
+  isNW:        hasGlobal && !processType &&  nativeTimer, // NW.js
+  isElectron:  hasGlobal &&  processType,                 // Electron(render and main)
+};
 
 let vars = Object.create(null);
 
@@ -127,7 +124,7 @@ if ("alert" in AppGlobal.global) {
 
 AppGlobal.env には動作環境を特定するための定数(isXxx)が設定されています。
 
-[WebModule EnvironmentDetection](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) との後方互換のための定数(IN_XXX)も存在します。
+詳しくは [EnvironmentDetection](EnvironmentDetection) を参照してください。
 
 | values                   |                                 |
 |--------------------------|---------------------------------|
@@ -136,12 +133,6 @@ AppGlobal.env には動作環境を特定するための定数(isXxx)が設定�
 | AppGlobal.env.isNode     | Node.js で true |
 | AppGlobal.env.isNW       | NW.js で true |
 | AppGlobal.env.isElectron | Electron で true |
-| AppGlobal.env.IN_BROWSER | isBrowser と同じ値です。後方互換用です |
-| AppGlobal.env.IN_WORKER  | isWorker と同じ値です。後方互換用です |
-| AppGlobal.env.IN_NODE    | isNode と同じ値です。後方互換用です |
-| AppGlobal.env.IN_NW      | isNW と同じ値です。後方互換用です |
-| AppGlobal.env.IN_EL      | isElectron と同じ値です。後方互換用です |
-
 
 ```
 import { AppGlobal } from "./AppGlobal.js";
