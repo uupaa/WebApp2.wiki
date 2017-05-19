@@ -15,6 +15,10 @@ Docker + HTTP/2 + ESModules の略語です。
 
 といった特徴があります。通信が速く、安定し、データが少なくなります。
 
+Chrome, Safari 9+, Firefox 34+, Edge で HTTP/2 を利用できます。
+
+IE 11 については、 Windows 10 の IE 11 のみ HTTP/2 を利用可能です、 Windows 7/8.1 では利用できません。 
+
 ## ESModules
 
 ES6 で追加された仕様です。import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
