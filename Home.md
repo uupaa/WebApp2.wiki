@@ -28,10 +28,10 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 
 ## これからのWebフロントエンド開発手法
 
-2015年頃から、これからは HTTP を使わず HTTPS を使いましょうという流れが発生します。
+2014年頃から、 **これからは HTTP を使わず HTTPS を使いましょう** という流れが発生します。
 
 - HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016/4 に運用を開始しました
-- [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only) や [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) といった先進的な一部の JavaScript API は HTTPS のみで動作するように後から制限が加えられています。また、今後実装される新しい API も基本的に HTTP では動作しないと発表されています
+- [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only), [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) や [ServiceWorker](https://developer.mozilla.org/ja/docs/Web/API/ServiceWorker_API/Using_Service_Workers) といった先進的な JavaScript API は HTTPS のみで動作するように制限が加えられています。また、**今後実装されるパワフルな API は基本的に HTTP では動作させない方針**との発表があります
 - [今後「HTTPサイトは安全ではないと明示する」という発表](https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure)がChromeセキュリティチームからありました
 
 また、2017/05 頃から HTTP/2 と ESModules を活用する環境が整っていきます。
@@ -51,13 +51,11 @@ WebApp2 を採用することでWebフロントエンドのプログラミング
 
 WebApp2 は開発現場が抱えていた復数の問題を同時に解決します。
 
-- ECMAScriptで標準化された仕様なため流行り廃りがありません
-- コンテナを使う事で個人の開発環境に依存せず開発できます。他の人に環境を渡す事もできます
+- ESModules は ECMAScript で標準化された仕様です。これまでのような「これが最新のベスト・プラクティスだ!!」といった煽り文句や、流行り廃りとは一定の距離をおけるようになります
+- コンテナを使う事で個人の開発環境に依存せず開発できます。他の人に環境をそのまま渡す事もできます
 - 開発中は transpile, bundle は不要です
-  - 個人の趣向やこだわりを持ち込まずに開発できます
-  - 異様に作り込まれたツールチェーンはあっという間に負債化します。WebApp2にはその心配がありません
-
-「今までの苦労はなんだったんだ…」とため息が出てしまう事でしょう。
+  - 個人の趣向やこだわりを持ち込まずに開発できます。チームビルドが簡単になります
+  - 異様に作り込まれたコンパイルシステムやツールチェーンはあっという間に負債化します。必要最小限に留める事で結果的にシステムは長持ちします
 
 WebApp2 を採用することで変化する点と変化しない点をまとめるとこのようになります。
 
@@ -71,5 +69,7 @@ WebApp2 を採用することで変化する点と変化しない点をまとめ
 | css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
 | programming language | ES5, ES6, ES6 + flow, TypeScript | ES6, ES6 + flow, TypeScript |
 
-なお、[IE 対応が必須とされる案件で WebApp2 を使うのはおすすめできません](Keywords#ie-11)、用法用量を守って導入してください。
+弱点もあります、[IE 対応が必須とされる案件で WebApp2 を使うのはおすすめできません](Keywords#ie-11)、用法用量を守って導入してください。
+このように弱点もありますが、レガシーブラウザを切り捨てられる、新規の開発案件がありましたら、ぜひ採用してみてください。
 
+ESModules を使い、トップの js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、**「今までの苦労はなんだったんだ…」**とため息が出てしまう事でしょう。
