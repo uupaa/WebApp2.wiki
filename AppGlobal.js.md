@@ -18,16 +18,18 @@ AppGlobal.js は App 全体から利用する変数と設定を管理するモ�
 let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 
 // Environment Detection
+let env = {};
 {
   let hasGlobal     = !!GLOBAL.global;              // Node.js, NW.js, Electron
   let processType   = !!(GLOBAL.process || 0).type; // Electron(render and main)
   let nativeTimer   = !!/native/.test(setTimeout);  // Node.js, Electron(main)
-
-  GLOBAL.IN_BROWSER = !hasGlobal && "document"       in GLOBAL;   // Browser and Worker
-  GLOBAL.IN_WORKER  = !hasGlobal && "WorkerLocation" in GLOBAL;   // Worker
-  GLOBAL.IN_NODE    =  hasGlobal && !processType && !nativeTimer; // Node.js
-  GLOBAL.IN_NW      =  hasGlobal && !processType &&  nativeTimer; // NW.js
-  GLOBAL.IN_EL      =  hasGlobal &&  processType;                 // Electron(render and main)
+  env = {
+    isBrowser: !hasGlobal && "document"       in GLOBAL,   // Browser and Worker
+    isWorker:  !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
+    isNode:     hasGlobal && !processType && !nativeTimer, // Node.js
+    isNW:       hasGlobal && !processType &&  nativeTimer, // NW.js
+    isEL:       hasGlobal &&  processType,                 // Electron(render and main)
+  };
 }
 
 let vars = Object.create(null);
@@ -49,6 +51,7 @@ let flags = {
 // --- implements ------------------------------------------
 // --- exports ---------------------------------------------
 export let AppGlobal = {
+  env:    env,     // AppGlobal.env
   vars:   vars,    // AppGlobal.vars
   flags:  flags,   // AppGlobal.flags
   global: GLOBAL,  // AppGlobal.global
