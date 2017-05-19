@@ -1,6 +1,6 @@
-## D2ES
+## WebApp2
 
-Docker + HTTP/2 + ESModules の略語です。
+Container(Docker) + HTTP/2 + ESModules で構成される WebApplication の略語です。
 
 ## Docker
 
@@ -29,8 +29,8 @@ ES6 で追加された仕様です。import と export キーワードを使い�
 |--------|----|-------|--------------|
 | Chrome | 60 | 2017/05 | experimental |
 | Chrome for Android | 60 | 2017/05 | experimental |
-| Mac Safari | 10.2 | 2017/01 [TechPreview 21](https://developer.apple.com/safari/technology-preview/release-notes/#r21) | experimental |
-| Mobile Safari |  |  |  |
+| Mac Safari | 10.1 | 2017/03 | Stable |
+| Mobile Safari | 10.3 | 2017/03 | Stable  |
 | Firefox | 54 | 2017/06 | experimental |
 
 ## transpile
