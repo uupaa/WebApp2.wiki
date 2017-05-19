@@ -1,24 +1,57 @@
 AppGlobal.js は App 全体から利用する変数と設定を管理するモジュールです。
 
 ```js
-var vars = Object.create(null);
+/* --- technical terms / data structures -------------------
+- AppGlobal.js
+  - https://github.com/uupaa/ESModules/wiki/AppGlobal.js
 
-var flags = {
+- WebModuleGlobalIdiom
+  - https://github.com/uupaa/WebModule/wiki/WebModuleGlobalIdiom
+
+- Environment Detection
+  - https://github.com/uupaa/WebModule/wiki/EnvironmentDetection
+ */
+// --- dependency modules ----------------------------------
+// --- define / local variables ----------------------------
+
+// WebModuleGlobalIdiom
+let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
+
+// Environment Detection
+{
+  let hasGlobal     = !!GLOBAL.global;              // Node.js, NW.js, Electron
+  let processType   = !!(GLOBAL.process || 0).type; // Electron(render and main)
+  let nativeTimer   = !!/native/.test(setTimeout);  // Node.js, Electron(main)
+
+  GLOBAL.IN_BROWSER = !hasGlobal && "document"       in GLOBAL;   // Browser and Worker
+  GLOBAL.IN_WORKER  = !hasGlobal && "WorkerLocation" in GLOBAL;   // Worker
+  GLOBAL.IN_NODE    =  hasGlobal && !processType && !nativeTimer; // Node.js
+  GLOBAL.IN_NW      =  hasGlobal && !processType &&  nativeTimer; // NW.js
+  GLOBAL.IN_EL      =  hasGlobal &&  processType;                 // Electron(render and main)
+}
+
+let vars = Object.create(null);
+
+let flags = {
   debug:    0, // debug mode
   verbose:  0, // verbose mode
   set: function(options = { debug: 0, verbose: 0 }) {
     this.debug   = options.debug   || 0;
     this.verbose = options.verbose || 0;
     if (this.debug) {
-      window.vars = vars; // publish to window.vars
+      GLOBAL.vars = vars; // publish to window.vars
     }
     Object.freeze(this);
   }
 };
 
-export var AppGlobal = {
-  vars:  vars,  // AppGlobal.vars
-  flags: flags, // AppGlobal.flags
+// --- class / interfaces ----------------------------------
+// --- implements ------------------------------------------
+// --- exports ---------------------------------------------
+export let AppGlobal = {
+  vars:   vars,    // AppGlobal.vars
+  flags:  flags,   // AppGlobal.flags
+  global: GLOBAL,  // AppGlobal.global
 };
 ```
 
@@ -75,3 +108,26 @@ AppGlobal.flags.debug   // -> 2
 AppGlobal.flags.verbose // -> 0
 ```
 
+## AppGlobal.global
+
+AppGlobal.global は [WebModuleGlobalIdiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。その環境で利用できるAPIを判別し、利用する際に利用します。
+
+```js
+import { AppGlobal } from "./AppGlobal.js";
+
+if ("alert" in AppGlobal.global) {
+  alert("HELLO WORLD");
+}
+```
+
+また、 AppGlobal.global には環境を特定するための定数(IN_xxx)も同時に設定されます。
+
+[WebModuleのEnvironmentDetection](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection)を参照してください。
+
+| 定数                         |                                 |
+|-----------------------------|---------------------------------|
+| AppGlobal.global.IN_BROWSER | ブラウザ(Browser, Worker) で true |
+| AppGlobal.global.IN_WORKER  | Worker で true |
+| AppGlobal.global.IN_NODE    | Node.js で true |
+| AppGlobal.global.IN_NW      | NW.js で true |
+| AppGlobal.global.IN_EL      | Electron で true |
