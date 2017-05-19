@@ -35,9 +35,9 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 - [今後「HTTPサイトは安全ではないと明示する」という発表](https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure)がChromeセキュリティチームからありました
 
 また、2017/05 頃から HTTP/2 と ESModules を活用する環境が整っていきます。
-- Chrome, Firefox 34+, Edge, Safari 9+ で HTTP/2 が利用できます
-- [主要なブラウザ](Keywords#browsers) で [ES6 が利用できます](https://kangax.github.io/compat-table/es6/)
-- [主要なブラウザ](Keywords#browsers) で [ESModules が試験的に利用できます](https://jakearchibald.com/2017/es-modules-in-browsers/)
+- Chrome, Safari 9+, Firefox 34+, Edge で HTTP/2 を利用できます
+- [主要なブラウザ](Keywords#browsers) で [ES6 を利用できます](https://kangax.github.io/compat-table/es6/)
+- [主要なブラウザ](Keywords#browsers) で [ESModules を試験的に利用できます](https://jakearchibald.com/2017/es-modules-in-browsers/)
 
 これからの開発に必要なのは、コードを一つにまとめたり ES5 に変換する手法ではなく、 Container(Docker), HTTP/2, import, export の使い方を学ぶことです。
 
