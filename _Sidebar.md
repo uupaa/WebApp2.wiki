@@ -5,3 +5,4 @@
     - [AppGlobal.flags](AppGlobal.js#appglobalflags)
     - [AppGlobal.vars](AppGlobal.js#appglobalvars)
 - [Keywords](Keywords)
+- [EnvironmentDetection](EnvironmentDetection)
