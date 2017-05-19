@@ -120,14 +120,34 @@ if ("alert" in AppGlobal.global) {
 }
 ```
 
-また、 AppGlobal.global には環境を特定するための定数(IN_xxx)も同時に設定されます。
+## AppGlobal.env
 
-[WebModuleのEnvironmentDetection](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection)を参照してください。
+AppGlobal.env には動作環境を特定するための定数(isXxx)が設定されています。
 
-| 定数                         |                                 |
-|-----------------------------|---------------------------------|
-| AppGlobal.global.IN_BROWSER | ブラウザ(Browser, Worker) で true |
-| AppGlobal.global.IN_WORKER  | Worker で true |
-| AppGlobal.global.IN_NODE    | Node.js で true |
-| AppGlobal.global.IN_NW      | NW.js で true |
-| AppGlobal.global.IN_EL      | Electron で true |
+[WebModule EnvironmentDetection](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) との後方互換のための定数(IN_XXX)も存在します。
+
+| values                   |                                 |
+|--------------------------|---------------------------------|
+| AppGlobal.env.isBrowser  | Browser, WebWorkers で true |
+| AppGlobal.env.isWorker   | WebWorkers で true |
+| AppGlobal.env.isNode     | Node.js で true |
+| AppGlobal.env.isNW       | NW.js で true |
+| AppGlobal.env.isElectron | Electron で true |
+| AppGlobal.env.IN_BROWSER | isBrowser と同じ値です。後方互換用です |
+| AppGlobal.env.IN_WORKER  | isWorker と同じ値です。後方互換用です |
+| AppGlobal.env.IN_NODE    | isNode と同じ値です。後方互換用です |
+| AppGlobal.env.IN_NW      | isNW と同じ値です。後方互換用です |
+| AppGlobal.env.IN_EL      | isElectron と同じ値です。後方互換用です |
+
+
+```
+import { AppGlobal } from "./AppGlobal.js";
+
+let env = AppGlobal.env;
+
+if (env.isElectron || env.isNW) {
+    ...
+} else if (env.isBrowser) {
+    ...
+} 
+```
