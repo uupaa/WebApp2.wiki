@@ -95,9 +95,10 @@ Docket公式の nginx の Dockerfile は [github リポジトリ](https://github
 
   ```sh
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
+  docker ps -a
   ```
 
-ホスト側のOSから https://localhost/ にアクセスしてみてください。
+Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
 
 自己署名証明書を使用しているため "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
