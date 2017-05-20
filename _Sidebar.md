@@ -8,4 +8,4 @@
 - [Environment Detection](Environment-Detection)
 - nginx.conf examples
   - [DockerHub nginx](nginx.conf#dockerhub)
-  - [mac brew nginx](nginx.conf#mac-brew)
+  - [Mac brew nginx](nginx.conf#mac-brew)
