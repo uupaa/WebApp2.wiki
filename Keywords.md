@@ -1,4 +1,4 @@
-## WebApp2
+## WebApp/2
 
 Container(Docker) + HTTP/2 + ESModules で構成される WebApplication の略語です。
 
