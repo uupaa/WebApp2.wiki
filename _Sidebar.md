@@ -8,5 +8,5 @@
 - [Environment Detection](Environment-Detection)
 - [HTTP/2 settings](HTTP2-Settings)
   - nginx.conf examples
-    - [DockerHub nginx.conf](nginx.conf#dockerhub)
-    - [Mac brew nginx.conf](nginx.conf#mac-brew)
+    - [DockerHub](nginx.conf#dockerhub)
+    - [Mac brew](nginx.conf#mac-brew)
