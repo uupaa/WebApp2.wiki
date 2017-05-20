@@ -23,18 +23,18 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 > GLOBAL の求め方は [GlobalIdiom](GlobalIdiom) を別途参照してください。
 
 ```js
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
+const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
 
-// Environment Detection
-let hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
-let processType = !!(GLOBAL.process || 0).type; // Electron(render and main)
-let nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
-let env = {
-  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser and Worker
+const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
+const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
+const nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
+
+let env = { // EnvironmentDetection
+  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
   isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
   isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
   isNW:        hasGlobal && !processType &&  nativeTimer, // NW.js
-  isElectron:  hasGlobal &&  processType,                 // Electron(render and main)
+  isElectron:  hasGlobal &&  processType,                 // Electron(render or main)
 };
 
 export let AppGlobal = {
@@ -45,10 +45,12 @@ export let AppGlobal = {
 
 動作環境の特定結果を反映した AppGlobal.env を使うと、 特定の動作環境で動作するコードを簡単に記述することができます。
 
+Worker には、 WebWorkers や ServiceWorker が含まれます。
+
 | values                   |                                 |
 |--------------------------|---------------------------------|
-| AppGlobal.env.isBrowser  | Browser, WebWorkers で true |
-| AppGlobal.env.isWorker   | WebWorkers で true |
+| AppGlobal.env.isBrowser  | Browser または Worker で true |
+| AppGlobal.env.isWorker   | Worker で true |
 | AppGlobal.env.isNode     | Node.js で true |
 | AppGlobal.env.isNW       | NW.js で true |
 | AppGlobal.env.isElectron | Electron で true |
