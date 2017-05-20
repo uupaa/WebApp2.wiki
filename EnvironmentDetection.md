@@ -20,10 +20,10 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 
 このパズルを解き Global Object の獲得と、環境を特定するコードをコンパクトにまとめたものが以下になります。
 
-> GLOBAL の求め方は [GlobalIdiom](GlobalIdiom) を別途参照してください。
+> GLOBAL の求め方は [WebApp2GlobalIdiom](WebApp2GlobalIdiom) を別途参照してください。
 
 ```js
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
+const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp2GlobalIdiom
 
 const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
 const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
