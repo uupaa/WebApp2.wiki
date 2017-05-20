@@ -20,32 +20,31 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 
 このパズルを解き Global Object の獲得と、環境を特定するコードをコンパクトにまとめたものが以下になります。
 
-> GLOBAL の求め方は [WebApp/2 Global Idiom](Global-Idiom) を参照してください。
+> GLOBAL の求め方は [WebApp/2 GlobalObject Idiom](GlobalObject-Idiom) を参照してください。
 
 ```js
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp/2 Global Idiom
-
-const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
-const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
-const nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
+const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
+const hasGlobal    = !!GlobalObject.global;              // Node.js, NW.js, Electron
+const processType  = !!(GlobalObject.process || 0).type; // Electron(render or main)
+const nativeTimer  = !!/native/.test(setTimeout);        // Node.js, Electron(main)
 
 let env = { // Environment Detection
-  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
-  isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
-  isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
-  isNW:        hasGlobal && !processType &&  nativeTimer, // NW.js
-  isElectron:  hasGlobal &&  processType,                 // Electron(render or main)
+  isBrowser:  !hasGlobal && "document"       in GlobalObject, // Browser, Worker
+  isWorker:   !hasGlobal && "WorkerLocation" in GlobalObject, // Worker
+  isNode:      hasGlobal && !processType && !nativeTimer,     // Node.js
+  isNW:        hasGlobal && !processType &&  nativeTimer,     // NW.js
+  isElectron:  hasGlobal &&  processType,                     // Electron(render or main)
 };
 
 export let AppGlobal = {
   env:    env,
-  global: global,
+  global: GlobalObject,
 };
 ```
 
 動作環境の特定結果を反映した AppGlobal.env を使うと、 特定の動作環境で動作するコードを簡単に記述することができます。
 
-Worker には、 WebWorkers や ServiceWorker が含まれます。
+Worker には WebWorkers や ServiceWorker が含まれます。
 
 | values                   |                                 |
 |--------------------------|---------------------------------|
