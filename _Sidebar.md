@@ -4,5 +4,5 @@
 - [AppGlobal](AppGlobal)
   - [env](AppGlobal#appglobalenv), [vars](AppGlobal#appglobalvars), [flags](AppGlobal#appglobalflags), [global](AppGlobal#appglobalglobal)
 - [Keywords](Keywords)
-- [Global Idiom](GlobalIdiom)
-- [EnvironmentDetection](EnvironmentDetection)
+- [Global Idiom](Global-Idiom)
+- [Environment Detection](Environment-Detection)
