@@ -7,6 +7,6 @@
 - [GlobalObject Idiom](GlobalObject-Idiom)
 - [Environment Detection](Environment-Detection)
 - [Nginx HTTP/2 settings](Nginx-HTTP2-settings)
-  - Nginx.conf examples
+  - nginx.conf examples
     - [DockerHub](nginx.conf#dockerhub)
     - [Mac brew](nginx.conf#mac-brew)
