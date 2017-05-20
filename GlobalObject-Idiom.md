@@ -3,19 +3,15 @@
 WebApp/2 は Browser, Worker, Node.js, NW.js, Electron など様々な環境で動作します。
 この様々な環境で動作する JavaScript を実現するためには、Global Object を獲得し、その環境で利用可能なAPIを知る必要があります。
 
-## WebApp/2 GlobalIdiom
+## WebApp/2 GlobalObject Idiom
 
-様々な環境で Global Object を取得する Idiom を WebApp/2 Global Idiom と呼びます。
+様々な環境で Global Object を取得する Idiom を WebApp/2 GlobalObject Idiom と呼びます。
 
 ```js
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp/2 Global Idiom
+const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
 ```
 
-このコードは以下のように動作します
-
-- electron や Node.js のように `GLOBAL` が既に存在する環境では global の値で GLOBAL を上書きします
-- `GLOBAL` が undefined の場合は Global Idiom のコードを環境に合わせて評価し、Global Object を獲得します
-- scope は WorkerGlobalScope です
+このコードは以下のように動作します(scope は WorkerGlobalScope です)
 
 | platform           | this   | self   | global | expression and result |
 |--------------------|--------|--------|--------|-----------------------|
