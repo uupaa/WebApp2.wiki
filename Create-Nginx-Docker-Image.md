@@ -100,7 +100,7 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 
 自己署名証明書を使用しているため "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
 
-![](https://gyazo.com/af5dc5e2fad734cedfcb8938e443ee8e.png)
+![](https://gyazo.com/164c7f29659f92ac553e486d9e7ec02d.png)
 
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
 
