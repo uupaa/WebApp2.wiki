@@ -38,7 +38,6 @@ Docket公式の nginx の Dockerfile は [github リポジトリ](https://github
   MAINTAINER uupaa
 
   COPY conf/docker.nginx.conf   /etc/nginx/nginx.conf
-  COPY conf/cors.conf           /etc/nginx/cors.conf
   COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
   COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
   COPY app                      /usr/share/nginx/html
@@ -58,7 +57,6 @@ Docket公式の nginx の Dockerfile は [github リポジトリ](https://github
           ▸ lib/                    [*] -> /usr/share/nginx/html/lib/
             index.html              [*] -> /usr/share/nginx/html/index.html
         ▾ conf/
-            cors.conf               [*] -> /etc/nginx/cors.conf
             mac.nginx.conf
             docker.nginx.conf       [*] -> /etc/nginx/nginx.conf
             webapp2-server.crt      [*] -> /etc/nginx/webapp-server.crt
@@ -102,5 +100,4 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 
 自己署名証明書を使用しているため "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
-
 
