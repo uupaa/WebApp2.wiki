@@ -7,6 +7,14 @@
 
 DockerHub 公式 nginx イメージを使って HTTP/2 を有効にする場合の nginx.conf の例です。
 
+使用する場合は、以下の Dockerfile のように /etc/nginx/ 以下に server.crt と server.key をコピーします。
+
+```dockerfile
+COPY nginx.conf   /etc/nginx/nginx.conf
+COPY server.crt   /etc/nginx/server.crt
+COPY server.key   /etc/nginx/server.key
+```
+
 ```nginx
 user  nginx;
 worker_processes  1;
