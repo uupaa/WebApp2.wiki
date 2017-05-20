@@ -29,10 +29,8 @@ openssl x509 -in server.csr -days 3650 -req -signkey server.key > server.crt
 +        ssl_session_cache   shared:ssl_session_cache:10m;
 ```
 
-使用している環境に応じて追加してください。
+以下が参考になるでしょう。
 
-または、以下の nginx.conf も参考にしてください。
-
-- [DockerHub 公式の nginx イメージの nginx.conf](nginx.conf#dockerhub)
-- [Mac brew でインストールした nginx の nginx.conf](nginx.conf#mac-brew) 
+- [DockerHub 公式の nginx イメージ用の nginx.conf](nginx.conf#dockerhub)
+- [Mac brew でインストールした nginx用の nginx.conf](nginx.conf#mac-brew) 
 
