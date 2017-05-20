@@ -23,13 +23,13 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 > GLOBAL の求め方は [WebApp/2 Global Idiom](Global-Idiom) を参照してください。
 
 ```js
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp/2 GlobalIdiom
+const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp/2 Global Idiom
 
 const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
 const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
 const nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
 
-let env = { // EnvironmentDetection
+let env = { // Environment Detection
   isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
   isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
   isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
