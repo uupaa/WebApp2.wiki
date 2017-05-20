@@ -15,17 +15,17 @@ const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global
 
 - electron や Node.js のように `GLOBAL` が既に存在する環境では global の値で GLOBAL を上書きします
 - `GLOBAL` が undefined の場合は WebModuleIdiom のコードを環境の都合に合わせて評価し、Global Object を獲得します
-- Worker 環境における scope の実体は WorkerGlobalScope になります
+- scope は WorkerGlobalScope です
 
 | platform           | this   | self   | global | expression and result |
 |--------------------|--------|--------|--------|-----------------------|
-| Browser            | window | window |        | `(window ││ 0).self ││ (true) ? window : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| Browser            | window | window |        | `(this ││ 0).self ││ (true) ? window : undefined`<br />→ `(window).self ││ window`<br />→ `window.self ││ window`<br />→ Window Object |
 | ESModules          |        | window |        | `(undefined ││ 0).self ││ (true) ? window : undefined`<br />→ `(0).self ││ window`<br />→ `undefined ││ window`<br />→ Window Object |
-| Worker             | scope  | scope  |        | `(scope ││ 0).self ││ (true) ? scope : undefined`<br />→ `(scope).self`<br />→ `scope.self`<br />→ WorkerGlobalScope Object |
-| Node.js            | global |        | global | `(global ││ 0).self ││ (false) ? undefined : global`<br />→ `(global).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object |
+| Worker             | scope  | scope  |        | `(scope ││ 0).self ││ (true) ? scope : undefined`<br />→ `(scope).self ││ scope`<br />→ `scope.self ││ scope`<br />→ WorkerGlobalScope Object |
+| Node.js            | global |        | global | `(global ││ 0).self ││ (false) ? undefined : global`<br />→ `(global).self ││ global`<br />→ `undefined ││ global`<br />→ Global Object |
 | Electron<br>main   |        |        | global | `(undefined ││ 0).self ││ (false) ? undefined : global`<br />→ `(0).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object |
-| Electron<br>render | window | window | global | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
-| NW.js<br>node<br>context    | global | global | global | `(global ││ 0).self ││ (true) ? global : global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object |
-| NW.js<br>browser<br>context | window | window |        | `(window ││ 0).self ││ (true) ? window : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| Electron<br>render | window | window | global | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self ││ self`<br />→ `window.self ││ self`<br />→ Window Object |
+| NW.js<br>node<br>context    | global | global | global | `(global ││ 0).self ││ (true) ? global : global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ Global Object |
+| NW.js<br>browser<br>context | window | window |        | `(window ││ 0).self ││ (true) ? window : undefined`<br />→ `(window).self ││ window `<br />→ `window.self ││ window`<br />→ Window Object |
 
 
