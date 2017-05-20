@@ -1,6 +1,6 @@
 App.js は WebApp/2 の Bootstrap ファイルです。
 
-WebApplication の初期設定と起動処理を行います。
+WebApplication の初期設定と起動処理を簡潔に記述する場所です。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
