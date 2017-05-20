@@ -10,7 +10,6 @@ HTTP/2 + ESModules で開発を進めるためには、 nginx や h2o などの�
 作成されるファイルは、 server.key, server.crt, server.csr の3つです。
 
 ```sh
-openssl req -days 365 -new -nodes -newkey rsa:4096 -x509 -keyout cert.pem -out cert.pem
 openssl genrsa -out server.key 2048
 openssl req -new -key server.key -out server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
 openssl x509 -in server.csr -days 3650 -req -signkey server.key > server.crt
