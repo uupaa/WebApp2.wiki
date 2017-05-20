@@ -2,8 +2,9 @@
 
 - [App](App)
 - [AppGlobal](AppGlobal)
-    - [env])AppGlobal#appglobalenv)
+    - [env](AppGlobal#appglobalenv)
     - [vars](AppGlobal#appglobalvars)
     - [flags](AppGlobal#appglobalflags)
+    - [global](AppGlobal#appglobalglobal)
 - [Keywords](Keywords)
 - [EnvironmentDetection](EnvironmentDetection)
