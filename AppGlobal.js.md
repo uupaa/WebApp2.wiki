@@ -1,39 +1,30 @@
 AppGlobal.js は App 全体から利用する変数と設定を管理するモジュールです。
 
 ```js
-/* --- technical terms / data structures -------------------
-- AppGlobal.js
-  - https://github.com/uupaa/ESModules/wiki/AppGlobal.js
-
-- WebModuleGlobalIdiom
-  - https://github.com/uupaa/WebModule/wiki/WebModuleGlobalIdiom
-
-- Environment Detection
-  - https://github.com/uupaa/WebModule/wiki/EnvironmentDetection
- */
+// --- technical terms / data structures -------------------
+// [AppGlobal.js]( https://github.com/uupaa/ESModules/wiki/AppGlobal.js )
+// [WebModuleGlobalIdiom]( https://github.com/uupaa/WebModule/wiki/WebModuleGlobalIdiom )
+// [EnvironmentDetection]( https://github.com/uupaa/WebModule/wiki/EnvironmentDetection )
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
+let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
 
-// WebModuleGlobalIdiom
-let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
-
-// Environment Detection
 let hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
-let processType = !!(GLOBAL.process || 0).type; // Electron(render and main)
+let processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
 let nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
-let env = {
-  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser and Worker
+let env = { // EnvironmentDetection
+  isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
   isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
   isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
   isNW:        hasGlobal && !processType &&  nativeTimer, // NW.js
-  isElectron:  hasGlobal &&  processType,                 // Electron(render and main)
+  isElectron:  hasGlobal &&  processType,                 // Electron(render or main)
 };
 
-let vars = Object.create(null);
+let vars = Object.create(null); // has not prototype
 
 let flags = {
-  debug:    0, // debug mode
-  verbose:  0, // verbose mode
+  debug:   0, // debug mode (0: no debug, 1: publish vars, 2: type assert)
+  verbose: 0, // verbose mode (0: no verbose, 1: verbose, 2: verbose verbose)
   set: function(options = { debug: 0, verbose: 0 }) {
     this.debug   = options.debug   || 0;
     this.verbose = options.verbose || 0;
@@ -53,6 +44,31 @@ export let AppGlobal = {
   flags:  flags,   // AppGlobal.flags
   global: GLOBAL,  // AppGlobal.global
 };
+```
+
+
+## AppGlobal.env
+
+AppGlobal.env には [EnvironmentDetection](EnvironmentDetection) から得た、動作環境に関する情報が設定されています。
+
+| values                   |                                 |
+|--------------------------|---------------------------------|
+| AppGlobal.env.isBrowser  | Browser または Worker で true    |
+| AppGlobal.env.isWorker   | Worker で true                  |
+| AppGlobal.env.isNode     | Node.js で true                 |
+| AppGlobal.env.isNW       | NW.js で true                   |
+| AppGlobal.env.isElectron | Electron で true                |
+
+```
+import { AppGlobal } from "./AppGlobal.js";
+
+let env = AppGlobal.env;
+
+if (env.isElectron || env.isNW) { // Electron または NW.js
+    ...
+} else if (env.isBrowser) { // Browser または Worker
+    ...
+} 
 ```
 
 ## AppGlobal.vars
@@ -110,38 +126,13 @@ AppGlobal.flags.verbose // -> 0
 
 ## AppGlobal.global
 
-AppGlobal.global は [WebModuleGlobalIdiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。その環境で利用できるAPIを判別し、利用する際に利用します。
+AppGlobal.global は [WebModuleGlobalIdiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
 
-if ("alert" in AppGlobal.global) {
+if ("alert" in AppGlobal.global) { // window.alert が存在するか?
   alert("HELLO WORLD");
 }
 ```
 
-## AppGlobal.env
-
-AppGlobal.env には動作環境を特定するための定数(isXxx)が設定されています。
-
-詳しくは [EnvironmentDetection](EnvironmentDetection) を参照してください。
-
-| values                   |                                 |
-|--------------------------|---------------------------------|
-| AppGlobal.env.isBrowser  | Browser, WebWorkers で true |
-| AppGlobal.env.isWorker   | WebWorkers で true |
-| AppGlobal.env.isNode     | Node.js で true |
-| AppGlobal.env.isNW       | NW.js で true |
-| AppGlobal.env.isElectron | Electron で true |
-
-```
-import { AppGlobal } from "./AppGlobal.js";
-
-let env = AppGlobal.env;
-
-if (env.isElectron || env.isNW) {
-    ...
-} else if (env.isBrowser) {
-    ...
-} 
-```
