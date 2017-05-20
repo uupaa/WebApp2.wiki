@@ -99,5 +99,11 @@ Docket公式の nginx の Dockerfile は [github リポジトリ](https://github
 Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
 
 自己署名証明書を使用しているため "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
+
+![](https://gyazo.com/af5dc5e2fad734cedfcb8938e443ee8e.png)
+
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
+
+![](https://gyazo.com/258f9b2195a0993f43958bda0109d78c.png)
+
 
