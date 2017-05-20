@@ -1,8 +1,9 @@
 [Overview](Home)
 
-- [App.js](App.js)
-- [AppGlobal.js](AppGlobal.js)
-    - [AppGlobal.flags](AppGlobal.js#appglobalflags)
-    - [AppGlobal.vars](AppGlobal.js#appglobalvars)
+- [App](App)
+- [AppGlobal](AppGlobal)
+    - [env])AppGlobal#appglobalenv)
+    - [vars](AppGlobal#appglobalvars)
+    - [flags](AppGlobal#appglobalflags)
 - [Keywords](Keywords)
 - [EnvironmentDetection](EnvironmentDetection)
