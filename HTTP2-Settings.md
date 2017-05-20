@@ -1,13 +1,12 @@
-HTTP/2 + ESModules で開発を進めるためには、 nginx や h2o などのサーバを用意し HTTP/2 を有効にするための設定を追加する必要があります。
+HTTP/2 + ESModules で開発を進めるためには、 Nginx や H2O などの HTTP/2 対応のサーバを用意し、さらに HTTP/2 を有効にするための設定を追加する必要があります。
 
 このエントリでは nginx を使用する場合を想定した設定方法について説明します。
 
-まずはサーバの自己証明書を作成し、nginx.conf にHTTP/2 の設定を追加することで行います。
-
+まずは[サーバの自己署名証明書](Self-signed-certificate)を作成します。次に nginx.conf にHTTP/2 の設定を追加します。
 
 ## nginx.conf に HTTP/2 の設定を追加する
 
-作成した自己証明書と HTTP/2 の設定を nginx.conf に追記します。
+作成した自己署名証明書と HTTP/2 の設定を nginx.conf に追記します。
 
 ```diff
 +        listen              443 ssl http2;
@@ -17,9 +16,4 @@ HTTP/2 + ESModules で開発を進めるためには、 nginx や h2o などの�
 +        ssl_certificate_key server.key;
 +        ssl_session_cache   shared:ssl_session_cache:10m;
 ```
-
-以下が参考になるでしょう。
-
-- [DockerHub 公式の nginx イメージ用の nginx.conf](nginx.conf#dockerhub)
-- [Mac brew でインストールした nginx用の nginx.conf](nginx.conf#mac-brew) 
 
