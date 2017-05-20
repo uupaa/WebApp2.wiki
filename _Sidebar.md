@@ -6,6 +6,6 @@
 - [Keywords](Keywords)
 - [GlobalObject Idiom](GlobalObject-Idiom)
 - [Environment Detection](Environment-Detection)
-- nginx.conf
+- nginx.conf examples
   - [DockerHub nginx](nginx.conf#docker)
   - [mac brew nginx](nginx.conf#mac-brew)
