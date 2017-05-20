@@ -4,16 +4,6 @@ HTTP/2 + ESModules で開発を進めるためには、 nginx や h2o などの�
 
 まずはサーバの自己証明書を作成し、nginx.conf にHTTP/2 の設定を追加することで行います。
 
-## 自己証明書を作成する
-
-以下のコマンドで有効期限が10年の自己証明書を作成します。
-作成されるファイルは、 server.key, server.crt, server.csr の3つです。
-
-```sh
-openssl genrsa -out server.key 2048
-openssl req -new -key server.key -out server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
-openssl x509 -in server.csr -days 3650 -req -signkey server.key > server.crt
-```
 
 ## nginx.conf に HTTP/2 の設定を追加する
 
