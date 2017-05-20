@@ -1,6 +1,6 @@
 DockerHub 公式 nginx イメージを使って HTTP/2 を有効にする場合の nginx.conf の例です。
 
-```conf
+```nginx
 user  nginx;
 worker_processes  1;
 
