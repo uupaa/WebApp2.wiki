@@ -8,12 +8,18 @@ HTTP/2 + ESModules で開発を進めるためには、 Nginx や H2O などの 
 
 作成した自己署名証明書と HTTP/2 の設定を nginx.conf に追記します。
 
-```diff
-+        listen              443 ssl http2;
-+        ssl_prefer_server_ciphers on;
-+        ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-+        ssl_certificate     server.crt;
-+        ssl_certificate_key server.key;
-+        ssl_session_cache   shared:ssl_session_cache:10m;
+```nginx
+server {
+  :
+  :
+        listen              443 ssl http2;
+        ssl_prefer_server_ciphers on;
+        ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
+        ssl_certificate     server.crt;
+        ssl_certificate_key server.key;
+        ssl_session_cache   shared:ssl_session_cache:10m;
+  :
+  :
+}
 ```
 
