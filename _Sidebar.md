@@ -7,5 +7,5 @@
 - [GlobalObject Idiom](GlobalObject-Idiom)
 - [Environment Detection](Environment-Detection)
 - nginx.conf
-  - [Docker nginx](nginx.conf)
-  - [mac brew nginx](nginx.conf)
+  - [Docker nginx](nginx.conf#docker)
+  - [mac brew nginx](nginx.conf#mac-brew)
