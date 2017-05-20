@@ -1,4 +1,4 @@
-このwikiでは、これまでのWebフロントエンドの開発手法と、私達が提案する新しい開発手法(WebApp2)について説明していきます。
+このwikiでは、これまでのWebフロントエンドの開発手法と、私達が提案する新しい開発手法(WebApp/2)について説明していきます。
 
 ## これまでのWebフロントエンド開発手法
 
@@ -30,7 +30,7 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 
 2014年頃から、 **これからは HTTP を使わず HTTPS を使いましょう** という流れが発生します。
 
-- HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016/4 に運用を開始しました
+- HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016年に運用を開始しました
 - [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only), [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) や [ServiceWorker](https://developer.mozilla.org/ja/docs/Web/API/ServiceWorker_API/Using_Service_Workers) といった先進的な JavaScript API は HTTPS のみで動作するように制限が加えられています。また、**今後実装されるパワフルな API は基本的に HTTP では動作させない方針**との発表があります
 - [今後「HTTPサイトは安全ではないと明示する」という発表](https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure)がChromeセキュリティチームからありました
 
@@ -44,12 +44,12 @@ Web開発に関わるプログラマー全員の作業時間を削り続ける�
 > もちろんパフォーマンスを測定した結果、 従来の手法(bundler, transpile)を採用したほうが良い結果となる場合もあると思いますが、それはあくまで実際の環境で測定してからになります
 
 
-## WebApp2
+## WebApp/2
 
-WebApp2 は Container(Docker) + HTTP/2 + ESModules で構成された WebApplication の略称です。
-WebApp2 を採用することでWebフロントエンドのプログラミングは劇的にシンプルになります。
+WebApp/2 は Container(Docker) + HTTP/2 + ESModules で構成された WebApplication の略称です。
+WebApp/2 を採用することでWebフロントエンドのプログラミングは劇的にシンプルになります。
 
-WebApp2 は開発現場が抱えていた復数の問題を同時に解決します。
+WebApp/2 は開発現場が抱えていた復数の問題を同時に解決します。
 
 - ESModules は ECMAScript で標準化された仕様です。これまでのような「これが最新のベスト・プラクティスだ!!」といった煽り文句や、流行り廃りとは一定の距離をおけるようになります
 - コンテナを使う事で個人の開発環境に依存せず開発できます。他の人に環境をそのまま渡す事もできます
@@ -57,9 +57,9 @@ WebApp2 は開発現場が抱えていた復数の問題を同時に解決しま
   - 個人の趣向やこだわりを持ち込まずに開発できます。チームビルドが簡単になります
   - 異様に作り込まれたコンパイルシステムやツールチェーンはあっという間に負債化します。必要最小限に留める事で結果的にシステムは長持ちします
 
-WebApp2 を採用することで変化する点と変化しない点をまとめるとこのようになります。
+WebApp/2 を採用することで変化する点と変化しない点をまとめるとこのようになります。
 
-|                 | 2017 までの開発手法  | WebApp2 を使った開発    |
+|                 | 2017 までの開発手法  | WebApp/2 を使った開発    |
 |-----------------|----------------------|-------------------------|
 | protocol        | HTTP/HTTPS           | HTTP/2                  |
 | debug proxy     | Charles 3/4          | Charles 4 (HTTP/2対応)  |
