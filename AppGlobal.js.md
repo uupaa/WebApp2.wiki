@@ -7,11 +7,11 @@ AppGlobal.js は App 全体から利用する変数と設定を管理するモ�
 // [EnvironmentDetection]( https://github.com/uupaa/WebModule/wiki/EnvironmentDetection )
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
-let GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
+const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
 
-let hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
-let processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
-let nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
+const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
+const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
+const nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
 let env = { // EnvironmentDetection
   isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
   isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
