@@ -6,6 +6,7 @@
 - [Keywords](Keywords)
 - [GlobalObject Idiom](GlobalObject-Idiom)
 - [Environment Detection](Environment-Detection)
+- [Create Nginx Docker Image](Create-Nginx-Docker-Image)
 - [HTTP/2 settings](HTTP2-Settings)
   - nginx.conf examples
     - [DockerHub](nginx.conf#dockerhub)
