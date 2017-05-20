@@ -7,12 +7,12 @@ AppGlobal.js は WebApp/2 全体から利用する変数と設定を管理する
 // [EnvironmentDetection]( https://github.com/uupaa/WebModule/wiki/EnvironmentDetection )
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
-const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebModuleGlobalIdiom
+const GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // WebApp/2 Global Idiom
 
 const hasGlobal   = !!GLOBAL.global;              // Node.js, NW.js, Electron
 const processType = !!(GLOBAL.process || 0).type; // Electron(render or main)
 const nativeTimer = !!/native/.test(setTimeout);  // Node.js, Electron(main)
-let env = { // EnvironmentDetection
+let env = { // Environment Detection
   isBrowser:  !hasGlobal && "document"       in GLOBAL,   // Browser, Worker
   isWorker:   !hasGlobal && "WorkerLocation" in GLOBAL,   // Worker
   isNode:      hasGlobal && !processType && !nativeTimer, // Node.js
@@ -49,7 +49,7 @@ export let AppGlobal = {
 
 ## AppGlobal.env
 
-AppGlobal.env には [EnvironmentDetection](EnvironmentDetection) から得た、動作環境に関する情報が設定されています。
+AppGlobal.env には [動作環境の判別結果](Environment-Detection)が格納されています。
 
 | values                   |                                 |
 |--------------------------|---------------------------------|
@@ -126,7 +126,7 @@ AppGlobal.flags.verbose // -> 0
 
 ## AppGlobal.global
 
-AppGlobal.global は [WebModuleGlobalIdiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
+AppGlobal.global は [WebApp/2 Global Idiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
