@@ -1,8 +1,11 @@
 [Overview](Home)
 
 - [npm run](npm-run)
-  - [build:image](npm-run#npm-run-buildimage), [remove:image](npm-run#npm-run-removeimage)
-  - [start:app](npm-run#npm-run-startapp), [stop:app](npm-run#npm-run-stopapp), [restart:app](npm-run#npm-run-restartapp)
+  - [build:image](npm-run#npm-run-buildimage)
+  - [remove:image](npm-run#npm-run-removeimage)
+  - [start:app](npm-run#npm-run-startapp)
+  - [stop:app](npm-run#npm-run-stopapp)
+  - [restart:app](npm-run#npm-run-restartapp)
   - [cp:app](npm-run#npm-run-cpapp)
 - [App](App)
 - [AppGlobal](AppGlobal)
