@@ -222,6 +222,5 @@ API Proxy用の設定です、開発中に必要となる CORS 用のヘッダ�
             proxy_set_header Host $http_host;
             proxy_set_header X-NginX-Proxy true;
         }
-    }
 ```
 
