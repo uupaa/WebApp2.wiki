@@ -157,3 +157,10 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 - CMD コマンドは、コンテナ上で実際にコマンドを実行してみます
 
 失敗する箇所を特定し、Dockerfile の構成を見直していきます。
+
+リトライする場合は以下の手順で、webapp2-nginx イメージを再生成します。
+
+- `docker ps -a` でコンテナの状態を確認します。 起動していたら `docker stop app` で停止させます
+- `docker rm app` でコンテナを削除します
+- `docker images` で webapp2-nginx のイメージID を探し、 `docker rmi {イメージID}` で削除します
+- `docker build -t webapp2-nginx .` で webapp2-nginx を再生成します
