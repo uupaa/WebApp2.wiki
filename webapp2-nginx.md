@@ -96,12 +96,4 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
 Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
 
-自己署名証明書を使用しているため "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
-
-![](https://gyazo.com/164c7f29659f92ac553e486d9e7ec02d.png)
-
-localhost を例外としてアクセスを許可することでアクセスが可能になります。
-
-![](https://gyazo.com/258f9b2195a0993f43958bda0109d78c.png)
-
-
+[自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
