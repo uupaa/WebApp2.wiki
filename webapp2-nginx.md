@@ -21,7 +21,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
 ## Create Image
 
-1. 必要に応じて `npm run create:server:certificate` で[自己証明書](https://github.com/uupaa/WebApp2/wiki/HTTP2-Settings#%E8%87%AA%E5%B7%B1%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B)を更新します。この手順は省略可能です。実行すると以下のコマンドが実行されます
+1. 必要に応じて `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を更新します。この手順は省略可能です。実行すると以下のコマンドが実行されます
 
   ```sh
   cd conf
@@ -104,6 +104,5 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
 
 ![](https://gyazo.com/258f9b2195a0993f43958bda0109d78c.png)
-
 
 
