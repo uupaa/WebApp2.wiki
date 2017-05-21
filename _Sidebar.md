@@ -5,7 +5,7 @@
   - [env](AppGlobal#appglobalenv), [vars](AppGlobal#appglobalvars), [flags](AppGlobal#appglobalflags), [global](AppGlobal#appglobalglobal)
 - [Keywords](Keywords)
 - Idioms
-  - [GlobalObject Idiom](GlobalObject-Idiom)
+  - [GlobalObject](GlobalObject)
   - [Environment Detection](Environment-Detection)
 - [Self-signed certificate](Self-signed-certificate)
 - [webapp2-nginx](webapp2-nginx)
