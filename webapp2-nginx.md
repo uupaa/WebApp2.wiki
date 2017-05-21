@@ -22,7 +22,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
 ## Create Image
 
-1. 必要に応じて `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を更新します。この手順は省略可能です。実行すると以下のコマンドが実行されます
+1. `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
 
   ```sh
   cd conf
@@ -67,7 +67,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           README.md
   ```
 
-3. `npm run build:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが実行されます
+3. `npm run build:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが展開され実行されます
 
   ```sh
   docker build -t webapp2-nginx .
