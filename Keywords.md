@@ -89,24 +89,7 @@ IE11は開発終了によりランタイムになりました。
 ## IE 11
 
 IE 11 のシェアは PC で 6%, PC+モバイルで 3% です([2017/05](http://gs.statcounter.com/browser-version-partially-combined-market-share#monthly-201604-201704))。この値は企業内からの利用が主で、今後も減少し続けます。
-また、IE 11 の開発は2015年で正式に終了し、IE はブラウザからランタイム(企業内アプリケーションを実行するための環境)に格下げになりました。
+また、IE の開発は2015年で正式に終了し、IE はブラウザからランタイム(企業内アプリケーションを実行するための環境)に格下げになりました。
 
-WebApp/2 は IE11 では利用できません。
-
-Webフロントエンドの開発に直接携わらない方々は、IEに関する知識が更新されておらず「IE対応は当然でしょ?」という反応を示す事がありますが、
-このような方々を相手に WebApp/2 を利用したい場合は、客観的な数字を根拠に説明と説得が必要となるでしょう。
-
-## Browsers
-
-Chrome, Safari, Firefox, Edge が現在の主要なブラウザです。 IE は既に主要なブラウザから外れています。
-
-- Chromium は Chrome の元となる OSS のブラウザです
-- Opera, Vivaldi は Chromium をベースにUI部分を構築した Chrome based browser です
-- Android 4.4 以上の Android System WebView は Chromium based browser です。 Android 4.4 以下では WebKit をベースとした独自のブラウザが使用されていました
-- Safari は WebKit を元に UI部分を構築した WebKit based browser です
-- iOS で利用できるブラウザは Safari または、UIWebKit, WKWebKit をベースとしたブラウザに限定されています。iOS Chrome も WKWebKit をベースにUI部分を構築したブラウザです
-- IE 6/7/8/9/10 の開発とサポートは既に終了しています
-- IE 11 は Windows 7/8.1/10 で利用できますが既に開発は終了しています。 IE 11 に搭載されている機能は 2012年相当の水準しかありません
-- IE 11 は Windows 7/8.1 のデフォルトブラウザです。Windows 10 では Edge がデフォルトブラウザです
-
+WebApp/2 は IE 11 では利用できません。
 
