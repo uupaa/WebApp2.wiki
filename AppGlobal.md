@@ -150,6 +150,9 @@ if ("alert" in AppGlobal.global) { // window.alert が存在するか?
 
 AppGlobal.modules はアプリ全体で使用するインスタンスやクラス, 関数を格納するためのオブジェクトです。 WebApp/2 における namespace の役割を持ちます。
 
+ESModules の import ... from "./path" 構文には弱点があり、モジュールの設置場所(path)を意識せずモジュールを使用することができません。
+AppGlobal.modules はその弱点を補うためのものです。
+
 ```js
 let modules = {
   add: function(name, entity) {
@@ -171,7 +174,7 @@ AppGlobal.modules.add("FooBar", FooBar);
 AppGlobal.modules.add("FooBar2000", FooBar2000);
 ```
 
-以下のようにすることで、 import ... from "path" 構文の path の場所を気にせずモジュールを使用することができます。
+以下のようにすることで、モジュールの設置場所を気にせず(importを使わず)、モジュールを利用することができます。
 
 ```js
 // Buzz.js
