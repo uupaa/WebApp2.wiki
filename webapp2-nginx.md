@@ -56,7 +56,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           ▸ lib/                    [*] -> /usr/share/nginx/html/lib/
             index.html              [*] -> /usr/share/nginx/html/index.html
         ▾ conf/
-            docker.nginx.conf       [*] -> /etc/nginx/nginx.conf
+            webapp2-nginx.conf      [*] -> /etc/nginx/nginx.conf
             webapp2-server.crt      [*] -> /etc/nginx/webapp-server.crt
             webapp2-server.csr
             webapp2-server.key      [*] -> /etc/nginx/webapp-server.key
@@ -70,7 +70,6 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
   ```sh
   docker build -t webapp2-nginx .
-  docker images
   ```
 
 4. 必要に応じて conf/docker.nginx.conf を編集します。この手順は省略可能です。
@@ -78,22 +77,19 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
   ```nginx
   server {
-        listen              443 ssl http2;
-        ssl_prefer_server_ciphers on;
-        ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-        ssl_certificate     webapp2-server.crt;
-        ssl_certificate_key webapp2-server.key;
-        ssl_session_cache   shared:ssl_session_cache:10m;
+    listen              443 ssl http2;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
+    ssl_certificate     webapp2-server.crt;
+    ssl_certificate_key webapp2-server.key;
+    ssl_session_cache   shared:ssl_session_cache:10m;
   }
   ```
 
 5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが実行されます。
 
   ```sh
-  docker stop app;
-  docker rm app; 
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
-  docker ps -a
   ```
 
 Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
@@ -108,30 +104,39 @@ conf/webapp2-nginx.conf や Dockerfile の内容に問題があると、app コ�
 
 ### nginx.conf の問題を特定する
 
-nginx.conf の問題を特定するには2つ方法が考えられます。
+nginx.conf の問題を特定するには以下の2つ方法が考えられます。
 
-1. ホストOS(mac)上で、conf/webapp2-nginx.conf をテストします
-  - まずは元からある /usr/local/etc/nginx/nginx.conf を一時的に退避します
-  - `mv /usr/local/etc/nginx/nginx.conf /usr/local/etc/nginx/nginx.conf.org` で nginx.conf を退避し
-  - `cp conf/webapp2-nginx.conf /usr/local/etc/nginx/nginx.conf` で置き換えます
+1. ホストOS(mac)上で conf/webapp2-nginx.conf をテスト
+  - 作業を行う前に /usr/local/etc/nginx/nginx.conf を退避し conf/webapp-2-nginx.conf で上書きします。後で忘れずに戻してください
+    - 退避: `mv    /usr/local/etc/nginx/nginx.conf     /usr/local/etc/nginx/nginx.conf.org`
+    - 上書: `cp -i conf/webapp2-nginx.conf /usr/local/etc/nginx/nginx.conf`
+    - 戻す: `mv -f /usr/local/etc/nginx/nginx.conf.org /usr/local/etc/nginx/nginx.conf`
   - mac と docker ではインストール先が異なるため /usr/local/etc/nginx/nginx.conf のパスを調整します
-    - 公開ディレクトリを変更する /usr/share/nginx/html → /Users/uupaa/workspace などに変更します
-    - ログの出力先を変更する /var/log/nginx/*.log → logs/*.log に変更するか出力設定をコメントアウトします
-  - sudo nginx -t で nginx.conf をテストします
-  - テストが終わったら `mv -f /usr/local/etc/nginx/nginx.conf.org /usr/local/etc/nginx/nginx.conf` で nginx.conf を元に戻します
+    - 公開ディレクトリを変更する: /usr/share/nginx/html → /Users/uupaa/workspace などに変更します
+    - ログの出力先を変更する: /var/log/nginx/*.log → logs/*.log に変更するか出力設定をコメントアウトします
+  - sudo nginx -t で nginx.conf をテストします。エラーがある場合は修正します
 
-2. コンテナ上で conf/webapp2-nginx.conf をテストします
+2. コンテナ上で conf/webapp2-nginx.conf をテスト
   - `docker run -it --name app webapp2-nginx bash` を使い対話モードで app コンテナを起動します(ログインした状態になります)
   - `cat /etc/nginx/nginx.conf | more` で nginx.conf の内容を確認します
-  - `nginx -t` で設定ファイルの内容を確認します。エラーがある場合は修正します
+  - `nginx -t` で nginx.conf をテストします。エラーがある場合は修正します
+
+    ```sh
+    root@4f07e280b7ff:/# nginx -t
+    2017/05/21 09:56:59 [warn] 5#5: conflicting server name "localhost" on 0.0.0.0:80, ignored
+    nginx: [warn] conflicting server name "localhost" on 0.0.0.0:80, ignored
+    nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+    nginx: configuration file /etc/nginx/nginx.conf test is successful
+    ```
+
 
 ### Dockerfile の問題を特定する
 
 Dockerfile に問題がある場合は対話モードでコンテナにログインして作業を進めます。
 
-`docker run -it --name app webapp2-nginx bash` を使い対話モードで app コンテナを起動します(ログインした状態になります)。
+`docker run -it --name app webapp2-nginx bash` で app コンテナを起動します(ログインした状態になります)。
 
-別のターミナルを開き Dockerfile の内容を上から順番に手作業で実行してみます。
+別のターミナルを開き Dockerfile の内容を上から順番に一つずつ手作業で実行してみます。
 
 - COPY コマンドは docker cp コマンドで代用します
 
@@ -152,5 +157,3 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 - CMD コマンドは、コンテナ上で実際にコマンドを実行してみます
 
 失敗する箇所を特定し、Dockerfile の構成を見直していきます。
-
-
