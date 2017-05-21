@@ -3,7 +3,7 @@
 WebApp/2 は Browser, Worker, Node.js, NW.js, Electron など様々な環境で動作します。
 この様々な環境で動作する JavaScript を実現するためには、Global Object を獲得し、その環境で利用可能なAPIを知る必要があります。
 
-## WebApp/2 GlobalObject
+## WebApp/2 GlobalObject Idiom
 
 様々な環境で Global Object を取得する Idiom を WebApp/2 GlobalObject Idiom と呼びます。
 
