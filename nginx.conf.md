@@ -69,29 +69,29 @@ http {
             root   html;
         }
 
-        # API proxy settings (add CORS header)
+        ## API proxy settings (add CORS header)
+        ##
+        ## [1] request:               https://localhost/api/xxx/yyy/zzz
+        ## [2] endpoint:                               /api/xxx/yyy/zzz
+        ## [3] redirect: https://api-server.example.com/api/xxx/yyy/zzz
+        #location /api/ { # [2]
+        #    proxy_http_version 1.1;
+        #    proxy_pass https://api-server.example.com/api/; # [3]
         #
-        # [1] request:               https://localhost/api/xxx/yyy/zzz
-        # [2] endpoint:                               /api/xxx/yyy/zzz
-        # [3] redirect: https://api-server.example.com/api/xxx/yyy/zzz
-        location /api/ { # [2]
-            proxy_http_version 1.1;
-            proxy_pass https://api-server.example.com/api/; # [3]
-
-            add_header Access-Control-Allow-Origin *;
-            add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
-            add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
-            add_header Access-Control-Allow-Credentials true;
-
-            proxy_force_ranges on; # https://gist.github.com/uupaa/ad00a1912b5770b0023d
-
-            # Please comment out below settings, if it does not work.
-            #
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header Host $http_host;
-            proxy_set_header X-NginX-Proxy true;
-        }
+        #    add_header Access-Control-Allow-Origin *;
+        #    add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
+        #    add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
+        #    add_header Access-Control-Allow-Credentials true;
+        #
+        #    proxy_force_ranges on; # https://gist.github.com/uupaa/ad00a1912b5770b0023d
+        #
+        #    # Please comment out below settings, if it does not work.
+        #    #
+        #    proxy_set_header X-Real-IP $remote_addr;
+        #    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        #    proxy_set_header Host $http_host;
+        #    proxy_set_header X-NginX-Proxy true;
+        #}
     }
 }
 ```
@@ -157,29 +157,29 @@ http {
             root   html;
         }
 
-        # API proxy settings (add CORS header)
+        ## API proxy settings (add CORS header)
+        ##
+        ## [1] request:               https://localhost/api/xxx/yyy/zzz
+        ## [2] endpoint:                               /api/xxx/yyy/zzz
+        ## [3] redirect: https://api-server.example.com/api/xxx/yyy/zzz
+        #location /api/ { # [2]
+        #    proxy_http_version 1.1;
+        #    proxy_pass https://api-server.example.com/api/; # [3]
         #
-        # [1] request:               https://localhost/api/xxx/yyy/zzz
-        # [2] endpoint:                               /api/xxx/yyy/zzz
-        # [3] redirect: https://api-server.example.com/api/xxx/yyy/zzz
-        location /api/ { # [2]
-            proxy_http_version 1.1;
-            proxy_pass https://api-server.example.com/api/; # [3]
-
-            add_header Access-Control-Allow-Origin *;
-            add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
-            add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
-            add_header Access-Control-Allow-Credentials true;
-
-            proxy_force_ranges on; # https://gist.github.com/uupaa/ad00a1912b5770b0023d
-
-            # Please comment out below settings, if it does not work.
-            #
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header Host $http_host;
-            proxy_set_header X-NginX-Proxy true;
-        }
+        #    add_header Access-Control-Allow-Origin *;
+        #    add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
+        #    add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
+        #    add_header Access-Control-Allow-Credentials true;
+        #
+        #    proxy_force_ranges on; # https://gist.github.com/uupaa/ad00a1912b5770b0023d
+        #
+        #    # Please comment out below settings, if it does not work.
+        #    #
+        #    proxy_set_header X-Real-IP $remote_addr;
+        #    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        #    proxy_set_header Host $http_host;
+        #    proxy_set_header X-NginX-Proxy true;
+        #}
     }
 }
 ```
@@ -220,4 +220,5 @@ API Proxy用の設定です、開発中に必要となる CORS 対策用のヘ�
             proxy_set_header X-NginX-Proxy true;
         }
 ```
+
 
