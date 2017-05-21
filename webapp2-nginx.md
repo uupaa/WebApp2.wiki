@@ -66,13 +66,13 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           README.md
   ```
 
-3. `npm run build:app:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが実行されます
+3. `npm run build:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが実行されます
 
   ```sh
   docker build -t webapp2-nginx .
   ```
 
-4. 必要に応じて conf/docker.nginx.conf を編集します。この手順は省略可能です。
+4. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
    デフォルトのHTTP/2の設定は以下のようになっています
 
   ```nginx
@@ -90,12 +90,22 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
   ```sh
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
+  docker cp app app:/usr/share/nginx/html/
   ```
 
 Chrome を起動し、ホスト側のOSから https://localhost/app/ にアクセスしてみてください。
 [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
 
-起動中の **app** コンテナを停止するには、 `npm stop` を実行します。
+## まとめ
+
+- webapp2-nginx をビルドするには `npm run build:image` を行います
+- webapp2-nginx を削除するには `npm run remove:image` を行います
+- app コンテナを起動するには `npm start` を行います
+- app コンテナを停止するには `npm stop` を行います
+- app コンテナを再起動するには `npm restart` を行います
+- コンテンツを更新したら `npm run cp` を行い、コンテナ側にファイルをコピーしてください
+  - import ... で読み込まれる js はブラウザにキャッシュされます。`npm run cp` 後にブラウザキャッシュもクリアしてください
+  - Chrome DevTools の Network tab で [x] Disable cache をチェックしておいてください
 
 ## Debug Image
 
