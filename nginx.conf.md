@@ -2,18 +2,15 @@
 
 WebApp/2 ( Docker + HTTP/2 + ESModules ) 環境で開発を進めるには、Nginx や [H2O](https://github.com/h2o/h2o) などの HTTP/2 対応のサーバを用意し設定を行います。
 
-- Nginx Setting
-  - [WebApp/2](#webapp2-nginx)
-  - [Mac](#mac-nginx)
-  - [API Proxy Setting](#api-proxy-setting-nginx)
-- H2O Setting
-  - TODO:
+- [webapp2-nginx](#webapp2-nginx)
+- [mac](#mac)
+- [api proxy](#api-proxy)
 
-## WebApp2 Nginx
+## webapp2-nginx
 
-webapp2-nginx で使用する nginx.conf です。
+webapp2-nginx イメージで使用する nginx.conf です。
 
-DockerHub 公式 nginx イメージをベースに HTTP/2 を有効にしています。
+DockerHub 公式の nginx イメージをベースに HTTP/2 を有効にしています。
 
 ```nginx
 user  nginx;
@@ -99,7 +96,7 @@ http {
 }
 ```
 
-## Mac Nginx
+## mac
 
 Homebrew でインストールした nginx 用の設定です。
 
@@ -189,9 +186,9 @@ http {
 
 使用する場合は、/usr/local/etc/nginx/ 以下に webapp2-server.crt と webapp2-server.key を設置し、 **/Users/{YOUR-NAME}/{PUBLIC-DIR}** を nginx で公開するディレクトリに差し替えてから使用してください。
 
-## API Proxy Setting Nginx
+## api proxy
 
-API Proxy用の設定です、開発中に必要となる CORS 用のヘッダを付与します。
+API Proxy用の設定です、開発中に必要となる CORS 対策用のヘッダを付与します。
 
 `https://localhost/api/xxx/yyy/zzz` に対するアクセスを  
 `https://api-server.example.com/api/xxx/yyy/zzz` にリダイレクトし、ブラウザが `Access-Control-Allow-Origin` ヘッダが無いことを利用にアクセスを拒絶しないようにするためのものです。
