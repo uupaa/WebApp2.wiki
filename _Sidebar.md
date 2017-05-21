@@ -8,7 +8,7 @@
     - [api proxy](nginx.conf#api-proxy)
   - [webapp2-nginx](webapp2-nginx)
     - [create](webapp2-nginx#create-image)
-    - [debug](webapp2-nginx#debug-image)
+    - [debug](webapp2-nginx-debug)
 - [npm run](npm-run)
   - [build:image](npm-run#npm-run-buildimage)
   - [remove:image](npm-run#npm-run-removeimage)
