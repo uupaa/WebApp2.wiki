@@ -1,7 +1,7 @@
 [Overview](Home)
 
 - [Install and Setup](Install-and-Setup)
-  - [nginx](Install-Nginx)
+  - [Nginx](Install-Nginx), [Docker](Install-Docker)
   - [webapp2-nginx](webapp2-nginx)
     - [create](webapp2-nginx#create-image)
     - [debug](webapp2-nginx#debug-image)
