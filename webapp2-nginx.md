@@ -100,3 +100,57 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
 
 起動中の **app** コンテナを停止するには、 `npm stop` を実行します。
+
+## Debug Image
+
+conf/webapp2-nginx.conf や Dockerfile の内容に問題があると、app コンテナは起動直後に停止してしまいます。
+このエントリでは、問題を特定する手法について説明します。
+
+### nginx.conf の問題を特定する
+
+nginx.conf の問題を特定するには2つ方法が考えられます。
+
+1. ホストOS(mac)上で、conf/webapp2-nginx.conf をテストします
+  - まずは元からある /usr/local/etc/nginx/nginx.conf を一時的に退避します
+  - `mv /usr/local/etc/nginx/nginx.conf /usr/local/etc/nginx/nginx.conf.org` で nginx.conf を退避し
+  - `cp conf/webapp2-nginx.conf /usr/local/etc/nginx/nginx.conf` で置き換えます
+  - mac と docker ではインストール先が異なるため /usr/local/etc/nginx/nginx.conf のパスを調整します
+    - 公開ディレクトリを変更する /usr/share/nginx/html → /Users/uupaa/workspace などに変更します
+    - ログの出力先を変更する /var/log/nginx/*.log → logs/*.log に変更するか出力設定をコメントアウトします
+  - sudo nginx -t で nginx.conf をテストします
+  - テストが終わったら `mv -f /usr/local/etc/nginx/nginx.conf.org /usr/local/etc/nginx/nginx.conf` で nginx.conf を元に戻します
+
+2. コンテナ上で conf/webapp2-nginx.conf をテストします
+  - `docker run -it --name app webapp2-nginx bash` を使い対話モードで app コンテナを起動します(ログインした状態になります)
+  - `cat /etc/nginx/nginx.conf | more` で nginx.conf の内容を確認します
+  - `nginx -t` で設定ファイルの内容を確認します。エラーがある場合は修正します
+
+### Dockerfile の問題を特定する
+
+Dockerfile に問題がある場合は対話モードでコンテナにログインして作業を進めます。
+
+`docker run -it --name app webapp2-nginx bash` を使い対話モードで app コンテナを起動します(ログインした状態になります)。
+
+別のターミナルを開き Dockerfile の内容を上から順番に手作業で実行してみます。
+
+- COPY コマンドは docker cp コマンドで代用します
+
+  ```dockerfile
+  COPY conf/webapp2-nginx.conf  /etc/nginx/nginx.conf
+  COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
+  COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
+  COPY app                      /usr/share/nginx/html
+  ```
+
+  ```sh
+  docker cp conf/webapp2-nginx.conf  /etc/nginx/nginx.conf
+  docker cp conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
+  docker cp conf/webapp2-server.key  /etc/nginx/webapp2-server.key
+  docker cp app                      /usr/share/nginx/html
+  ```
+
+- CMD コマンドは、コンテナ上で実際にコマンドを実行してみます
+
+失敗する箇所を特定し、Dockerfile の構成を見直していきます。
+
+
