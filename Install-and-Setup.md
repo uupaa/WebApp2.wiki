@@ -58,5 +58,5 @@ Chrome を起動し、ホスト側のOSから https://localhost/app/ にアク�
 
 以上で環境構築は終わりです。
 
-ここから先は npm run xxx:app コマンドを使ってコンテナの制御を行い、WebApp の開発を進めます。
+ここから先は [npm run xxx:app](npm-run) コマンドを使ってコンテナの制御を行い、WebApp の開発を進めます。
 
