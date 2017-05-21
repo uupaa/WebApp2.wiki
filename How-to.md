@@ -2,5 +2,5 @@
 
 ## 事前統合したい
 
-Babel は import 構文を使ったコードを CommonJS 形式に変換することができるため、
-Bable + webpack か Bable + Browserify の組み合わせを使うことで、事前統合が可能です。
+[Babel](https://babeljs.io/) は import 構文を使ったコードを CommonJS 形式に変換することができるため、
+Bable + [webpack](https://webpack.github.io/) か Bable + [Browserify](http://browserify.org/) の組み合わせを使うことで、事前統合が可能です。
