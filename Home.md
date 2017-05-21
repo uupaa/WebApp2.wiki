@@ -63,7 +63,7 @@ WebApp/2 を採用することで変化する点と変化しない点をまと�
 | protocol        | HTTP/HTTPS           | HTTP/2                  |
 | debug proxy     | Charles 3/4          | Charles 4 (HTTP/2対応)  |
 | browser         | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| bundler         | gulp, webpack        | 基本的に不要            |
+| bundler         | gulp, webpack, Browserify | 基本的に不要            |
 | transpiler      | babel                | 基本的に不要            |
 | css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
 | programming language | ES5, ES6, ES6 + flow, TypeScript | ES6, ES6 + flow, TypeScript |
@@ -73,4 +73,5 @@ WebApp/2 を採用することで変化する点と変化しない点をまと�
 このように弱点もありますが、レガシーブラウザを切り捨てられる新規の開発案件がありましたら、ぜひ採用してみてください。
 
 ルートとなる js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、 **「今までの苦労はなんだったんだ…」** とため息が出てしまう事でしょう。
+
 
