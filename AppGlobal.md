@@ -174,7 +174,8 @@ AppGlobal.modules.add("FooBar", FooBar);
 AppGlobal.modules.add("FooBar2000", FooBar2000);
 ```
 
-以下のようにすることで、モジュールの設置場所を気にせず(importを使わず)、モジュールを利用することができます。
+以下のようにすることで、 FooBar.js の実際のパスを気にせず(import 構文を使わず)モジュールを利用することができます。
+循環参照の解決や、一部モジュールのみ遅延ロードしたい場合もこの方法で解決が可能です。
 
 ```js
 // Buzz.js
