@@ -73,30 +73,6 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
   docker build -t webapp2-nginx .
   ```
 
-4. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
-   デフォルトのHTTP/2の設定は以下のようになっています
-
-  ```nginx
-  server {
-    listen              443 ssl http2;
-    ssl_prefer_server_ciphers on;
-    ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-    ssl_certificate     webapp2-server.crt;
-    ssl_certificate_key webapp2-server.key;
-    ssl_session_cache   shared:ssl_session_cache:10m;
-  }
-  ```
-
-5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが実行されます。
-
-  ```sh
-  docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
-  docker cp app app:/usr/share/nginx/html/
-  ```
-
-Chrome を起動し、ホスト側のOSから https://localhost/app/ にアクセスしてみてください。
-[自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
-
 
 ## Debug Image
 
