@@ -1,14 +1,19 @@
-このエントリでは、自己証明書と HTTP/2 を有効にした nginx.conf の例を紹介します。 
+このエントリでは、[サーバの自己署名証明書](Self-signed-certificate)と HTTP/2 を有効にした nginx.conf の例を紹介します。
 
-- [WebApp/2](#webapp2)
-- [Mac](#mac)
-- [API Proxy Setting](#api-proxy-setting)
+WebApp/2 ( Docker + HTTP/2 + ESModules ) 環境で開発を進めるには、Nginx や [H2O](https://github.com/h2o/h2o) などの HTTP/2 対応のサーバを用意し設定を行います。
 
-## WebApp2
+- Nginx Setting
+  - [WebApp/2](#webapp2-nginx)
+  - [Mac](#mac-nginx)
+  - [API Proxy Setting](#api-proxy-setting-nginx)
+- H2O Setting
+  - TODO:
 
-webapp2-nginx で使用する nginx.conf です。 
+## WebApp2 Nginx
 
-DockerHub 公式 nginx イメージを使って HTTP/2 を有効にした nginx.conf です。
+webapp2-nginx で使用する nginx.conf です。
+
+DockerHub 公式 nginx イメージをベースに HTTP/2 を有効にしています。
 
 ```nginx
 user  nginx;
@@ -94,7 +99,7 @@ http {
 }
 ```
 
-## Mac
+## Mac Nginx
 
 Homebrew でインストールした nginx 用の設定です。
 
@@ -184,7 +189,7 @@ http {
 
 使用する場合は、/usr/local/etc/nginx/ 以下に webapp2-server.crt と webapp2-server.key を設置し、 **/Users/{YOUR-NAME}/{PUBLIC-DIR}** を nginx で公開するディレクトリに差し替えてから使用してください。
 
-## API Proxy Setting
+## API Proxy Setting Nginx
 
 API Proxy用の設定です、開発中に必要となる CORS 用のヘッダを付与します。
 
@@ -218,3 +223,4 @@ https://localhost/api/xxx/yyy/zzz に対するアクセスを https://api-server
         }
     }
 ```
+
