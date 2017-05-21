@@ -1,8 +1,8 @@
 このエントリでは、自己署名証明書(aka オレオレ証明書)の作り方と、初回アクセス時に警告が表示される問題について説明しています。
 
-## 自己証明書を作成する
+## Create
 
-以下のコマンドで有効期限が10年の自己証明書を作成します。
+以下のコマンドで有効期限が10年の自己署名証明書を作成します。
 
 以下のコマンドで作成されるファイルは、 webapp2-server.key, webapp2-server.crt, webapp2-server.csr の3つです。
 
@@ -12,9 +12,9 @@ openssl req -new -key webapp2-server.key -out webapp2-server.csr -subj "/C=JP/ST
 openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
 ```
 
-# Problem
+## Problem
 
-自己署名証明書使用時にブラウザに警告が表示されるという問題があります。
+**自己署名証明書使用時にブラウザに警告が表示される** という問題があります。
 
 自己署名証明書を使用していると、初回アクセスで "証明書に問題があります" といった警告がブラウザの画面やアドレスバーに表示されるかと思いますが、これは規定の動作です。
 
