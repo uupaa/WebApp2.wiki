@@ -7,7 +7,7 @@
 - [GlobalObject Idiom](GlobalObject-Idiom)
 - [Environment Detection](Environment-Detection)
 - [Self-signed certificate](Self-signed-certificate)
-- [Create Nginx Docker Image](Create-Nginx-Docker-Image)
+- [Docker Image](webapp2-nginx)
 - [nginx.conf](nginx.conf)
   - [webapp2-nginx](nginx.conf#webapp2-nginx)
   - [mac](nginx.conf#mac)
