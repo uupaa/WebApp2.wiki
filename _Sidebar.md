@@ -16,7 +16,7 @@
   - [stop:app](npm-run#npm-run-stopapp)
   - [restart:app](npm-run#npm-run-restartapp)
   - [cp:app](npm-run#npm-run-cpapp)
-- Structure
+- Application Structure
   - [App](App)
   - [AppGlobal](AppGlobal)
     - [env](AppGlobal#appglobalenv)
