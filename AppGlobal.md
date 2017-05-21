@@ -126,7 +126,7 @@ AppGlobal.flags.verbose // -> 0
 
 ## AppGlobal.global
 
-AppGlobal.global は [WebApp/2 Global Idiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
+AppGlobal.global は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
