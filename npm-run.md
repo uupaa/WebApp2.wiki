@@ -1,6 +1,6 @@
 このエントリでは、開発中に多用する webapp2-nginx イメージと、webapp2-nginx イメージから作成する app コンテナを操作する npm run コマンドについて説明します。
 
-|                         |                              |
+|  npm run                | function                     |
 |-------------------------|------------------------------|
 | `npm run build:image`   | webapp2-nginx をビルドします |
 | `npm run remove:image`  | webapp2-nginx を削除します |
