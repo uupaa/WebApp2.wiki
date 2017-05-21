@@ -109,12 +109,17 @@ nginx.conf の問題を特定するには以下の2つ方法が考えられま�
 
 1. ホストOS(mac)上で conf/webapp2-nginx.conf をテスト
   - 作業を行う前に /usr/local/etc/nginx/nginx.conf を退避し conf/webapp-2-nginx.conf で上書きします。後で忘れずに戻してください
-    - 退避: `mv    /usr/local/etc/nginx/nginx.conf     /usr/local/etc/nginx/nginx.conf.org`
-    - 上書: `cp -i conf/webapp2-nginx.conf /usr/local/etc/nginx/nginx.conf`
-    - 戻す: `mv -f /usr/local/etc/nginx/nginx.conf.org /usr/local/etc/nginx/nginx.conf`
+    - 退避
+      - `mv    /usr/local/etc/nginx/nginx.conf     /usr/local/etc/nginx/nginx.conf.org`
+    - 上書
+      - `cp -i conf/webapp2-nginx.conf /usr/local/etc/nginx/nginx.conf`
+    - 戻す
+      - `mv -f /usr/local/etc/nginx/nginx.conf.org /usr/local/etc/nginx/nginx.conf`
   - mac と docker ではインストール先が異なるため /usr/local/etc/nginx/nginx.conf のパスを調整します
-    - 公開ディレクトリを変更する: /usr/share/nginx/html → /Users/uupaa/workspace などに変更します
-    - ログの出力先を変更する: /var/log/nginx/*.log → logs/*.log に変更するか出力設定をコメントアウトします
+    - 公開ディレクトリを変更する
+      - /usr/share/nginx/html → /Users/uupaa/workspace などに変更します
+    - ログの出力先を変更する
+      - /var/log/nginx/*.log → logs/*.log に変更するか出力設定をコメントアウトします
   - sudo nginx -t で nginx.conf をテストします。エラーがある場合は修正します
 
 2. コンテナ上で conf/webapp2-nginx.conf をテスト
@@ -146,7 +151,7 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
   COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
   COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
   COPY app                      /usr/share/nginx/html/app
-  ```
+ ```
 
   ```sh
   docker cp conf/webapp2-nginx.conf  app:/etc/nginx/nginx.conf
@@ -165,5 +170,3 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 - `docker rm app` でコンテナを削除します
 - `docker images` で webapp2-nginx のイメージID を探し、 `docker rmi {イメージID}` で削除します
 - `docker build -t webapp2-nginx .` で webapp2-nginx を再生成します
-
-
