@@ -1,10 +1,8 @@
-WebApp2/Dockerfile は、独自の Docker Image( webapp2-nginx ) を作成する手順について説明します。
+このエントリでは、[DockerHub](https://hub.docker.com/)公式の [nginx](https://hub.docker.com/_/nginx/) イメージをベースにした WebApp/2 用の webapp2-nginx イメージを作成する手順について説明します。
 
 ## Base Image
 
-webapp2-nginx のベースイメージには [DockerHub](https://hub.docker.com/) 公式の [nginx](https://hub.docker.com/_/nginx/) を使用します。
-
-Docket公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
+DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
 (
 [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile),
 [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
