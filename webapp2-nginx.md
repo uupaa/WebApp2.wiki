@@ -56,7 +56,6 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           ▸ lib/                    [*] -> /usr/share/nginx/html/lib/
             index.html              [*] -> /usr/share/nginx/html/index.html
         ▾ conf/
-            mac.nginx.conf
             docker.nginx.conf       [*] -> /etc/nginx/nginx.conf
             webapp2-server.crt      [*] -> /etc/nginx/webapp-server.crt
             webapp2-server.csr
