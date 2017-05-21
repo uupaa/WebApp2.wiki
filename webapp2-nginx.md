@@ -104,7 +104,7 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 ## Debug Image
 
 conf/webapp2-nginx.conf や Dockerfile の内容に問題があると、app コンテナは起動直後に停止してしまいます。
-このエントリでは、問題を特定する手法について説明します。
+ここでは、問題を特定する手法について説明します。
 
 ### nginx.conf の問題を特定する
 
