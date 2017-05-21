@@ -165,9 +165,9 @@ AppGlobal.modules.add("name", value) で AppGlobal.modules にオブジェクト
 import { AppGlobal } from "./AppGlobal.js";
 
 export class FooBar {}
-AppGlobal.modules.add("FooBar", FooBar);
-
 export function FooBar2000() {}
+
+AppGlobal.modules.add("FooBar", FooBar);
 AppGlobal.modules.add("FooBar2000", FooBar2000);
 ```
 
@@ -178,4 +178,5 @@ AppGlobal.modules.add("FooBar2000", FooBar2000);
 import { AppGlobal } from "./AppGlobal.js";
 
 let fooBar = new AppGlobal.modules["FooBar"]();
+let fooBar200 = new AppGlobal.modules["FooBar2000"]();
 ```
