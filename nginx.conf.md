@@ -193,7 +193,8 @@ http {
 
 API Proxy用の設定です、開発中に必要となる CORS 用のヘッダを付与します。
 
-https://localhost/api/xxx/yyy/zzz に対するアクセスを https://api-server.example.com/api/xxx/yyy/zzz にリダイレクトし、ブラウザが Access-Control-Allow-Origin が無いことを利用にアクセスを拒絶しないようにするためのものです。
+`https://localhost/api/xxx/yyy/zzz` に対するアクセスを  
+`https://api-server.example.com/api/xxx/yyy/zzz` にリダイレクトし、ブラウザが `Access-Control-Allow-Origin` ヘッダが無いことを利用にアクセスを拒絶しないようにするためのものです。
 
 - **proxy_http_version 1.1** となっていますが、この値を 2.0 にするかどうかは実際の環境に合わせる必要があります(1.1 のままでも動作するはずです)
 
