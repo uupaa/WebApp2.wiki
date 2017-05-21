@@ -33,16 +33,24 @@ let flags = {
     this.verbose = options.verbose || 0;
     if (this.debug) {
       GlobalObject.vars = vars; // publish to window.vars
+      GlobalObject.modules = modules;
     }
     Object.freeze(this);
   }
 };
 
+let modules = {
+  add: function(name, entity) {
+    this[name] = entity;
+  }
+};
+
 export let AppGlobal = {
-  env:    env,          // AppGlobal.env
-  vars:   vars,         // AppGlobal.vars
-  flags:  flags,        // AppGlobal.flags
-  global: GlobalObject, // AppGlobal.global
+  env:      env,          // AppGlobal.env
+  vars:     vars,         // AppGlobal.vars
+  flags:    flags,        // AppGlobal.flags
+  global:   GlobalObject, // AppGlobal.global
+  modules:  modules,      // AppGlobal.modules
 };
 ```
 
@@ -68,12 +76,12 @@ if (env.isElectron || env.isNW) { // Electron または NW.js
     ...
 } else if (env.isBrowser) { // Browser または Worker
     ...
-} 
+}
 ```
 
 ## AppGlobal.vars
 
-AppGlobal.vars は、アプリ全体で使用するグローバル変数(Application level global variables)を保持する Object です。
+AppGlobal.vars はアプリ全体で使用するグローバル変数(Application level global variables)を保持する Object です。
 
 AppGlobal.vars に要素を設定すると他のモジュールから参照することができます。
 
@@ -99,7 +107,7 @@ delete AppGlobal.vars.center; // 要素を削除
 
 ## AppGlobal.flags
 
-AppGlobal.flags は、アプリ全体で使用する設定情報(Application level global flags)です。
+AppGlobal.flags はアプリ全体で使用する設定情報(Application level global flags)を格納するオブジェクトです。
 
 AppGlobal.flags.set({ **debug**:UINT8 = 0, **verbose**: UINT8 = 0 }) で設定します(設定は一度だけ行えます)。
 設定した値は、`AppGlobal.flags.debug` や `AppGlobal.flags.verbose` で参照できます。
@@ -126,7 +134,9 @@ AppGlobal.flags.verbose // -> 0
 
 ## AppGlobal.global
 
-AppGlobal.global は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られた Global Object です。現在の動作環境で利用可能なAPIの判定や呼び出しの際に使用します。
+AppGlobal.global は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られた Global Object です。
+
+現在の動作環境で利用可能な API の判定や、呼び出しの際に使用します。
 
 ```js
 import { AppGlobal } from "./AppGlobal.js";
@@ -136,3 +146,36 @@ if ("alert" in AppGlobal.global) { // window.alert が存在するか?
 }
 ```
 
+## AppGlobal.modules
+
+AppGlobal.modules はアプリ全体で使用するインスタンスやクラス, 関数を格納するためのオブジェクトです。 WebApp/2 における namespace の役割を持ちます。
+
+```js
+let modules = {
+  add: function(name, entity) {
+    this[name] = entity;
+  }
+};
+```
+
+AppGlobal.modules.add("name", value) で AppGlobal.modules にオブジェクトを格納し使用します。
+
+```js
+// FooBar.js
+import { AppGlobal } from "./AppGlobal.js";
+
+export class FooBar {}
+AppGlobal.modules.add("FooBar", FooBar);
+
+export function FooBar2000() {}
+AppGlobal.modules.add("FooBar2000", FooBar2000);
+```
+
+以下のようにすることで、 import ... from "path" 構文の path の場所を気にせずモジュールを使用することができます。
+
+```js
+// Buzz.js
+import { AppGlobal } from "./AppGlobal.js";
+
+let fooBar = new AppGlobal.modules["FooBar"]();
+```
