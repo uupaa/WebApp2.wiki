@@ -2,8 +2,8 @@
 
 - [npm run](npm-run)
   - [build:image](npm-run#npm-run-buildimage), [remove:image](npm-run#npm-run-removeimage)
-  - [start](npm-run#npm-start), [stop](npm-run#npm-stop), [restart](npm-run#npm-restart)
-  - [cp](npm-run#npm-run-cp)
+  - [start:app](npm-run#npm-run-startapp), [stop:app](npm-run#npm-run-stopapp), [restart:app](npm-run#npm-run-restartapp)
+  - [cp:app](npm-run#npm-run-cpapp)
 - [App](App)
 - [AppGlobal](AppGlobal)
   - [env](AppGlobal#appglobalenv), [vars](AppGlobal#appglobalvars), [flags](AppGlobal#appglobalflags), [global](AppGlobal#appglobalglobal)
