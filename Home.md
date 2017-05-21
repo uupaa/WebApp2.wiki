@@ -27,7 +27,7 @@ ES5 しか動作しないブラウザに合わせてコードを変換する作�
 
 ## HTTPSとHTTP/2化の流れ
 
-2014年頃から、 **これからは HTTP を使わず HTTPS を使いましょう** という流れが発生します。
+2014年頃から「**これからは HTTP は使わず HTTPS を使いましょう**」という流れが発生します。
 
 - HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016年に運用を開始しました
 - [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only), [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) や [ServiceWorker](https://developer.mozilla.org/ja/docs/Web/API/ServiceWorker_API/Using_Service_Workers) といった先進的な JavaScript API は HTTPS のみで動作するように制限が加えられています。また、**今後実装されるパワフルな API は基本的に HTTP では動作させない方針**との発表があります
