@@ -5,22 +5,23 @@ WebApp2/Dockerfile は、独自の Docker Image( webapp2-nginx ) を作成する
 webapp2-nginx のベースイメージには [DockerHub](https://hub.docker.com/) 公式の [nginx](https://hub.docker.com/_/nginx/) を使用します。
 
 Docket公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
+(
+[Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile),
+[nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
+)
 
-- [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile)
-- [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
+このエントリを記載した時点では、このような構成になっています。
 
-このエントリを記載した時点では、以下のような構成になっています。
+|                   |        |
+|-------------------|--------|
+| OS                | alpine linux version 3.5 |
+| nginx version     | 1.12.0 |
+| HTTP/2            | enable (--with-http_v2_module) |
+| install path      | /etc/nginx |
+| nginx.conf path   | /etc/nginx/nginx.conf  |
+| publish directory | /usr/share/nginx/html/ |
 
-|                |        |
-|----------------|--------|
-| OS             | alpine linux version 3.5 |
-| nginx version  | 1.12.0 |
-| HTTP/2         | enable (--with-http_v2_module) |
-| install path   | /etc/nginx |
-| nginx.conf     | /etc/nginx/nginx.conf  |
-| publish dir    | /usr/share/nginx/html/ |
-
-## Create webapp2-nginx image
+## Create Image
 
 1. 必要に応じて `npm run create:server:certificate` で[自己証明書](https://github.com/uupaa/WebApp2/wiki/HTTP2-Settings#%E8%87%AA%E5%B7%B1%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B)を更新します。この手順は省略可能です。実行すると以下のコマンドが実行されます
 
@@ -105,5 +106,6 @@ Chrome を起動し、ホスト側のOSから https://localhost/ にアクセス
 localhost を例外としてアクセスを許可することでアクセスが可能になります。
 
 ![](https://gyazo.com/258f9b2195a0993f43958bda0109d78c.png)
+
 
 
