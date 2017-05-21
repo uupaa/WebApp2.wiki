@@ -81,13 +81,13 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
         listen              443 ssl http2;
         ssl_prefer_server_ciphers on;
         ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-        ssl_certificate     server.crt;
-        ssl_certificate_key server.key;
+        ssl_certificate     webapp2-server.crt;
+        ssl_certificate_key webapp2-server.key;
         ssl_session_cache   shared:ssl_session_cache:10m;
   }
   ```
 
-5. `npm run app:docker` でコンテナが起動します。以下のコマンドが実行されます
+5. `npm run app:docker` でコンテナが起動します。以下のコマンドが実行されます。 **app** という名前のコンテナが起動します。
 
   ```sh
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
