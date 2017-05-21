@@ -39,7 +39,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
   COPY conf/docker.nginx.conf   /etc/nginx/nginx.conf
   COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
   COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
-  COPY app                      /usr/share/nginx/html
+  COPY app                      /usr/share/nginx/html/app
 
   EXPOSE 443
   EXPOSE 80
@@ -51,10 +51,10 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
   ```
      ▾ WebApp2/
-        ▾ app/                      [*] -> /usr/share/nginx/html
-          ▸ assets/                 [*] -> /usr/share/nginx/html/assets/
-          ▸ lib/                    [*] -> /usr/share/nginx/html/lib/
-            index.html              [*] -> /usr/share/nginx/html/index.html
+        ▾ app/                      [*] -> /usr/share/nginx/html/app/
+          ▸ assets/                 [*] -> /usr/share/nginx/html/app/assets/
+          ▸ lib/                    [*] -> /usr/share/nginx/html/app/lib/
+            index.html              [*] -> /usr/share/nginx/html/app/index.html
         ▾ conf/
             webapp2-nginx.conf      [*] -> /etc/nginx/nginx.conf
             webapp2-server.crt      [*] -> /etc/nginx/webapp-server.crt
@@ -92,7 +92,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
   ```
 
-Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
+Chrome を起動し、ホスト側のOSから https://localhost/app/ にアクセスしてみてください。
 [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
 
 起動中の **app** コンテナを停止するには、 `npm stop` を実行します。
@@ -144,14 +144,14 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
   COPY conf/webapp2-nginx.conf  /etc/nginx/nginx.conf
   COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
   COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
-  COPY app                      /usr/share/nginx/html
+  COPY app                      /usr/share/nginx/html/app
   ```
 
   ```sh
   docker cp conf/webapp2-nginx.conf  app:/etc/nginx/nginx.conf
   docker cp conf/webapp2-server.crt  app:/etc/nginx/webapp2-server.crt
   docker cp conf/webapp2-server.key  app:/etc/nginx/webapp2-server.key
-  docker cp app                      app:/usr/share/nginx/html
+  docker cp app                      app:/usr/share/nginx/html/
   ```
 
 - CMD コマンドは、コンテナ上で実際にコマンドを実行してみます
@@ -164,3 +164,4 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 - `docker rm app` でコンテナを削除します
 - `docker images` で webapp2-nginx のイメージID を探し、 `docker rmi {イメージID}` で削除します
 - `docker build -t webapp2-nginx .` で webapp2-nginx を再生成します
+
