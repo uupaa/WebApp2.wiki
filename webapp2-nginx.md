@@ -1,4 +1,4 @@
-このエントリでは、[DockerHub](https://hub.docker.com/)公式の [nginx](https://hub.docker.com/_/nginx/) イメージをベースにした WebApp/2 用の webapp2-nginx イメージを作成する手順について説明します。
+このエントリでは、[DockerHub](https://hub.docker.com/)公式の [nginx](https://hub.docker.com/_/nginx/) イメージをベースに、 WebApp/2 用の webapp2-nginx イメージを作成する手順について説明します。
 
 ## Base Image
 
