@@ -1,11 +1,28 @@
 ## WebApp/2
 
-Container(Docker) + HTTP/2 + ESModules で構成される WebApplication の略語です。
+Container(Docker) + HTTP/2 + ESModules で構成される WebApp の略語です。
+
+最新の主要なブラウザで WebApp/2 ベースの WebApp を利用できます。
+
+| Browser               | WebApp/2 | ESModules | HTTP/2 |
+|-----------------------|----------|-----------|--------|
+| Chrome                | :ok:     | 60+ (exp) | :o:    |
+| Chrome for Android    | :ok:     | 60+ (exp) | :o:    |
+| Mac Safari            | :ok:     | 10.1+     | 9+     |
+| Mobile Safari         | :ok:     | 10.3+     | 9+     |
+| Firefox               | :ok:     | 54+ (exp) | 34+    |
+| Edge                  | :ok:     | 15+ (exp) | :o:    |
+| IE 11 (windows 10)    |          | :x:       | :o:    |
+| IE 11 (windows 7/8.1) |          | :x:       | :x:    |
 
 ## Docker
 
-コンテナと呼ばれるVMに似た軽量な仮想化環境です。
+[Docker](https://www.docker.com/) はコンテナと呼ばれるVMに似た軽量な仮想化環境です。
 ポータビリティに優れており、既存の開発環境を汚染せずに開発が行えます。
+
+Docker コンテナは Docker イメージを元に生成します。 イメージを class ならコンテナは instance です。
+
+Docker イメージは [DockerHub](https://hub.docker.com/) で公開されている Dockerfile をベースに、各自がカスタマイズを施し作成することができます。 
 
 ## HTTP/2
 
@@ -14,11 +31,20 @@ Container(Docker) + HTTP/2 + ESModules で構成される WebApplication の略�
 - ヘッダが圧縮され、Cookieなどの余計なデータの送信が減ります
 - 接続を維持したまま連続でデータを送受信できます
 
-といった特徴があります。通信が速く、安定し、データが少なくなります。
+といった特徴があります。
 
-Chrome, Safari 9+, Firefox 34+, Edge で HTTP/2 を利用できます。
+以下のブラウザで HTTP/2 を利用できます。
 
-IE 11 については、 Windows 10 の IE 11 のみ HTTP/2 を利用可能です、 Windows 7/8.1 では利用できません。 
+| Browser | HTTP/2 |
+|--------|-----|
+| Chrome | :o: |
+| Chrome for Android | :o: |
+| Mac Safari 9+ | :o: |
+| Mobile Safari 9+ | :o:  |
+| Firefox 34+ | :o: |
+| Edge | :o: |
+| IE 11 (windows 10) | :o: |
+| IE 11 (windows 7/8.1) | :x: |
 
 ## ESModules
 
@@ -33,6 +59,7 @@ ES6 で追加された仕様です。import と export キーワードを使い�
 | Mac Safari | 10.1 | 2017/03 | Stable |
 | Mobile Safari | 10.3 | 2017/03 | Stable  |
 | Firefox | 54 | 2017/06 | experimental |
+| Edge    | 15 |         | experimental |
 
 ## transpile
 
@@ -77,3 +104,4 @@ Chrome, Safari, Firefox, Edge が現在の主要なブラウザです。 IE は�
 - IE 6/7/8/9/10 の開発とサポートは既に終了しています
 - IE 11 は Windows 7/8.1/10 で利用できますが既に開発は終了しています。 IE 11 に搭載されている機能は 2012年相当の水準しかありません
 - IE 11 は Windows 7/8.1 のデフォルトブラウザです。Windows 10 では Edge がデフォルトブラウザです
+
