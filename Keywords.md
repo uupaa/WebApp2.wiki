@@ -48,7 +48,9 @@ Docker イメージは [DockerHub](https://hub.docker.com/) で公開されて�
 
 ## ESModules
 
-ES6 で追加された仕様です。import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
+ESModules([import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import) / [export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)) は、ES6 で追加された仕様です。
+
+import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
 
 [各ブラウザの実装状況](https://jakearchibald.com/2017/es-modules-in-browsers/)は以下のようになります。
 
