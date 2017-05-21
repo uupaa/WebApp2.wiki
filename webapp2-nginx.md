@@ -1,5 +1,6 @@
 このエントリでは、[DockerHub](https://hub.docker.com/)公式の [nginx](https://hub.docker.com/_/nginx/) イメージをベースに、 WebApp/2 用の webapp2-nginx イメージを作成する手順について説明します。
 
+
 ## Base Image
 
 DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
@@ -96,16 +97,6 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 Chrome を起動し、ホスト側のOSから https://localhost/app/ にアクセスしてみてください。
 [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
 
-## まとめ
-
-- webapp2-nginx をビルドするには `npm run build:image` を行います
-- webapp2-nginx を削除するには `npm run remove:image` を行います
-- app コンテナを起動するには `npm start` を行います
-- app コンテナを停止するには `npm stop` を行います
-- app コンテナを再起動するには `npm restart` を行います
-- コンテンツを更新したら `npm run cp` を行い、コンテナ側にファイルをコピーしてください
-  - import ... で読み込まれる js はブラウザにキャッシュされます。`npm run cp` 後にブラウザキャッシュもクリアしてください
-  - Chrome DevTools の Network tab で [x] Disable cache をチェックしておいてください
 
 ## Debug Image
 
@@ -174,4 +165,5 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 - `docker rm app` でコンテナを削除します
 - `docker images` で webapp2-nginx のイメージID を探し、 `docker rmi {イメージID}` で削除します
 - `docker build -t webapp2-nginx .` で webapp2-nginx を再生成します
+
 
