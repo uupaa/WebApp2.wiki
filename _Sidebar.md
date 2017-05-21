@@ -1,6 +1,6 @@
 [Overview](Home)
 
-- [Install](Install)
+- [Install and Setup](Install-and-Setup)
 - [npm run](npm-run)
   - [build:image](npm-run#npm-run-buildimage)
   - [remove:image](npm-run#npm-run-removeimage)
