@@ -4,8 +4,9 @@
 - [AppGlobal](AppGlobal)
   - [env](AppGlobal#appglobalenv), [vars](AppGlobal#appglobalvars), [flags](AppGlobal#appglobalflags), [global](AppGlobal#appglobalglobal)
 - [Keywords](Keywords)
-- [GlobalObject Idiom](GlobalObject-Idiom)
-- [Environment Detection](Environment-Detection)
+- Idioms
+  - [GlobalObject Idiom](GlobalObject-Idiom)
+  - [Environment Detection](Environment-Detection)
 - [Self-signed certificate](Self-signed-certificate)
 - [webapp2-nginx](webapp2-nginx)
   - [create](webapp2-nginx#create-image)
