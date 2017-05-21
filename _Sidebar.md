@@ -6,7 +6,7 @@
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
     - [api proxy](nginx.conf#api-proxy)
-  - [webapp2-nginx Image](webapp2-nginx)
+  - [webapp2-nginx](webapp2-nginx)
     - [create](webapp2-nginx#create-image)
     - [debug](webapp2-nginx#debug-image)
 - [npm run](npm-run)
