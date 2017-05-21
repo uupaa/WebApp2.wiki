@@ -1,5 +1,7 @@
 [Overview](Home)
 
+- npm run
+  - [npm run build:image](npm-run#build_image)
 - [App](App)
 - [AppGlobal](AppGlobal)
   - [env](AppGlobal#appglobalenv), [vars](AppGlobal#appglobalvars), [flags](AppGlobal#appglobalflags), [global](AppGlobal#appglobalglobal)
