@@ -66,7 +66,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           README.md
   ```
 
-3. `npm run build:docker:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが実行されます
+3. `npm run build:app:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが実行されます
 
   ```sh
   docker build -t webapp2-nginx .
@@ -87,13 +87,16 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
   }
   ```
 
-5. `npm run app:docker` でコンテナが起動します。以下のコマンドが実行されます。 **app** という名前のコンテナが起動します。
+5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが実行されます。
 
   ```sh
+  docker stop app;
+  docker rm app; 
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
   docker ps -a
   ```
 
 Chrome を起動し、ホスト側のOSから https://localhost/ にアクセスしてみてください。
-
 [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
+
+起動中の **app** コンテナを停止するには、 `npm stop` を実行します。
