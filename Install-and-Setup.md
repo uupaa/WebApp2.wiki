@@ -45,15 +45,16 @@
   }
   ```
 
-5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが実行されます
+5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
 
   ```sh
   docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
   docker cp app app:/usr/share/nginx/html/
   ```
 
-Chrome を起動し、ホスト側のOSから https://localhost/app/ にアクセスしてみてください。
-[自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)も参照してください。
+Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
+
+警告画面が表示された場合は [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)を参照してください。
 
 
 以上で環境構築は終わりです。
