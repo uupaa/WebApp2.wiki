@@ -71,10 +71,10 @@ WebApp/2 を採用することで変化する点と変化しない点をまと�
 | programming language | ES5, ES6, ES6 + flow, TypeScript | ES6 |
 | linter               | ESLint, TSLint             | ESLint               |
 
-弱点もあります、
+WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
 - IE 対応が必須とされる案件では WebApp/2 は利用できません
-- TypeScript や ES6+Flow といった環境との親和性もまだ考えられていません
+- TypeScript や ES6 + Flow といった環境との親和性もまだ考えられていません
 - npm との親和性もまだ良くありません(モジュール側が ESModules に対応する必要があります)
 
 また、パフォーマンスを測定した結果、従来の手法(bundler, transpile)を採用したほうが良い結果となる事もあると思います。
