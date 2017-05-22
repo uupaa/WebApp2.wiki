@@ -20,7 +20,9 @@ WebApp/2 は Docker, HTTP/2, ESModules を使いやすくパッケージ化し�
 [Docker](https://www.docker.com/) はコンテナと呼ばれるVMに似た軽量な仮想化環境です。
 ポータビリティに優れており、既存の開発環境を汚染せずに開発が行えます。
 
-Docker コンテナは Docker イメージを元に生成します。 イメージを class ならコンテナは instance です。
+Docker コンテナは Docker イメージを元に生成します。 
+
+> DockerImage を class とすると、 DockerContainer は instance に相当します。
 
 Docker イメージは [DockerHub](https://hub.docker.com/) で公開されている Dockerfile をベースに、各自がカスタマイズを施し作成することができます。 
 
