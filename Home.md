@@ -62,7 +62,7 @@ WebApp/2 を採用することで変化する点と変化しない点をまと�
 
 |                 | 2017 までの開発手法  | WebApp/2 を使った開発   |
 |-----------------|----------------------|-------------------------|
-| protocol        | HTTP/HTTPS           | HTTP/2                  |
+| protocol        | HTTP, HTTPS          | HTTPS, HTTP/2           |
 | debug proxy     | Charles 3/4          | Charles 4 (HTTP/2対応)  |
 | browser         | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
 | bundler         | gulp, webpack, Browserify | 基本的に不要            |
