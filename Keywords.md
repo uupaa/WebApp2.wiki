@@ -1,6 +1,6 @@
 ## WebApp/2
 
-Container(Docker) + HTTP/2 + ESModules で構成される WebApp の略語です。
+WebApp/2 は Docker, HTTP/2, ESModules を使いやすくパッケージ化した WebApplication の開発環境です。
 
 最新の主要なブラウザで WebApp/2 ベースの WebApp を利用できます。
 
