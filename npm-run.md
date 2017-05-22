@@ -4,9 +4,9 @@
 |-------------------------|------------------------------|
 | `npm run build:image`   | webapp2-nginx をビルドします |
 | `npm run remove:image`  | webapp2-nginx を削除します |
-| `npm run start`         | app コンテナを起動します |
-| `npm run stop`          | app コンテナを停止します |
-| `npm run restart`       | app コンテナを再起動します |
+| `npm start`             | app コンテナを起動します |
+| `npm stop`              | app コンテナを停止します |
+| `npm restart`           | app コンテナを再起動します |
 
 
 ## npm run build:image
@@ -19,17 +19,17 @@
 
 appコンテナが起動している場合は、`docker stop app; docker rm app` を行ってから `npm run remove:image` を実行してください。
 
-## npm run start
+## npm start
 
-`npm run start` は app コンテナを起動します。
+`npm start` は app コンテナを起動します。
 
-## npm run stop
+## npm stop
 
-`npm run stop` は app コンテナを停止します。
+`npm stop` は app コンテナを停止します。
 
-## npm run restart
+## npm restart
 
-`npm run restart` は app コンテナを再起動します。
+`npm restart` は app コンテナを再起動します。
 
 
 
