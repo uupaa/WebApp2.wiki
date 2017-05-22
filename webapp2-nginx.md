@@ -22,14 +22,7 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
 ## Create Image
 
-1. `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
 
-  ```sh
-  cd conf
-  openssl genrsa -out webapp2-server.key 2048
-  openssl req -new -key webapp2-server.key -out webapp2-server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
-  openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
-  ```
 
 2. 必要に応じて Dockerfile を編集します。この手順は省略可能です。デフォルトの Dockerfile は以下のようになっています
 
