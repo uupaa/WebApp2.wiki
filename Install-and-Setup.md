@@ -19,11 +19,11 @@
     tree WebApp2
 
       ▾ WebApp2/
-        ▾ app/
+        ▾ app/                 # /usr/share/nginx/html/app としてコンテナ側から参照されるディレクトリです
           ▸ assets/            # CSS/jpeg/png/mp4 など、静的なファイルを格納する場所です
           ▾ lib/               # ESModules で書かれたコードを格納する場所です
-            ▸ modules/         # 内部 Module を格納する場所です
-            ▸ vendor/          # 外部 Module を格納する場所です
+            ▸ modules/         # 内製した Module を格納する場所です
+            ▸ vendor/          # 外部の Module を格納する場所です
               App.js           # WebApp/2 の Bootstrap ファイルです
               AppGlobal.js     # WebApp/2 全体から利用する変数と設定を管理するモジュールです
             index.html         # アプリケーションのエントリポイントです
@@ -35,7 +35,7 @@
           README.md
     ```
 
-3. `cd WebApp2` で WebApp2 ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
+3. `cd WebApp2` で WebApp2 ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
 
     ```sh
     openssl genrsa -out webapp2-server.key 2048
@@ -63,8 +63,7 @@
 6. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
 
     ```sh
-    docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
-    docker cp app app:/usr/share/nginx/html/
+    docker run --name app -d -p 80:80 -p 443:443 -v $(pwd)/app:/usr/share/nginx/html/app:ro webapp2-nginx
     ```
 
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
