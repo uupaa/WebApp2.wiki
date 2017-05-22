@@ -8,7 +8,7 @@
 
 Chrome Canary の アドレスバーに  
 `chrome://flags/#enable-experimental-web-platform-features`  
-とタイプし、 **有効にする** をクリックしたあとにブラウザを再起動してください。
+とタイプし、 **Experimental Web Platform features** の **有効にする** をクリックしたあとに **今すぐ再起動** をクリックしてください。
 
 
-![](https://gyazo.com/134b6182906b0137f1b4faae55d6f7f5.png)
+![](https://gyazo.com/4ac9c35b979953aa0271566105c3c30f.png)
