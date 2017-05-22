@@ -1,9 +1,10 @@
 このエントリでは、WebApp/2 を使用するための環境設定について説明します。
 
-1. まずは Nginx, Docker, Node.js をインストールします。以下のリンクからインストールと設定を行ってください
+1. まずは Nginx, Docker, Node.js, ESLint をインストールします。以下のリンクからインストールと設定を行ってください
     - [Nginx](Install-Nginx)
     - [Docker](Install-Docker)
     - [Node.js](Install-Node.js)
+    - [ESLint](Install-ESLint)
 
 2. 次に WebApp/2 環境を構築します。
 
