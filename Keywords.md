@@ -14,6 +14,7 @@ WebApp/2 は Docker, HTTP/2, ESModules を使いやすくパッケージ化し�
 | Edge                  | :o:      | 15+ (exp) | :o:    |
 | IE 11 (windows 10)    | :x:      | :x:       | :o:    |
 | IE 11 (windows 7/8.1) | :x:      | :x:       | :x:    |
+| IE 8/9/10             | :x:      | :x:       | :x:    |
 
 ## Docker
 
@@ -47,6 +48,7 @@ Docker イメージは [DockerHub](https://hub.docker.com/) で公開されて�
 | Edge | :o: |
 | IE 11 (windows 10) | :o: |
 | IE 11 (windows 7/8.1) | :x: |
+| IE 8/9/10 | :x: |
 
 ## ESModules
 
