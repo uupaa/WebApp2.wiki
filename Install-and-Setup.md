@@ -63,7 +63,8 @@
 6. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
 
     ```sh
-    docker run --name app -d -p 80:80 -p 443:443 -v $(pwd)/app:/usr/share/nginx/html/app:ro webapp2-nginx
+    docker run --name app -d -p 80:80 -p 443:443 \
+               -v $(pwd)/app:/usr/share/nginx/html/app:ro webapp2-nginx
     ```
 
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
