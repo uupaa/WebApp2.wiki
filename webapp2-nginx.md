@@ -22,28 +22,26 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
 
 ## Create Image
 
+1. 必要に応じて Dockerfile を編集します。この手順は省略可能です。デフォルトの Dockerfile は以下のようになっています
 
+    ```dockerfile
+    FROM nginx
+    MAINTAINER uupaa
 
-2. 必要に応じて Dockerfile を編集します。この手順は省略可能です。デフォルトの Dockerfile は以下のようになっています
+    COPY conf/docker.nginx.conf   /etc/nginx/nginx.conf
+    COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
+    COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
+    COPY app                      /usr/share/nginx/html/app
 
-  ```dockerfile
-  FROM nginx
-  MAINTAINER uupaa
+    EXPOSE 443
+    EXPOSE 80
 
-  COPY conf/docker.nginx.conf   /etc/nginx/nginx.conf
-  COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
-  COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
-  COPY app                      /usr/share/nginx/html/app
+    CMD ["nginx", "-g", "daemon off;"]
+    ```
 
-  EXPOSE 443
-  EXPOSE 80
+    デフォルトでは `[*]` のファイルおよびディレクトリがコンテナ起動時にコンテナ側にコピーされます。
 
-  CMD ["nginx", "-g", "daemon off;"]
-  ```
-
-  デフォルトでは `[*]` のファイルおよびディレクトリがコンテナ起動時にコンテナ側にコピーされます。
-
-  ```
+    ```
      ▾ WebApp2/
         ▾ app/                      [*] -> /usr/share/nginx/html/app/
           ▸ assets/                 [*] -> /usr/share/nginx/html/app/assets/
@@ -58,11 +56,11 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
           LICENSE
           package.json
           README.md
-  ```
+    ```
 
 3. `npm run build:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが展開され実行されます
 
-  ```sh
-  docker build -t webapp2-nginx .
-  ```
+    ```sh
+    docker build -t webapp2-nginx .
+    ```
 
