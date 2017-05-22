@@ -4,10 +4,10 @@ WebApp/2 を採用することでWebフロントエンドのプログラミン�
 WebApp/2 の目標は **標準化** と **省力化** にあります。
 
 - **標準化**
-  - 標準技術に全振りすることで、流行り廃りや個人の趣向が入る余地を減らしたい。余計な心配を減らしたい
+  - 標準技術を使用することで流行り廃りや個人の趣向が入る余地を減らしたい。余計な心配を減らしたい
 - **省力化**
-  - 誰がやっても同じ結果になる環境構築などの定形作業を極力減らしたい
-  - WebApp の開発を省力化し、サーバ/iOS/Androidといった他のシステム開発と並行でこなせるようにしたい
+  - 誰がやっても同じ結果になる環境構築のような定形作業を減らしたい
+  - WebApp の開発を省力化し、よりコアな開発に専念するための時間を作りたい
 
 ## これまでのWebフロントエンド開発手法
 
@@ -36,8 +36,8 @@ ESModules は ES6 の仕様の一部で、部品化のためのSyntax( import / 
 - 2011年に[ES6(Harmony)の策定がスタート](https://brendaneich.com/2011/01/harmony-of-my-dreams/)しました
 - 2017/05 に [Chrome, Safari, Firefox, Edge で ESModules を利用できる](https://jakearchibald.com/2017/es-modules-in-browsers/)状態になりました
 
-ESModules はこれまでの問題を抜本的に解決する標準仕様です。
-今後はワークアラウンドに頼る必要はなくなり ESModules に一本化される事になります。
+ESModules はこれまでの問題を抜本的に解決する標準化された仕様です。
+これまでのようなワークアラウンドに頼る必要も無くなって行くでしょう。
 
 ## HTTPS と HTTP/2 化の流れ
 
@@ -54,24 +54,24 @@ HTTP/2 は現場レベルで活用できる段階に突入しています。
 
 HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段階に突入しました。
 
-WebApp/2 は開発現場が抱えていた復数の問題を同時に解決します。
+WebApp/2 は開発者が抱えていた復数の問題を同時に解決します。
 
 - ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
 - コンテナにより個人の開発環境に依存せず開発できます。考えなければならない事を減らす事ができます
 - 開発中は transpile, bundle は不要です
 
-WebApp/2 を採用することで変化する点と変化しない点をまとめるとこのようになります。
+以下は、これまでの開発と、WebApp/2 を使った開発の違いを要約したものです。
 
-|                 | 2017 までの開発手法  | WebApp/2 を使った開発   |
-|-----------------|----------------------|-------------------------|
-| protocol        | HTTP, HTTPS          | HTTPS, HTTP/2           |
-| debug proxy     | Charles 3/4          | Charles 4 (HTTP/2対応)  |
-| browser         | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| bundler         | gulp, webpack, Browserify | 基本的に不要            |
-| transpiler      | Babel                | 基本的に不要            |
-| css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
-| programming language | ES5, ES6, ES6 + flow, TypeScript | ES6 |
-| linter               | ESLint, TSLint             | ESLint               |
+|                      | これまでの開発                           | WebApp/2 を使った開発   |
+|----------------------|------------------------------------------|-------------------------|
+| protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
+| debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
+| browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
+| bundler              | gulp, webpack, Browserify                | 基本的に不要            |
+| transpiler           | Babel                                    | 基本的に不要            |
+| css transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
+| programming language | ES5, ES6, ES6 + flow, TypeScript         | ES6                     |
+| linter               | ESLint, TSLint                           | ESLint                  |
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
@@ -85,7 +85,7 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 
 これまでのような多数の部品で組まれた(異様に作り込まれた)ビルド周りはあっという間に負債化します。作り込みを最小限に留める事で結果的にシステムは長持ちします。
 
-ルートとなる js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、 **「今までの苦労はなんだったんだ…」** とため息が出てしまう事でしょう。
+ルートとなる js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、 **「今までの苦労は一体なんだったんだ…」** とため息が出てしまう事でしょう。
 
 ## さぁ始めましょう
 
@@ -93,4 +93,5 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 WebApp/2 を下敷きとした [あなただけの最高のWebApp](WebApp-devlopment)の開発を開始してください。
 
 HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでください。
+
 
