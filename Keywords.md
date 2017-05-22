@@ -6,14 +6,14 @@ Container(Docker) + HTTP/2 + ESModules で構成される WebApp の略語です
 
 | Browser               | WebApp/2 | ESModules | HTTP/2 |
 |-----------------------|----------|-----------|--------|
-| Chrome                | :ok:     | 60+ (exp) | :o:    |
-| Chrome for Android    | :ok:     | 60+ (exp) | :o:    |
-| Mac Safari            | :ok:     | 10.1+     | 9+     |
-| Mobile Safari         | :ok:     | 10.3+     | 9+     |
-| Firefox               | :ok:     | 54+ (exp) | 34+    |
-| Edge                  | :ok:     | 15+ (exp) | :o:    |
-| IE 11 (windows 10)    |          | :x:       | :o:    |
-| IE 11 (windows 7/8.1) |          | :x:       | :x:    |
+| Chrome                | :o:      | 60+ (exp) | :o:    |
+| Chrome for Android    | :o:      | 60+ (exp) | :o:    |
+| Mac Safari            | :o:      | 10.1+     | 9+     |
+| Mobile Safari         | :o:      | 10.3+     | 9+     |
+| Firefox               | :o:      | 54+ (exp) | 34+    |
+| Edge                  | :o:      | 15+ (exp) | :o:    |
+| IE 11 (windows 10)    | :x:      | :x:       | :o:    |
+| IE 11 (windows 7/8.1) | :x:      | :x:       | :x:    |
 
 ## Docker
 
