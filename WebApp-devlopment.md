@@ -58,7 +58,7 @@
 
 - [npm run start:app](npm-run#npm-run-startapp) でコンテナ起動
 - [npm run stop:app](npm-run#npm-run-stopapp) でコンテナ停止
-- [npm run cp:app]npm-run#npm-run-cpapp) でコンテナ側にファイルをコピー
+- [npm run cp:app](npm-run#npm-run-cpapp) でコンテナ側にファイルをコピー
 
 `npm run` で利用可能な [npm run](npm-run) コマンドが表示されます。ぜひ活用なさってください。
 
