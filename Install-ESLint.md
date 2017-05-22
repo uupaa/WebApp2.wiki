@@ -53,6 +53,7 @@ WebApp/2 を clone した直後の .eslintrc は以下のようになってお�
     "key-spacing":      [0],
     "dot-notation":     [0],
     "comma-dangle":     [0],
+    "no-console":       [0],
     "no-multi-str":     [0],
     "no-multi-spaces":  [0],
     "no-unused-vars":   [1, { "vars": "all", "args": "after-used"} ],
