@@ -3,7 +3,8 @@
 
 ## Base Image
 
-DockerHub 公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます( [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile), [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) )。
+DockerHub 公式の nginx の Dockerfile は  
+[github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます( [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile), [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) )。
 
 このエントリを記載した時点では、このような構成になっています。
 
