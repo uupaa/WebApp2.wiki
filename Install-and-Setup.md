@@ -1,17 +1,21 @@
 このエントリでは、WebApp/2 を使用するための環境設定について説明します。
 
-1. まずは [Nginx](Install-Nginx), [Docker](Install-Docker), [Node.js](Install-Node.js) をインストールしてください
+1. まずは Nginx, Docker, Node.js をインストールします。以下のリンクからインストールと設定を行ってください
+    - [Nginx](Install-Nginx)
+    - [Docker](Install-Docker)
+    - [Node.js](Install-Node.js)
 
 2. 次に WebApp/2 環境を構築します。
 
-  ```sh
-  git clone https://github.com/uupaa/WebApp2.git
-  cd WebApp2
-  ```
+    ```sh
+    git clone https://github.com/uupaa/WebApp2.git
+    ```
 
-  clone 直後は、このようなディレクトリ構成になります。
+    clone 直後は、このようなディレクトリ構成になります。
 
-  ```
+    ```
+    tree WebApp2
+
       ▾ WebApp2/
         ▾ app/
           ▸ assets/            # CSS/jpeg/png/mp4 など、静的なファイルを格納する場所です
@@ -27,30 +31,31 @@
           LICENSE
           package.json
           README.md
-  ```
+    ```
 
-3. Docker Image [webapp2-nginx](webapp2-nginx#create-image)を作成します。
+3. Docker Image を作成します。以下のリンクからイメージの作成を行ってください
+    - [webapp2-nginx](webapp2-nginx#create-image)
 
 4. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
    デフォルトのHTTP/2の設定は以下のようになっています
 
-  ```nginx
-  server {
-    listen              443 ssl http2;
-    ssl_prefer_server_ciphers on;
-    ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
-    ssl_certificate     webapp2-server.crt;
-    ssl_certificate_key webapp2-server.key;
-    ssl_session_cache   shared:ssl_session_cache:10m;
-  }
-  ```
+    ```nginx
+    server {
+      listen              443 ssl http2;
+      ssl_prefer_server_ciphers on;
+      ssl_ciphers         AESGCM:HIGH:!aNULL:!MD5;
+      ssl_certificate     webapp2-server.crt;
+      ssl_certificate_key webapp2-server.key;
+      ssl_session_cache   shared:ssl_session_cache:10m;
+    }
+    ```
 
 5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
 
-  ```sh
-  docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
-  docker cp app app:/usr/share/nginx/html/
-  ```
+    ```sh
+    docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
+    docker cp app app:/usr/share/nginx/html/
+    ```
 
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
 
