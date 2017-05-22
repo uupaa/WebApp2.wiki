@@ -69,7 +69,7 @@ WebApp/2 を採用することで変化する点と変化しない点をまと�
 | transpiler      | Babel                | 基本的に不要            |
 | css transpiler  | Sass, PostCSS など   | そのまま利用可能        |
 | programming language | ES5, ES6, ES6 + flow, TypeScript | ES6, ES6 + flow, TypeScript |
-| JavaScript linter    | ESLint               | ESLint                  |
+| linter               | ESLint               | ESLint                  |
 
 弱点もあります、[IE 対応が必須とされる案件で WebApp/2 を使うのはおすすめできません](Keywords#ie-11)、
 また、パフォーマンスを測定した結果、従来の手法(bundler, transpile)を採用したほうが良い結果となる事もあると思います。
