@@ -14,25 +14,25 @@
       ▾ app/
         ▸ assets/               -> ここに静的なアセットを追加していきます
         ▾ lib/
-          ▾ modules/            -> ここにWebAppで利用するモジュールを追加していきます
+          ▾ modules/            -> ここに内製したモジュールを追加していきます
               UserAgent.js
               WebGLDetector.js
-          ▾ vendor/             -> ここにWebAppで利用する外部モジュールを追加していきます
+          ▾ vendor/             -> ここに外部のモジュールを追加していきます
             App.js              -> 必要に応じて変更します
             AppGlobal.js
-          index.html            -> 必要に応じて変更します
+          index.html            -> WebAppのスタートページです。必要に応じて変更します
       ▾ conf/
-          webapp2-nginx.conf
-          webapp2-server.crt
-          webapp2-server.csr
-          webapp2-server.key
-        .eslintignore           -> 必要に応じて変更します
-        .eslintrc               -> 必要に応じて変更します
-        .gitignore              -> 必要に応じて変更します
-        .npmignore              -> 必要に応じて変更します
-        Dockerfile              -> 必要に応じて変更します
+          webapp2-nginx.conf    -> コンテナ用の nginx.conf です
+          webapp2-server.crt    -> サーバの自己署名証明書です
+          webapp2-server.csr    -> サーバの自己署名証明書です
+          webapp2-server.key    -> サーバの自己署名証明書です
+        .eslintignore           -> ESLint用の設定ファイルです。必要に応じて変更します
+        .eslintrc               -> ESLint用の設定ファイルです。必要に応じて変更します
+        .gitignore              -> Git用の設定ファイルです。必要に応じて変更します
+        .npmignore              -> npm用の設定ファイルです。必要に応じて変更します
+        Dockerfile              -> DockerImage用の設定ファイルです。必要に応じて変更します
         LICENSE                 -> 必要に応じて変更します
-        package.json            -> 必要に応じて変更します
+        package.json            -> npm用の設定ファイルです。必要に応じて変更します
         README.md               -> 必要に応じて変更します
 ```
 
@@ -50,15 +50,14 @@
 - `sudo nginx` で nginx を 80/443 ポートで起動し開発を進めます
 - `sudo nginx -s stop` で nginx を停止できます
 
-ある程度実装が固まってきたら、 [webapp2-nginx](webapp2-nginx) イメージを使ってコンテナを作成し、コンテナ側でも動作を確認します。
+ある程度実装が固まってきたら、 [webapp2-nginx](webapp2-nginx) イメージを使ってコンテナ上でも開発を進められるようになるでしょう。
 
 ## コンテナを使った開発
 
 コンテナでの開発は、以下のコマンドを多用することになると思います。
 
-- [npm run start:app](npm-run#npm-run-startapp) でコンテナ起動
-- [npm run stop:app](npm-run#npm-run-stopapp) でコンテナ停止
-- [npm run cp:app](npm-run#npm-run-cpapp) でコンテナ側にファイルをコピー
+- [npm start](npm-run#npm-run-startapp) でコンテナ起動
+- [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
 
 `npm run` で利用可能な [npm run](npm-run) コマンドが表示されます。ぜひ活用なさってください。
 
