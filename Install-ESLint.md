@@ -9,9 +9,13 @@ eslint --version
 > v3.19.0
 ```
 
-ESLint は `eslint [options] file.js [file.js]` や `eslit [options] dir` で一定のルールに基づき JavaScript ファイルのチェックを行います。
+## 簡単な使い方
+
+ESLint はコマンドラインで `eslint [options] file.js [file.js]` や `eslit [options] dir` とタイプすることで、JavaScript ファイルのチェックを行います。
 
 チェックしたくないファイルは .eslintignore に記述し、ルールの定義は .eslintrc に記述します。
+
+## 初期設定
 
 WebApp/2 を clone した直後の .eslintrc は以下のようになっており、 ES6 と ESModules を有効化しています。
 
