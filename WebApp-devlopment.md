@@ -44,11 +44,13 @@
 
 例えば以下のようにします。
 
-- `/usr/local/etc/nginx/nginx.conf を[mac nginx.conf](nginx.conf#mac) を参考に設定します(webapp2-nginx.conf とほぼ同じ構成になるようにします)。
-   設定が終わったら `sudo nginx -t` でテストし問題が無いことを確認します
-- `sudo nginx` で nginx を 80/443 ポートで起動し開発を進めます。停止は `sudo nginx -s stop` です
+- nginx.conf の設定
+    - `/usr/local/etc/nginx/nginx.conf` を [mac nginx.conf](nginx.conf#mac) を参考に設定し、 webapp2-nginx.conf とほぼ同じ構成になるようにします
+    - 設定が終わったら `sudo nginx -t` でテストし問題が無いことを確認します
+- `sudo nginx` で nginx を 80/443 ポートで起動し開発を進めます
+- `sudo nginx -s stop` で nginx を停止できます
 
-ある程度実装が固まってきたら、webapp2-nginx イメージを使ってコンテナを作成し、コンテナ側でも動作を確認します。
+ある程度実装が固まってきたら、 [webapp2-nginx](webapp2-nginx) イメージを使ってコンテナを作成し、コンテナ側でも動作を確認します。
 
 ## コンテナを使った開発
 
