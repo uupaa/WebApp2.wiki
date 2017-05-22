@@ -50,16 +50,10 @@ Dockerfile に問題がある場合は対話モードでコンテナにログイ
 
   ```dockerfile
   COPY conf/webapp2-nginx.conf  /etc/nginx/nginx.conf
-  COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
-  COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
-  COPY app                      /usr/share/nginx/html/app
  ```
 
   ```sh
   docker cp conf/webapp2-nginx.conf  app:/etc/nginx/nginx.conf
-  docker cp conf/webapp2-server.crt  app:/etc/nginx/webapp2-server.crt
-  docker cp conf/webapp2-server.key  app:/etc/nginx/webapp2-server.key
-  docker cp app                      app:/usr/share/nginx/html/
   ```
 
 - CMD コマンドは、コンテナ上で実際にコマンドを実行してみます
