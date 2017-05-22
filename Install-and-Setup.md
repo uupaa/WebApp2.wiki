@@ -5,7 +5,7 @@
     - [Docker](Install-Docker)
     - [Node.js](Install-Node.js)
     - [ESLint](Install-ESLint)
-    - [Chrome Canary](Install-Chrome)
+    - [Chrome Canary 60 + chrome://flags](Install-Chrome)
 
 2. 次に WebApp/2 環境を構築します。
 
