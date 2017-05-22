@@ -1,7 +1,7 @@
 [Overview](Home)
 
 - [Install and Setup](Install-and-Setup)
-  - [Nginx](Install-Nginx), [Docker](Install-Docker), [Node.js](Install-Node.js), [ESLint](Install-ESLint)
+  - [Nginx](Install-Nginx), [Docker](Install-Docker), [Node.js](Install-Node.js), [ESLint](Install-ESLint), [Chrome](Install-Chrome)
   - [nginx.conf](nginx.conf)
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
