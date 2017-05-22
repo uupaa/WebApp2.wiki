@@ -33,16 +33,15 @@
           README.md
     ```
 
-3. `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
+3. `cd WebApp2` で WebApp2 ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
 
-  ```sh
-  cd conf
-  openssl genrsa -out webapp2-server.key 2048
-  openssl req -new -key webapp2-server.key -out webapp2-server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
-  openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
-  ```
+    ```sh
+    openssl genrsa -out webapp2-server.key 2048
+    openssl req -new -key webapp2-server.key -out webapp2-server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
+    openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
+    ```
 
-4. Docker Image を作成します。以下のリンクからイメージの作成を行ってください
+4. WebApp2 ディレクトリで Docker Image を作成します。以下のリンクからイメージの作成を行ってください
     - [webapp2-nginx](webapp2-nginx#create-image)
 
 5. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
