@@ -1,11 +1,11 @@
 このエントリでは、WebApp/2 を使用するための環境設定について説明します。
 
-1. まずは Nginx, Docker, Node.js, ESLint をインストールします。以下のリンクからインストールと設定を行ってください
-    - [Nginx](Install-Nginx)
+1. Docker, Node.js, ESLint, Chrome Canary をインストールします。以下のリンクからインストールと設定を行ってください
     - [Docker](Install-Docker)
     - [Node.js](Install-Node.js)
-    - [ESLint](Install-ESLint)
+    - [ESLint](Install-ESLint) 
     - [Chrome Canary 60 + chrome://flags](Install-Chrome)
+    - [Nginx](Install-Nginx) - 省略可能です。ホストOS(mac)で開発を行う場合にインストールしてください
 
 2. 次に WebApp/2 環境を構築します。
 
