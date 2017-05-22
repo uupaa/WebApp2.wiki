@@ -7,5 +7,46 @@ npm install -g eslint
 eslint --version
 
 > v3.19.0
+```
 
+ESLint は `eslint [options] file.js [file.js]` や `eslit [options] dir` で一定のルールに基づき JavaScript ファイルのチェックを行います。
+
+チェックしたくないファイルは .eslintignore に記述し、ルールの定義は .eslintrc に記述します。
+
+WebApp/2 を clone した直後の .eslintrc は以下のようになっており、 ES6 と ESModules を有効化しています。
+
+```json
+{
+  "parserOptions": {
+   "ecmaVersion":       6,
+   "sourceType":        "module"
+  },
+  "env": {
+    "browser":          true,
+    "node":             true,
+    "es6":              true
+  },
+  "globals": {
+    "unescape":         false,
+    "escape":           false
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "rules": {
+    "strict":           [0],
+    "no-new":           [0],
+    "new-cap":          [0],
+    "no-shadow":        [0],
+    "camelcase":        [0],
+    "key-spacing":      [0],
+    "dot-notation":     [0],
+    "comma-dangle":     [0],
+    "no-multi-str":     [0],
+    "no-multi-spaces":  [0],
+    "no-unused-vars":   [1, { "vars": "all", "args": "after-used"} ],
+    "no-underscore-dangle": [0],
+    "no-use-before-define": [0]
+  }
+}
 ```
