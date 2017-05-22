@@ -1,5 +1,7 @@
 このエントリでは、WebApp/2 を使用するための環境設定について説明します。
 
+WebApp/2 は mac をホストOSとして想定しています。他の OS をホストOSとして開発する場合は適時読み替えを行ってください。
+
 1. Docker, Node.js, ESLint, Chrome Canary をインストールします。以下のリンクからインストールと設定を行ってください
     - [Docker](Install-Docker)
     - [Node.js](Install-Node.js)
