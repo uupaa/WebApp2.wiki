@@ -26,6 +26,7 @@
             ▸ vendor/          # 外部の Module を格納する場所です
               App.js           # WebApp/2 の Bootstrap ファイルです
               AppGlobal.js     # WebApp/2 全体から利用する変数と設定を管理するモジュールです
+            bundle.js          # ESModules を利用できないブラウザ用に事前結合したファイルです
             index.html         # アプリケーションのエントリポイントです
         ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
             webapp2-nginx.conf # webapp2-nginx 用の nginx.conf です
