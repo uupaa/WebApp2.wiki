@@ -4,10 +4,7 @@
 ## Base Image
 
 DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://github.com/nginxinc/docker-nginx/) から参照することができます。
-(
-[Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile),
-[nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf)
-)
+( [Dockerfile](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/Dockerfile), [nginx.conf](https://github.com/nginxinc/docker-nginx/blob/master/stable/alpine/nginx.conf) )
 
 このエントリを記載した時点では、このような構成になっています。
 
@@ -31,7 +28,6 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
     COPY conf/docker.nginx.conf   /etc/nginx/nginx.conf
     COPY conf/webapp2-server.crt  /etc/nginx/webapp2-server.crt
     COPY conf/webapp2-server.key  /etc/nginx/webapp2-server.key
-    COPY app                      /usr/share/nginx/html/app
 
     EXPOSE 443
     EXPOSE 80
@@ -39,23 +35,17 @@ DockerHub公式の nginx の Dockerfile は [github リポジトリ](https://git
     CMD ["nginx", "-g", "daemon off;"]
     ```
 
-    デフォルトでは `[*]` のファイルおよびディレクトリがコンテナ起動時にコンテナ側にコピーされます。
+    WebApp2/app ディレクトリがコンテナ起動時にマウントされます。コンテナ側からは /usr/share/nginx/html/app/ で参照できます。
 
     ```
      ▾ WebApp2/
-        ▾ app/                      [*] -> /usr/share/nginx/html/app/
-          ▸ assets/                 [*] -> /usr/share/nginx/html/app/assets/
-          ▸ lib/                    [*] -> /usr/share/nginx/html/app/lib/
-            index.html              [*] -> /usr/share/nginx/html/app/index.html
-        ▾ conf/
-            webapp2-nginx.conf      [*] -> /etc/nginx/nginx.conf
-            webapp2-server.crt      [*] -> /etc/nginx/webapp-server.crt
-            webapp2-server.csr
-            webapp2-server.key      [*] -> /etc/nginx/webapp-server.key
+        ▾ app/             [*] -> /usr/share/nginx/html/app/
+          ▸ assets/        [*] -> /usr/share/nginx/html/app/assets/
+          ▸ lib/           [*] -> /usr/share/nginx/html/app/lib/
+            index.html     [*] -> /usr/share/nginx/html/app/index.html
+        ▸ conf/
           Dockerfile
-          LICENSE
           package.json
-          README.md
     ```
 
 3. `npm run build:image` で webapp2-nginx Docker Image を作成します。以下のコマンドが展開され実行されます
