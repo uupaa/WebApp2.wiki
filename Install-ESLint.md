@@ -13,7 +13,12 @@ eslint --version
 
 ESLint は JavaScript のエラーチェックを行うコマンドラインツールです。
 
-`eslint [options] file.js [file.js]` や `eslit [options] dir` とタイプすることで、JavaScript ファイルのチェックを行います。
+eslint [options] file.js [file.js]` や `eslit [options] dir` とタイプすることで、JavaScript ファイルのチェックを行います。
+
+```sh
+eslint app/lib
+eslint app/lib/modules/foo/bar.js
+```
 
 チェックしたくないファイルは .eslintignore に記述し、ルールの定義は .eslintrc に記述します。
 
