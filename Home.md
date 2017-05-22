@@ -32,7 +32,7 @@ Web開発に関わるプログラマー全員の作業時間を削り続けて�
   - 部品を作りたいというニーズを満たすため AMD, CommonJS, UMD, Babel, Browserify, webpack といった発明や実装が多数行われました
   - これらの変化をうけ **「あれが良い」「いやこっちが良い」「この組み合わせでは動かない」「どれを使えばいいのか」「変化が速くて追いつけない」** という声が増加します
 - 2011年に[ES6(Harmony)の策定がスタート](https://brendaneich.com/2011/01/harmony-of-my-dreams/)しました
-- 2017/05 に Chrome, Safari, Firefox, Edge で ESModules を利用できる状態になりました
+- 2017/05 に [Chrome, Safari, Firefox, Edge で ESModules を利用できる](https://jakearchibald.com/2017/es-modules-in-browsers/)状態になりました
 
 今後は ESModules に一本化されます。
 
