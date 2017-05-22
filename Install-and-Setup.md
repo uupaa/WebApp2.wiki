@@ -33,10 +33,19 @@
           README.md
     ```
 
-3. Docker Image を作成します。以下のリンクからイメージの作成を行ってください
+3. `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます
+
+  ```sh
+  cd conf
+  openssl genrsa -out webapp2-server.key 2048
+  openssl req -new -key webapp2-server.key -out webapp2-server.csr -subj "/C=JP/ST=Tokyo/L=Tokyo/CN=localhost"
+  openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
+  ```
+
+4. Docker Image を作成します。以下のリンクからイメージの作成を行ってください
     - [webapp2-nginx](webapp2-nginx#create-image)
 
-4. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
+5. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
    デフォルトのHTTP/2の設定は以下のようになっています
 
     ```nginx
@@ -50,7 +59,7 @@
     }
     ```
 
-5. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
+6. `npm start` で webapp2-nginx イメージを元にコンテナ(**app**)が生成され起動します。以下のコマンドが展開され実行されます
 
     ```sh
     docker run --name app -d -p 80:80 -p 443:443 webapp2-nginx
