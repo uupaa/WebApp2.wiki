@@ -68,9 +68,3 @@
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
 
 警告画面が表示された場合は [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)を参照してください。
-
-
-以上で環境構築は終わりです。
-
-ここから先は [npm run xxx:app](npm-run) コマンドを使ってコンテナの制御を行い、WebApp の開発を進めます。
-
