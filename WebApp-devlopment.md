@@ -58,7 +58,7 @@
 - [npm start](npm-run#npm-run-startapp) でコンテナ起動
 - [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
 
-`npm run` で利用可能な [npm run](npm-run) コマンドが表示されます。ぜひ活用なさってください。
+`npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。ぜひ活用なさってください。
 
 
 
