@@ -67,7 +67,7 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 | debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
 | browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
 | bundler              | gulp, webpack, Browserify                | 基本的に不要            |
-| transpiler           | Babel                                    | 基本的に不要            |
+| transpiler           | Babel, Browserify                        | 基本的に不要            |
 | css transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
 | programming language | ES5, ES6, ES6 + flow, TypeScript         | ES6                     |
 | linter               | ESLint, TSLint                           | ESLint                  |
