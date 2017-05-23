@@ -9,18 +9,18 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
     - [Chrome Canary 60 + chrome://flags](Install-Chrome)
     - [Nginx](Install-Nginx) - 省略可能です。ホストOS(mac)で開発を行う場合にインストールしてください
 
-2. 次に WebApp/2 環境を構築します。
+2. 次に WebApp/2 のコピーを取得します。
 
     ```sh
-    git clone https://github.com/uupaa/WebApp2.git
+    git clone https://github.com/uupaa/WebApp2.git MyApp
     ```
 
     clone 直後は、このようなディレクトリ構成になります。
 
     ```
-    tree WebApp2
+    tree MyApp
 
-      ▾ WebApp2/
+      ▾ MyApp/
         ▾ app/                 # /usr/share/nginx/html/app としてコンテナ側から参照されるディレクトリです
           ▸ assets/            # CSS/jpeg/png/mp4 など、静的なファイルを格納する場所です
           ▾ lib/               # ESModules で書かれたコードを格納する場所です
@@ -33,12 +33,11 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
         ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
             webapp2-nginx.conf # webapp2-nginx 用の nginx.conf です
           Dockerfile           # webapp2-nginx 用の Dockerfile です
-          LICENSE
           package.json
           README.md
     ```
 
-3. `cd WebApp2` で WebApp2 ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
+3. `cd MyApp` で MyApp ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
 
     ```sh
     openssl genrsa -out webapp2-server.key 2048
@@ -46,7 +45,7 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
     openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
     ```
 
-4. WebApp2 ディレクトリで Docker Image を作成します。以下のリンクからイメージの作成を行ってください
+4. MyApp ディレクトリで Docker Image を作成します。以下のリンクからイメージの作成を行ってください
     - [webapp2-nginx](webapp2-nginx#create-image)
 
 5. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
