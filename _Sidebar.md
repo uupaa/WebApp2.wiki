@@ -27,6 +27,7 @@
   - [GlobalObject](GlobalObject)
   - [Environment Detection](Environment-Detection)
 - [Self-signed certificate](Self-signed-certificate)
+- [Avoid CORS](Avoid-CORS)
 - [Keywords](Keywords)
 - [How to](How-to)
  
