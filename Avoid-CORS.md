@@ -4,7 +4,7 @@ https://localhost/app で開発を進めていると、 **サーバ側が提供�
 
 以下に紹介する3つの方法で回避が可能です。
 
-### 1. Chrome の拡張機能で制限を突破する
+## 1. Chrome の拡張機能で制限を突破する
 
 Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘッダ等を付与することで、ブラウザの制限突破を試みます。運が良ければ5〜10分で問題を解決できます。
 
@@ -12,8 +12,7 @@ Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘ�
 - [Allow-Control-Allow-Origin](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi)
 
 
-### 2. Chrome Canary を起動オプション付きで起動し、ブラウザの制限をOFFにする
-
+## 2. Chrome Canary をオプション付きで起動する
 
 Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も終了させてください) 以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
 
@@ -21,7 +20,7 @@ Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も
 
 Chrome Canary を普段使いしている方には厳しい選択肢になりますが、最も確実な方法です。
 
-### 3. nginx の proxy を使用する
+## 3. nginx の proxy を使用する
 
 [nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
 
