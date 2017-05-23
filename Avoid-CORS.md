@@ -14,7 +14,7 @@ Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘ�
 
 ## 2. Chrome Canary をオプション付きで起動する
 
-Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も終了させてください) 以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
+Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も終了してください) 以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
 
 `open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
