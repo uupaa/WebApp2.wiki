@@ -7,7 +7,7 @@
 以下のディレクトリとファイルの内容を確認し、削除または更新を行ってください。
 
 ```
-   ▾ WebApp2/
+   ▾ MyApp/
       ▸ .git/                   -> git clone や git init で作成されるファイルです
                                    このディレクトリをまるごと削除し、
                                    あなたが作成する WebApp の .git で置き換えます
@@ -31,7 +31,6 @@
         .gitignore              -> Git用の設定ファイルです。必要に応じて変更します
         .npmignore              -> npm用の設定ファイルです。必要に応じて変更します
         Dockerfile              -> DockerImage用の設定ファイルです。必要に応じて変更します
-        LICENSE                 -> 必要に応じて変更します
         package.json            -> npm用の設定ファイルです。必要に応じて変更します
         README.md               -> 必要に応じて変更します
 ```
