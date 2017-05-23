@@ -25,11 +25,11 @@ app コンテナが起動している場合は、`docker stop app; docker rm app
 
 ## npm stop
 
-`npm stop` は app コンテナを停止します。
+`npm stop` は app コンテナの停止と削除を行います。
 
 ## npm restart
 
-`npm restart` は app コンテナを再起動します。
+`npm restart` は app コンテナの再起動(停止→削除→生成→起動)を行います。
 
 
 
