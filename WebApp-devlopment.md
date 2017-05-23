@@ -10,7 +10,7 @@
    ▾ MyWebApp/
       ▸ .git/                   -> git clone や git init で作成されるファイルです
                                    このディレクトリをまるごと削除し、
-                                   あなたが作成する WebApp の .git で置き換えます
+                                   あなたが作成する MyWebApp 用の .git/ で置き換えます
       ▾ app/
         ▸ assets/               -> ここに静的なアセットを追加していきます
         ▾ lib/
