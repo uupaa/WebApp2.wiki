@@ -188,7 +188,7 @@ http {
 
 ## api proxy
 
-API Proxy用の設定です、開発中に必要となる CORS 対策用のヘッダを付与します。
+API Proxy用の設定です、開発中に必要となる(かもしれない) CORS 対策用のヘッダを付与します。
 
 `https://localhost/api/xxx/yyy/zzz` に対するアクセスを  
 `https://api-server.example.com/api/xxx/yyy/zzz` にリダイレクトし、ブラウザが `Access-Control-Allow-Origin` ヘッダが無いことを利用にアクセスを拒絶しないようにするためのものです。
