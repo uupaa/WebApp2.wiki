@@ -17,11 +17,11 @@
 
 `npm run remove:image` は webapp2-nginx イメージを削除します。
 
-appコンテナが起動している場合は、`docker stop app; docker rm app` を行ってから `npm run remove:image` を実行してください。
+app コンテナが起動している場合は、`docker stop app; docker rm app` を行ってから `npm run remove:image` を実行してください。
 
 ## npm start
 
-`npm start` は app コンテナを起動します。
+`npm start` は webapp2-nginx イメージから app コンテナを作成し、app コンテナを起動します。
 
 ## npm stop
 
