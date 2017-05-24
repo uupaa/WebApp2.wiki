@@ -1,9 +1,9 @@
-app.userAgent は、[OS](#appuseragentos),
-[Browser](#appuseragentbrowser),
-[Runtime](#appuseragentruntime),
-[Device](#appuseragentdevice),
-[WebView](#appuseragentwebview),
-[WebGL](#appuseragentwebgl) に関する情報を保持しているオブジェクトです。
+app.userAgent は、[OS](#os),
+[Browser](#browser),
+[Runtime](#runtime),
+[Device](#device),
+[WebView](#webview),
+[WebGL](#webgl) に関する情報を保持しているオブジェクトです。
 
 ```js
 import { app } from "./App.js";
