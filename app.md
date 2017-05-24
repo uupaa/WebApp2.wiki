@@ -4,7 +4,7 @@ App.js は WebApp 全体で利用する変数や設定を管理するモジュ�
 
 ```js
 // --- technical terms / data structures -------------------
-// App.js             - https://github.com/uupaa/WebApp2/wiki/AppGlobal.js
+// App.js             - https://github.com/uupaa/WebApp2/wiki/App.js
 // GlobalObject Idiom - https://github.com/uupaa/WebApp2/wiki/GlobalObject-Idiom
 
 // --- dependency modules ----------------------------------
@@ -50,11 +50,21 @@ export let app = new App();
 app.module はアプリ内から参照するclassやfunctionを格納するための [Map](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Map) オブジェクトです。
 WebApp/2 における namespace の役割を持ちます。
 
-ESModules の import ... from "./path" 構文には弱点もあり、設置場所(path)を意識せずモジュールを使用することができません。
-app.module を使うとこの弱点を補う事ができます。
+ESModules の `import ... from "./path"` 構文には弱点があります
 
-app.module.set("name", class) で app.module に class を登録し、
-app.module.get("name") で取り出します。 他には has(), delete(), keys() といった Map オブジェクトが持つメソッドを利用できます。
+- import 文は if 文の中に設置することができません
+- import 文は 実際のファイルの設置場所(path)を意識せずモジュールを使用することができません
+
+app.module を使うとこの弱点をカバーできます。
+
+### 使い方
+
+- app.module.set("name", class) で app.module に class や function を登録します
+- app.module.get("name") 登録した class や function の参照を取り出します
+- has(), delete(), keys() といった Map のメソッドも利用できます
+- 循環参照の解決もできます
+
+以下のようにすることと、 FooBar.js の実際のファィルパスを気にせず(import 構文を使わずに)モジュールを利用することができます。
 
 ```js
 // FooBar.js
@@ -63,41 +73,36 @@ import { app } from "./App.js";
 export class FooBar {}
 export function FooBar2000() {}
 
-app.module.set("FooBar", FooBar);
-app.module.set("FooBar2000", FooBar2000);
+app.module.set("FooBar", FooBar); // FooBar を登録
+app.module.set("FooBar2000", FooBar2000); // FooBar2000 を登録
 ```
-
-以下のようにすることで、 FooBar.js の実際のパスを気にせず(import 構文を使わず)モジュールを利用することができます。
-循環参照の解決や、一部モジュールのみ遅延ロードしたい場合もこの方法で解決が可能です。
 
 ```js
 // Buzz.js
 import { app } from "./App.js";
 
 if ( app.module.has("FooBar") ) {
-  let FooBar = app.module.get("FooBar");
+  let FooBar = app.module.get("FooBar"); // FooBar の参照を取得
   let fooBar = new FooBar();
 }
 
 if ( app.module.has("FooBar2000") ) {
-  let FooBar200 = app.module.get("FooBar2000");
+  let FooBar200 = app.module.get("FooBar2000"); // FooBar2000 の参照を取得
   let fooBar200 = new FooBar200();
 }
 
-console.log( [... app.module.keys()] ); // -> ["FooBar", "FooBar2000"]
+console.log( [... app.module.keys()] ); // -> ["FooBar", "FooBar2000"] // key を列挙
 
-app.module.delete("FooBar");
-app.module.delete("FooBar2000");
+app.module.delete("FooBar");     // FooBar を削除
+app.module.delete("FooBar2000"); // FooBar2000 を削除
 ```
-
-
 
 ## app.global
 
-app.global はアプリ内から参照する変数の格納や、利用可能な API の判定/呼び出しの際に使用する
+app.global はアプリ内から相互に参照する変数の格納や、トップレベルAPIの呼び出しに使用する
 [Map](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Map) を拡張したオブジェクトです。
 
-`app.global` はいわゆるグローバル変数置き場として利用できます
+`app.global` はいわゆるグローバル変数置き場として利用できます。乱用は厳禁です。
 
 ```js
 import { app } from "./App.js";
@@ -107,7 +112,7 @@ app.global.set("MyGlobalVars", { a: 1, b: 2 });
 app.global.get("MyGlobalVars") // -> { a: 1 , b: 2 }
 ```
 
-`app.global.object` は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られる Global Object です。ブラウザではこの値は window になります
+`app.global.object` は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られる Global Object です。ブラウザではこの値は window になります。
 
 ```js
 import { app } from "./App.js";
@@ -125,19 +130,15 @@ app.userAgent は OS, Browser, Runtime, Device, WebView, WebGL に関する情�
 [app.userAgent](app.userAgent) を参照してください。
 
 ## app.debug
-## app.verbose
 
-- app.debug = level でDebugModeのレベルを指定します
-- app.verbose = level でVerboseModeのレベルを指定します
+`app.debug = level` で DebugMode のレベルを指定します。level は 0, 1, 2 の値を指定できます。初期値は 0 です。
 
-|                           |                                        |
-|---------------------------|----------------------------------------|
-| **app.debug**:UINT8 = 0   | 0 = デバッグモードをOFFにします        |
-|                           | 1 = app.init() を実行すると app を window.app として公開します |
-|                           | 2 = 上記に加え、型と値のチェックを行います |
-| **app.verbose**:UINT8 = 0 | 0 = デバッグ用の情報を出力しません     |
-|                           | 1 = デバッグ用の情報を出力します       |
-|                           | 2 = デバッグ用の情報を過剰に出力します |
+
+| level     |                              |
+|-----------|------------------------------|
+| 0         | デバッグモードをOFFにします  |
+| 1         | app.init() を実行すると app を window.app として公開します |
+| 2         | 上記に加え、型と値のチェックを行います |
 
 ```js
 import { app } from "./App.js";
@@ -149,11 +150,22 @@ app.init(() => {
 });
 ```
 
+## app.verbose
+
+`app.verbose = level` で VerboseMode のレベルを指定します。level は 0, 1, 2 の値を指定できます。初期値は 0 です。
+
+| level     |                              |
+|-----------|------------------------------|
+| 0 | デバッグ用の情報を出力しません     |
+| 1 | デバッグ用の情報を出力します       |
+| 2 | デバッグ用の情報を過剰に出力します |
+
+
 ## app.init
 
 app.init(fn:Function):void は、DOMContentLoaded のタイミングでコールバックします。
 
-- app.userAgent.browser = true の環境(ブラウザ)では DOMContentLoaded を待ちます。その他の環境ではすぐにコールバックします
+app.userAgent.browser = true の環境(ブラウザ)では DOMContentLoaded を待ちます。その他の環境ではすぐにコールバックします。
 
 ```js
 import { app } from "./App.js";
@@ -164,3 +176,4 @@ app.init(() => {
   console.log("HELLO WebApp/2");
 });
 ```
+
