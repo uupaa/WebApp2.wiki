@@ -43,9 +43,6 @@ Access-Control-Allow-Headers: Origin, Authorization, Accept
 Access-Control-Allow-Credentials: true           [!] これが必要になります
 ```
 
-詳しくは、[HTTP アクセス制御 (CORS)](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control) [MDN]を参照してください。
-
-
 ## Chrome の拡張機能で制限を突破する
 
 Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘッダ等を付与することで、ブラウザの制限突破を試みます。
