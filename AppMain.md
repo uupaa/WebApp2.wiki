@@ -1,14 +1,17 @@
-App.js は WebApp/2 の Bootstrap ファイルです。
+AppMain.js は WebApp の Bootstrap ファイルです。
 
-WebApplication の初期設定と起動処理を簡潔に記述するための場所になります。
+WebApplication の初期設定と起動処理を簡潔に記述する場所になります。
 
 ```js
-import { AppGlobal } from "./AppGlobal.js";
-import { UserAgent } from "./modules/UserAgent.js";
+import { app } from "./App.js";
+import { MapView } from "./MapView/MapView.js";
 
-AppGlobal.flags.set({ debug: 2, verbose: 2 });
-AppGlobal.env.ua = new UserAgent();
+app.verbose = 2;
+app.debug = 2;
+app.init(() => {
+  console.log("Hello WebApp/2");
 
-console.log("Hello WebApp/2");
-console.log(AppGlobal.env.ua.USER_AGENT);
+  let mapView = new MapView();
+  mapView.load();
+});
 ```
