@@ -1,4 +1,4 @@
-app.userAgent は実行環境に関する情報を格納した、多数のプロパティを持っています。
+app.userAgent は、OS, ブラウザ, ランタイム, デバイス, 言語, WebView, WebGL に関する情報を保持しているオブジェクトです。
 
 ```js
 import { app } from "./App.js";
