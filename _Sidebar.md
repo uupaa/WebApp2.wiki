@@ -16,7 +16,7 @@
   - [npm stop](npm-run#npm-run-stop)
   - [npm restart](npm-run#npm-run-restart)
 - Application Structure
-  - [app](app)
+  - [App.js](app)
     - [app.module](app#appglobal)
     - [app.global](app#appglobal)
     - [app.global.object](app#appglobalobject)
@@ -24,7 +24,7 @@
     - [app.verbose](app#appverbose)
     - [app.userAgent](app.userAgent)
     - [app.init](app#appinit)
-  - [AppMain](AppMain)
+  - [AppMain.js](AppMain)
 - Idioms
   - [GlobalObject](GlobalObject)
   - [Runtime Detection](Runtime-Detection)
