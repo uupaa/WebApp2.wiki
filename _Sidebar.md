@@ -28,7 +28,7 @@
   - [Environment Detection](Environment-Detection)
 - [Self-signed certificate](Self-signed-certificate)
 - Troubleshooting
-  - [Avoid CORS](Avoid-CORS)
+  - [CORS](CORS)
   - [How to](How-to)
 - [Keywords](Keywords)
  
