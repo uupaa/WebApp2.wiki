@@ -25,7 +25,7 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 > GlobalObject の求め方は [WebApp/2 GlobalObject Idiom](GlobalObject) を参照してください。
 
 ```js
-const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
+const GlobalObject     = (this || 0).self || (typeof self !== "undefined") ? self : global;
 
 const hasGlobal        = !!(GlobalObject.global);              // Node.js, NW.js, Electron
 const processType      = !!((GlobalObject.process || 0).type); // Electron(render or main)
