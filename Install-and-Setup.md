@@ -24,10 +24,9 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
         ▾ app/                 # /usr/share/nginx/html/app としてコンテナ側から参照されるディレクトリです
           ▸ assets/            # CSS/jpeg/png/mp4 など、静的なファイルを格納する場所です
           ▾ lib/               # ESModules で書かれたコードを格納する場所です
-            ▸ modules/         # 内製した Module を格納する場所です
-            ▸ vendor/          # 外部の Module を格納する場所です
-              App.js           # WebApp/2 の Bootstrap ファイルです
-              AppGlobal.js     # WebApp/2 全体から利用する変数と設定を管理するモジュールです
+              App.js           # WebApp 全体から利用する変数と設定を管理するモジュールです
+              AppMain.js       # WebApp の Bootstrap ファイルです
+              UserAgent.js     # app.userAgent の実装です
             bundle.js          # ESModules を利用できないブラウザ用に事前結合したファイルです
             index.html         # アプリケーションのエントリポイントです
         ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
@@ -45,7 +44,7 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
     openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
     ```
 
-4. MyWebApp ディレクトリで Docker Image を作成します。以下のリンクからイメージの作成を行ってください
+4. MyWebApp ディレクトリで DockerImage を作成します。以下のリンクからイメージの作成を行ってください
     - [webapp2-nginx](webapp2-nginx#create-image)
 
 5. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
