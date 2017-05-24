@@ -19,4 +19,4 @@ Chrome でキャッシュをOFFにするには、 DevTools の Network tab で [
 
 ## CORS で失敗する
 
-[CORS対策](Avoid-CORS)を参照してください。
+[CORS](CORS)を参照してください。
