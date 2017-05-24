@@ -23,7 +23,7 @@
     - [flags](AppGlobal#appglobalflags)
     - [global](AppGlobal#appglobalglobal)
     - [modules](AppGlobal#appglobalmodules)
-  - [UserAgent](UserAgent)
+  - [app.userAgent](app.userAgent)
 - Idioms
   - [GlobalObject](GlobalObject)
   - [Environment Detection](Environment-Detection)
