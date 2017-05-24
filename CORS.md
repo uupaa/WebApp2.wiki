@@ -8,7 +8,7 @@
 - 方法1. 適切なHTTPレスポンスヘッダを付与する
 - 方法2. Chrome の拡張機能で制限を突破する
 - 方法3. Chrome Canary をオプション付きで起動し突破する
-- 方法4. nginx の proxy で突破する
+- 方法4. Nginx の proxy で突破する
 
 ## 適切なHTTPレスポンスヘッダを付与する
 
@@ -79,10 +79,9 @@ Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も
 > Chrome Canary を普段使いしている方は注意してください。  
 > ブックマークバーが非表示になっていたり、開いていたタブが全滅したりします。
 
-## nginx の proxy を使用する
+## Nginx の proxy で突破する
 
-[nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
+[Nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
 
-- nginx の proxy 設定を行い、リモートのAPIを実行します
-- 時間を掛けても突破できず努力が報われない事がよくあります。あまりおすすめしません
+> 時間を掛けても突破できず努力が報われない事がよくあります。あまりおすすめしません
 
