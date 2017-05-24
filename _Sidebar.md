@@ -26,7 +26,7 @@
   - [app.userAgent](app.userAgent)
 - Idioms
   - [GlobalObject](GlobalObject)
-  - [Environment Detection](Environment-Detection)
+  - [Runtime Detection](Runtime-Detection)
 - Troubleshooting
   - [CORS](CORS)
   - [FAQ](FAQ)
