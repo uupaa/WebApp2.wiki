@@ -58,7 +58,7 @@ Chrome の拡張機能を使って、レスポンスヘッダを書き換える(
 例1 (Access-Control-Allow-Origin の指定にカンマが許されなくなった)
 
 ```http
-Access-Control-Allow-Origin: https://example.com, *`
+Access-Control-Allow-Origin: https://example.com, *
 ```
 
 例2 (Access-Control-Allow-Origin を何度か呼ぶことでも同様に発生する)
