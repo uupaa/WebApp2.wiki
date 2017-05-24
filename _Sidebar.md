@@ -23,12 +23,13 @@
     - [flags](AppGlobal#appglobalflags)
     - [global](AppGlobal#appglobalglobal)
     - [modules](AppGlobal#appglobalmodules)
+  - [UserAgent](UserAgent)
 - Idioms
   - [GlobalObject](GlobalObject)
   - [Environment Detection](Environment-Detection)
-- [Self-signed certificate](Self-signed-certificate)
 - Troubleshooting
   - [CORS](CORS)
   - [How to](How-to)
 - [Keywords](Keywords)
+  - [Self-signed certificate](Self-signed-certificate)
  
