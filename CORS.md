@@ -51,7 +51,9 @@ Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘ�
 - [Allow-Control-Allow-Origin](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi)
 
 最新のChrome は `Access-Control-Allow-Origin` に復数の要素を指定するとエラーになります(例1, 例2)。
-Chrome の拡張機能を使って、レスポンスヘッダを書き換える場合にこの症状が発生しエラーになってしまうため、その場合はこの方法を諦め、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
+
+Chrome の拡張機能を使って、レスポンスヘッダを書き換える(追加する)場合に、サーバからのレスポンスヘッダに既に Access-Control-Allow-Origin: ... が含まれていると、この症状が発生しエラーになってしまいます。
+その場合は、サーバ側の設定を変更するか、この方法を諦めて後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
 
 例1 (Access-Control-Allow-Origin の指定にカンマが許されなくなった)
 
