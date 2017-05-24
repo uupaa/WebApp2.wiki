@@ -34,7 +34,7 @@ Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 ```
 
-Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の **Chrome Canary をオプション付きで起動し突破する** を使用してください。
+Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
 
 ```
 Access-Control-Allow-Origin: https://api.example.com/xxx
@@ -54,7 +54,7 @@ Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘ�
 - [Allow-Control-Allow-Origin](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi)
 
 最新のChrome は `Access-Control-Allow-Origin` に復数の要素を指定するとエラーになります(例1, 例2)。
-Chrome の拡張機能を使って、レスポンスヘッダを書き換える場合にこの症状が発生しエラーになってしまうため、その場合は、この方法を諦め、後述の方法で突破してください。
+Chrome の拡張機能を使って、レスポンスヘッダを書き換える場合にこの症状が発生しエラーになってしまうため、その場合はこの方法を諦め、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
 
 例1 (Access-Control-Allow-Origin の指定にカンマが許されなくなった)
 
