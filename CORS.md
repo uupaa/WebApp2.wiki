@@ -75,7 +75,9 @@ Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も
 
 `open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
-Chrome Canary を普段使いしている方には厳しい選択肢になりますが、最も確実な方法です。
+> この方法で起動すると素の Chrome Canary が起動します。  
+> Chrome Canary を普段使いしている方は注意してください。  
+> ブックマークバーが非表示になっていたり、開いていたタブが全滅したりします。
 
 ## nginx の proxy を使用する
 
