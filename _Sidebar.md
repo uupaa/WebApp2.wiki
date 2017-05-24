@@ -22,10 +22,9 @@
     - [app.global.object](app#appglobalobject)
     - [app.debug](app#appdebug)
     - [app.verbose](app#appverbose)
-    - [app.userAgent](app#userAgent)
+    - [app.userAgent](app.userAgent)
     - [app.init](app#appinit)
   - [AppMain](AppMain)
-  - [app.userAgent](app.userAgent)
 - Idioms
   - [GlobalObject](GlobalObject)
   - [Runtime Detection](Runtime-Detection)
