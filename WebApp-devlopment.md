@@ -14,12 +14,9 @@
       ▾ app/
         ▸ assets/               -> ここに静的なアセットを追加していきます
         ▾ lib/
-          ▾ modules/            -> ここに内製したモジュールを追加していきます
-              UserAgent.js
-              WebGLDetector.js
-          ▾ vendor/             -> ここに外部のモジュールを追加していきます
-            App.js              -> 必要に応じて変更します
-            AppGlobal.js
+            App.js
+            AppMain.js          -> WebAppのブートストラップコードを記述します
+            UserAgent.js
           index.html            -> WebAppのスタートページです。必要に応じて変更します
       ▾ conf/
           webapp2-nginx.conf    -> コンテナ用の nginx.conf です
@@ -36,6 +33,18 @@
 ```
 
 必要な処置が終わりましたら、 MyWebApp の肉付け(開発)を進めてください。
+
+手始めに AppMain.js をエディタで開き、構造を把握してください。
+
+```js
+import { app } from "./App.js";
+
+app.verbose = 2;
+app.debug = 2;
+app.init(() => {
+  console.log("Hello WebApp/2");
+});
+```
 
 ## ホストOSを使った開発
 
