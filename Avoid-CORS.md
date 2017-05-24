@@ -1,18 +1,74 @@
-ローカル環境( https://localhost/app )で開発を進めていると、 **サーバ側が提供しているAPIを呼び出せない** という問題にぶつかるはずです。
+ローカル環境( https://localhost/app )で開発を進めていると、 **サーバ側( https://api.example.com/xxx )のAPIを呼び出せない** という問題が発生します。
 
-この問題は CORS と呼ばれており、 APIサーバのドメイン(api.example.com)と呼び出し元のドメイン(localhost)が異なるのが原因です。
+これは CORS ( Cross-Origin Resource Sharing ) と呼ばれており、ドメイン間をまたいだ通信をしようとする時は、予めサーバ側で許可をしておかないと通信がブロックされてしまいます。
 
-これは、以下の3つの何れかの方法で回避できます。
+一般的には、以下のいずれかの方法で回避が可能です。
 
-## 1. Chrome の拡張機能で制限を突破する
+- 方法1. 適切なHTTPレスポンスヘッダを付与する
+- 方法2. Chrome の拡張機能で制限を突破する
+- 方法3. Chrome Canary をオプション付きで起動し突破する
+- 方法4. nginx の proxy で突破する
 
-Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘッダ等を付与することで、ブラウザの制限突破を試みます。運が良ければ5〜10分で問題を解決できます。
+## 適切なHTTPレスポンスヘッダを付与する
+
+クロスオリジンの通信を成立させるためには、サーバ側が返すレスポンスに以下のHTTPヘッダを付与する必要があります。
+
+- [`Access-Control-Allow-Origin: <origin> | *`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Origin) を追加する
+  - 特定のドメイン(`example.com`)または全てのドメイン(`*`)を許可するようにヘッダを設定します
+  - `*` を使う時は Cookie が利用できなくなります、つまり Access-Control-Allow-Credentials: true は利用できなくなります
+  - `*` を使うとセキュリティの強度が下がるため、別途IPアドレスによるアクセス制限などを設定する必要があるでしょう
+- [`Access-Control-Allow-Methods: <METHOD>, ...`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Methods) を追加する
+  - 許可するメソッド(GET, POST, OPTIONS, ...) をカンマ区切りで設定します
+  - プリフライトアクセスを考え OPTIONS も含めて許可してください
+- [`Access-Control-Allow-Headers: Origin, Authorization, Accept`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Headers) を追加する
+- [`Access-Control-Allow-Credentials: true`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Credentials) を追加する
+  - これは必須ではなく [Cookie 付きでアクセスをしたい場合に必要です](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Requests_with_credentials)
+  - true にした場合は `Access-Control-Allow-Origin: *` を指定できなくなります
+
+まとめると、全オリジンからのAPIの呼び出しを許可する場合は、サーバ側のレスポンスに以下のヘッダを含めるように設定を変えてください。
+
+```
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, GET, OPTIONS
+Access-Control-Allow-Headers: Origin, Authorization, Accept
+```
+
+Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の **Chrome Canary をオプション付きで起動し突破する** を使用してください。
+
+```
+Access-Control-Allow-Origin: https://api.example.com/xxx
+Access-Control-Allow-Methods: POST, GET, OPTIONS
+Access-Control-Allow-Headers: Origin, Authorization, Accept
+Access-Control-Allow-Credentials: true           [!] これが必要になります
+```
+
+詳しくは、[HTTP アクセス制御 (CORS)](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control) [MDN]を参照してください。
+
+
+## Chrome の拡張機能で制限を突破する
+
+Chrome の拡張機能をインストールし、Allow-Control-Allow-Origin ヘッダ等を付与することで、ブラウザの制限突破を試みます。
 
 - [Origin & CORS Changer](https://chrome.google.com/webstore/detail/moesif-origin-cors-change/digfbfaphojjndkpccljibejjbppifbc)
 - [Allow-Control-Allow-Origin](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi)
 
+最新のChrome は `Access-Control-Allow-Origin` に復数の要素を指定するとエラーになります(例1, 例2)。
+Chrome の拡張機能を使って、レスポンスヘッダを書き換える場合にこの症状が発生しエラーになってしまうため、その場合は、この方法を諦め、後述の方法で突破してください。
 
-## 2. Chrome Canary をオプション付きで起動する
+例1 (Access-Control-Allow-Origin の指定にカンマが許されなくなった)
+
+```http
+Access-Control-Allow-Origin: https://example.com, *`
+```
+
+例2 (Access-Control-Allow-Origin を何度か呼ぶことでも同様に発生する)
+
+```http
+Access-Control-Allow-Origin: https://example.com
+Access-Control-Allow-Origin: *
+```
+
+## Chrome Canary をオプション付きで起動し突破する
 
 Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も終了してください) 以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
 
@@ -20,19 +76,10 @@ Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も
 
 Chrome Canary を普段使いしている方には厳しい選択肢になりますが、最も確実な方法です。
 
-## 3. nginx の proxy を使用する
+## nginx の proxy を使用する
 
 [nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
 
 - nginx の proxy 設定を行い、リモートのAPIを実行します
 - 時間を掛けても突破できず努力が報われない事がよくあります。あまりおすすめしません
-
-
-
-
-
-
-
-
-
 
