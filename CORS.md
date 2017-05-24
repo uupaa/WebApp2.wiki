@@ -70,13 +70,16 @@ Access-Control-Allow-Origin: *
 
 ## Chrome Canary をオプション付きで起動し突破する
 
-Chrome Canary を全て終了させ(Dock に常駐している Chrome Canary も終了してください) 以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
+Chrome Canary を全て終了させ、以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
 
 `open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
 > この方法で起動すると素の Chrome Canary が起動します。  
 > Chrome Canary を普段使いしている方は注意してください。  
 > ブックマークバーが非表示になっていたり、開いていたタブが全滅したりします。
+>
+> Chrome Canary の生き残りがいると設定が反映されません。  
+> Dock に常駐している Chrome Canary も終了させてください。
 
 ## Nginx の proxy で突破する
 
