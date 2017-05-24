@@ -20,7 +20,7 @@
   - `*` を使うとセキュリティの強度が下がるため、別途IPアドレスによるアクセス制限などを設定する必要があるでしょう
 - [`Access-Control-Allow-Methods: <METHOD>, ...`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Methods) を追加する
   - 許可するメソッド(GET, POST, OPTIONS, ...) をカンマ区切りで設定します
-  - プリフライトアクセスを考え OPTIONS も含めて許可してください
+  - OPTIONS も許可してください。OPTIONS はプリフライトアクセスで使用します
 - [`Access-Control-Allow-Headers: Origin, Authorization, Accept`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Headers) を追加する
 - [`Access-Control-Allow-Credentials: true`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Credentials) を追加する
   - これは必須ではなく [Cookie 付きでアクセスをしたい場合に必要です](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Requests_with_credentials)
