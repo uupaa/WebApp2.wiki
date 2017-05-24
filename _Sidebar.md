@@ -24,7 +24,7 @@
     - [app.verbose](app#appverbose)
     - [app.userAgent](app#userAgent)
     - [app.init](app#appinit)
-  - [AppGlobal](AppGlobal)
+  - [AppMain](AppMain)
   - [app.userAgent](app.userAgent)
 - Idioms
   - [GlobalObject](GlobalObject)
