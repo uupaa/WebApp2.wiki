@@ -29,7 +29,7 @@
   - [Environment Detection](Environment-Detection)
 - Troubleshooting
   - [CORS](CORS)
-  - [How to](How-to)
+  - [FAQ](FAQ)
 - [Keywords](Keywords)
   - [Self-signed certificate](Self-signed-certificate)
  
