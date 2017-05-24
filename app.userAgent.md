@@ -192,7 +192,7 @@ app.userAgent.mobile が true の時、app.userAgent.pc は false になりま�
 ## app.userAgent.nw
 ## app.userAgent.electron
 
-[動作環境の判別結果](Environment-Detection)が格納されています。
+[動作環境の判別結果](Runtime-Detection)が格納されています。
 
 | values                 |                                 |
 |------------------------|---------------------------------|
