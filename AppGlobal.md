@@ -55,28 +55,7 @@ export let AppGlobal = {
 ```
 
 
-## AppGlobal.env
 
-AppGlobal.env には [動作環境の判別結果](Environment-Detection)が格納されています。
-
-| values                   |                                 |
-|--------------------------|---------------------------------|
-| AppGlobal.env.isBrowser  | Browser または Worker で true    |
-| AppGlobal.env.isWorker   | Worker で true                  |
-| AppGlobal.env.isNode     | Node.js で true                 |
-| AppGlobal.env.isNW       | NW.js で true                   |
-| AppGlobal.env.isElectron | Electron で true                |
-
-```
-import { AppGlobal } from "./AppGlobal.js";
-
-let env = AppGlobal.env;
-
-if (env.isElectron || env.isNW) { // Electron または NW.js
-    ...
-} else if (env.isBrowser) { // Browser または Worker
-    ...
-}
 ```
 
 ## AppGlobal.vars
