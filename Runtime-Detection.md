@@ -1,4 +1,5 @@
-このエントリでは動作環境の特定方法と、その結果を格納した app.userAgent.{ [browser](app.userAgent#appuseragentbrowser) |
+このエントリでは動作環境の特定方法と、  
+その結果を格納した app.userAgent.{ [browser](app.userAgent#appuseragentbrowser) |
 [worker](app.userAgent#appuseragentworker) | [node](app.userAgent#appuseragentnode) | [nw](app.userAgent#appuseragentnw) | [electron](app.userAgent#appuseragentelectron) } について説明します。
 
 ## Runtim detection
