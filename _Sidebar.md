@@ -23,7 +23,7 @@
     - [app.debug](app#appdebug)
     - [app.verbose](app#appverbose)
     - [app.userAgent](app#userAgent)
-    - [app.init](app#init)
+    - [app.init](app#appinit)
   - [AppGlobal](AppGlobal)
   - [app.userAgent](app.userAgent)
 - Idioms
