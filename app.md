@@ -106,6 +106,8 @@ app.global.set("MyGlobalVars", { a: 1, b: 2 });
 app.global.get("MyGlobalVars") // -> { a: 1 , b: 2 }
 ```
 
+## app.global.object
+
 `app.global.object` は [WebApp/2 GlobalObject Idiom](GlobalObject) で得られる Global Object です。ブラウザではこの値は window になります。
 
 ```js
