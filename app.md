@@ -1,5 +1,7 @@
 App.js は WebApp 全体で利用する変数や設定を管理するモジュールです。
 
+**app** を export します。
+
 ```js
 // --- technical terms / data structures -------------------
 // App.js             - https://github.com/uupaa/WebApp2/wiki/AppGlobal.js
