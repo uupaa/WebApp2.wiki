@@ -16,3 +16,22 @@ Bable + [webpack](https://webpack.github.io/) か Bable + [Browserify](http://br
 Chrome でキャッシュをOFFにするには、 DevTools の Network tab で [x] Disable cache をチェックします。
 
 ![](https://gyazo.com/97b925787c43525b5aa1673b6ccd47d7.png)
+
+## CORS で失敗する
+
+[CORS対策](Avoid-CORS)を参照してください。
+
+また、 最新のChrome は `Access-Control-Allow-Origin` に復数の要素を指定するとエラーらなります(例1, 例2)。
+Chrome の拡張機能を使って、レスポンスヘッダを書き換える場合に、この症状が発生する場合があります。
+
+```
+例1 (Access-Control-Allow-Origin の指定にカンマが許されなくなった)
+
+Access-Control-Allow-Origin: https://example.com, *`
+
+
+例2 (Access-Control-Allow-Origin を何度か呼ぶことでも同様に発生する)
+
+Access-Control-Allow-Origin: https://example.com
+Access-Control-Allow-Origin: *
+```
