@@ -1,34 +1,21 @@
-app.userAgent は、OS, ブラウザ, ランタイム, デバイス, 言語, WebView, WebGL に関する情報を保持しているオブジェクトです。
+app.userAgent は、[OS](#appuseragentos),
+[Browser](#appuseragentbrowser),
+[Runtime](#appuseragentruntime),
+[Device](#appuseragentdevice),
+[WebView](#appuseragentwebview),
+[WebGL](#appuseragentwebgl) に関する情報を保持しているオブジェクトです。
 
 ```js
 import { app } from "./App.js";
 
-app.userAgent.osName           // -> "iOS"
-app.userAgent.osVersion        // -> "8.1.0"
-app.userAgent.pc               // -> false
-app.userAgent.mobile           // -> true
-app.userAgent.baseBrowser      // -> "WebKit"
-app.userAgent.browserName      // -> "Safari"
-app.userAgent.browserVersion   // -> "8.0.0"
-app.userAgent.userAgent        // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
-app.userAgent.langapp.userAgentge         // -> "ja"
-app.userAgent.webview          // -> false
-app.userAgent.deviceName       // -> "iPhone 5"
-app.userAgent.touch3D          // -> false
-app.userAgent.esVersion        // -> 6
-app.userAgent.gl               // -> { type:"webgl", version:"...", vendor:"..." renderer:"...", maxTextureSize:4096 }
-// --- runtime ---
-app.userAgent.browser          // -> true
-app.userAgent.worker           // -> false
-app.userAgent.node             // -> false
-app.userAgent.nw               // -> false
-app.userAgent.electron         // -> false
 // --- OS ---
 app.userAgent.ios              // -> true
 app.userAgent.mac              // -> false
 app.userAgent.android          // -> false
 app.userAgent.windows          // -> false
-// --- browser and flavor ---
+app.userAgent.osName           // -> "iOS"
+app.userAgent.osVersion        // -> "8.1.0"
+// --- Browser ---
 app.userAgent.ie               // -> false
 app.userAgent.edge             // -> false
 app.userAgent.firefox          // -> false
@@ -38,11 +25,49 @@ app.userAgent.silk             // -> false
 app.userAgent.aosp             // -> false
 app.userAgent.webkit           // -> true
 app.userAgent.chromium         // -> false
-// --- iOS devices short-hand properties ---
+app.userAgent.baseBrowser      // -> "WebKit"
+app.userAgent.browserName      // -> "Safari"
+app.userAgent.browserVersion   // -> "8.0.0"
+// --- Runtime ---
+app.userAgent.pc               // -> false
+app.userAgent.mobile           // -> true
+app.userAgent.browser          // -> true
+app.userAgent.worker           // -> false
+app.userAgent.node             // -> false
+app.userAgent.nw               // -> false
+app.userAgent.electron         // -> false
+// --- Device ---
 app.userAgent.ipod             // -> false
 app.userAgent.ipad             // -> false
 app.userAgent.iphone           // -> true
-app.userAgent.kindle:          // -> false
+app.userAgent.kindle           // -> false
+app.userAgent.deviceName       // -> "iPhone 5"
+app.userAgent.touch3D          // -> false
+// --- WebView ---
+app.userAgent.webview          // -> false
+// --- WebGL ---
+app.userAgent.gl               // -> { type:"webgl", version:"...", vendor:"..." renderer:"...", maxTextureSize:4096 }
+// --- Other ---
+app.userAgent.userAgent        // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
+app.userAgent.language         // -> "ja"
+app.userAgent.esVersion        // -> 6
+```
+
+# OS
+
+
+## app.userAgent.ios
+## app.userAgent.mac
+## app.userAgent.android
+## app.userAgent.windows
+
+該当する OS で true になります。
+
+```js
+app.userAgent.ios      // -> true
+app.userAgent.mac      // -> false
+app.userAgent.android  // -> false
+app.userAgent.windows  // -> false
 ```
 
 ## app.userAgent.osName
@@ -65,17 +90,49 @@ parseFloat( app.userAgent.osVersion )  // -> 4.4
 parseInt( app.userAgent.osVersion )    // -> 4
 ```
 
-## app.userAgent.pc
 
-PCで true になります。
 
-app.userAgent.pc が true の時、app.userAgent.mobile は false になります。
 
-## app.userAgent.mobile
 
-モバイル環境(Android, iOS, Windows Phone, Feature Phone) で true になります。
 
-app.userAgent.mobile が true の時、app.userAgent.pc は false になります。
+
+
+# Browser
+
+## app.userAgent.ie
+## app.userAgent.edge
+## app.userAgent.firefox
+## app.userAgent.chrome
+## app.userAgent.safari
+## app.userAgent.silk
+## app.userAgent.aosp
+## app.userAgent.webkit
+## app.userAgent.chromium
+
+該当するブラウザで true になります。
+
+以下は **app.userAgent.browserName** と各プロパティの対応状況です。
+
+- silk はベースとなるブラウザにより、webkit または chromium が true になります(どちらか一方のみtrueになります)
+- aosp は Android 4.4 未満に搭載されていた WebKit ベースのブラウザで true になります
+
+| browserName      | ie   | edge | firefox | chrome | safari | silk | aosp | webkit | chromium |
+|------------------|------|------|---------|--------|--------|------|------|--------|----------|
+| "IE"             | true |      |         |        |        |      |      |        |          |
+| "Edge"           |      | true |         |        |        |      |      |        |          |
+| "Firefox"        |      |      | true    |        |        |      |      |        |          |
+| "Chrome"         |      |      |         | true   |        |      |      |        | true     |
+| "Safari"         |      |      |         |        | true   |      |      | true   |          |
+| "Silk"           |      |      |         |        |        | true |      | true   | true     |
+| "AOSP"           |      |      |         |        |        |      | true | true   |          |
+| "WebKit"         |      |      |         |        |        |      |      | true   |          |
+| "Chrome for iOS" |      |      |         |        |        |      |      | true   |          |
+| ""               |      |      |         |        |        |      |      |        |          |
+
+```js
+app.userAgent.safari // -> true
+app.userAgent.webkit // -> true
+```
 
 ## app.userAgent.baseBrowser
 
@@ -85,9 +142,9 @@ app.userAgent.mobile が true の時、app.userAgent.pc は false になりま�
 
 ブラウザ名です。判別出来ない場合は空文字列 `""` になります。
 
-以下は browserName と baseBrowser の対応状況です。
+以下は app.userAgent.browserName と app.userAgent.baseBrowser の対応状況です。
 
-| app.userAgent.browserName | app.userAgent.baseBrowsers | Browser Candidates                                              |
+| browserName               | baseBrowsers               | ブラウザ候補                                                    |
 |---------------------------|----------------------------|-----------------------------------------------------------------|
 | "Chrome"                  | "Chromium"                 | - Chrome<br>- Android System WebView<br>- Chromium based Browser<br>- Chrome for Android<br>- Samsung Browser |
 | "Firefox"                 | "Firefox"                  | - Firefox                                                       |
@@ -111,46 +168,71 @@ parseFloat( app.userAgent.browserVersion )  // -> 30.0
 parseInt( app.userAgent.browserVersion )    // -> 30
 ```
 
-## app.userAgent.userAgent
 
-判別に使用した userAgent を格納しています。ブラウザでは、navigator.userAgent の値になります。
+
+
+
+# Runtime
+
+## app.userAgent.pc
+
+PCで true になります。
+
+app.userAgent.pc が true の時、app.userAgent.mobile は false になります。
+
+## app.userAgent.mobile
+
+モバイル環境(Android, iOS, Windows Phone, Feature Phone) で true になります。
+
+app.userAgent.mobile が true の時、app.userAgent.pc は false になります。
+
+## app.userAgent.browser
+## app.userAgent.worker
+## app.userAgent.node
+## app.userAgent.nw
+## app.userAgent.electron
+
+[動作環境の判別結果](Environment-Detection)が格納されています。
+
+| values                 |                                 |
+|------------------------|---------------------------------|
+| app.userAgent.browser  | browser の Main スレッドで true |
+| app.userAgent.worker   | worker で true                  |
+| app.userAgent.node     | node.js で true                 |
+| app.userAgent.nw       | nw.js で true                   |
+| app.userAgent.electron | electron で true                |
 
 ```js
-app.userAgent.userAgent // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
+if (app.userAgent.electron || app.userAgent.nw) { // Electron または NW.js
+    ...
+} else if (app.userAgent.browser || app.userAgent.worker) { // Browser または Worker
+    ...
+}
 ```
 
-[UserAgent examples](https://github.com/uupaa/UserAgent.js/wiki/UserAgentExamples)
 
-## app.userAgent.language
 
-`navigator.language` (*"language-cultureCode"* フォーマットの文字列) から language 部分を取り出した物になります。
 
-| navigator.language | app.userAgent.language |
-|--------------------|----------|
-| "en-US"            | "en"     |
-| "ja-JP"            | "ja"     |
+
+
+
+
+
+# Device
+
+## app.userAgent.ipod
+## app.userAgent.ipad
+## app.userAgent.iphone
+## app.userAgent.kindle
+
+該当するデバイスで true になります。
 
 ```js
-app.userAgent.language // -> "en"
+app.userAgent.ipod   // -> false
+app.userAgent.ipad   // -> false
+app.userAgent.iphone // -> true
+app.userAgent.kindle // -> false
 ```
-
-
-## app.userAgent.webView
-
-WebView でページを表示している場合に true になります。
-
-| type                   | OS      | Facebook | Twitter | Line | その他 |    |
-|------------------------|---------|----------|----------|------|-------|----|
-| WKWebView              | 8以上   | ✅ | ✅ | ✅ | 🉑 | 判別できます |
-| UIWebView              |         | ✅ | ✅ | ✅ | 🉑 | 判別できます |
-| Chromium<br>WebView    | 4.4以上 | ✅ | ✅ | ✅ | 🉑 | 判別できます |
-| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能です<br />常にfalseになります |
-
-```js
-app.userAgent.webView // -> true
-```
-
-[WebView Examples](https://github.com/uupaa/UserAgent.js/wiki/WebViewExamples)
 
 ## app.userAgent.deviceName
 
@@ -220,17 +302,28 @@ app.userAgent.deviceName // -> "iPhone 5s"
 app.userAgent.touch3D // -> true
 ```
 
-## app.userAgent.esVersion
 
-ECMAScript の version を返します。
+# WebView
 
-- String.raw をサポートしている環境なら 6 を返します
-- Object.keys をサポートしている環境なら 5 を返します
-- それ以外なら 3 を返します
+## app.userAgent.webView
+
+WebView でページを表示している場合に true になります。
+
+| type                   | OS      | Facebook | Twitter | Line | その他 |    |
+|------------------------|---------|----------|----------|------|-------|----|
+| WKWebView              | 8以上   | ✅ | ✅ | ✅ | 🉑 | 判別できます |
+| UIWebView              |         | ✅ | ✅ | ✅ | 🉑 | 判別できます |
+| Chromium<br>WebView    | 4.4以上 | ✅ | ✅ | ✅ | 🉑 | 判別できます |
+| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能です<br />常にfalseになります |
 
 ```js
-app.userAgen.esVersion // -> 6
+app.userAgent.webView // -> true
 ```
+
+[WebView Examples](https://github.com/uupaa/UserAgent.js/wiki/WebViewExamples)
+
+
+# WebGL
 
 ## app.userAgent.gl
 
@@ -246,91 +339,41 @@ app.userAgent.gl // -> {
                  // }
 ```
 
-## app.userAgent.browser
-## app.userAgent.worker
-## app.userAgent.node
-## app.userAgent.nw
-## app.userAgent.electron
+# Other
 
-[動作環境の判別結果](Environment-Detection)が格納されています。
+## app.userAgent.userAgent
 
-| values                 |                                 |
-|------------------------|---------------------------------|
-| app.userAgent.browser  | browser の Main スレッドで true |
-| app.userAgent.worker   | worker で true                  |
-| app.userAgent.node     | node.js で true                 |
-| app.userAgent.nw       | nw.js で true                   |
-| app.userAgent.electron | electron で true                |
+判別に使用した userAgent を格納しています。ブラウザでは、navigator.userAgent の値になります。
 
 ```js
-if (app.userAgent.electron || app.userAgent.nw) { // Electron または NW.js
-    ...
-} else if (app.userAgent.browser || app.userAgent.worker) { // Browser または Worker
-    ...
-}
+app.userAgent.userAgent // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
 ```
 
-## app.userAgent.ios
-## app.userAgent.mac
-## app.userAgent.android
-## app.userAgent.windows
+[UserAgent examples](https://github.com/uupaa/UserAgent.js/wiki/UserAgentExamples)
 
-該当する OS で true になります。
+## app.userAgent.language
+
+`navigator.language` (*"language-cultureCode"* フォーマットの文字列) から language 部分を取り出した物になります。
+
+| navigator.language | app.userAgent.language |
+|--------------------|----------|
+| "en-US"            | "en"     |
+| "ja-JP"            | "ja"     |
 
 ```js
-app.userAgent.ios      // -> true
-app.userAgent.mac      // -> false
-app.userAgent.android  // -> false
-app.userAgent.windows  // -> false
+app.userAgent.language // -> "en"
 ```
 
-## app.userAgent.ie
-## app.userAgent.edge
-## app.userAgent.firefox
-## app.userAgent.chrome
-## app.userAgent.safari
-## app.userAgent.silk
-## app.userAgent.aosp
-## app.userAgent.webkit
-## app.userAgent.chromium
+## app.userAgent.esVersion
 
-該当するブラウザで true になります。
+ECMAScript の version を返します。
 
-以下は **app.userAgent.browserName** と各プロパティの対応状況です。
-
-- silk はベースとなるブラウザにより、webkit または chromium が true になります(どちらか一方のみtrueになります)
-- aosp は Android 4.4 未満に搭載されていた WebKit ベースのブラウザ(AOSP Stock Browser, Android Browser) で true になります
-
-| browserName      | ie   | edge | firefox | chrome | safari | silk | aosp | webkit | chromium |
-|------------------|------|------|---------|--------|--------|------|------|--------|----------|
-| "IE"             | true |      |         |        |        |      |      |        |          |
-| "Edge"           |      | true |         |        |        |      |      |        |          |
-| "Firefox"        |      |      | true    |        |        |      |      |        |          |
-| "Chrome"         |      |      |         | true   |        |      |      |        | true     |
-| "Safari"         |      |      |         |        | true   |      |      | true   |          |
-| "Silk"           |      |      |         |        |        | true |      | true   | true     |
-| "AOSP"           |      |      |         |        |        |      | true | true   |          |
-| "WebKit"         |      |      |         |        |        |      |      | true   |          |
-| "Chrome for iOS" |      |      |         |        |        |      |      | true   |          |
-| ""               |      |      |         |        |        |      |      |        |          |
+- String.raw をサポートしている環境なら 6 を返します
+- Object.keys をサポートしている環境なら 5 を返します
+- それ以外なら 3 を返します
 
 ```js
-app.userAgent.safari // -> true
-app.userAgent.webkit // -> true
-```
-
-## app.userAgent.ipod
-## app.userAgent.ipad
-## app.userAgent.iphone
-## app.userAgent.kindle
-
-該当するデバイスで true になります。
-
-```js
-app.userAgent.ipod   // -> false
-app.userAgent.ipad   // -> false
-app.userAgent.iphone // -> true
-app.userAgent.kindle // -> false
+app.userAgen.esVersion // -> 6
 ```
 
 ## app.userAgent.has
@@ -355,5 +398,4 @@ app.userAgent.osVersion            // -> "4.4.0"
 app.userAgent.get("osName");       // -> "Android"
 app.userAgent.get("osVersion");    // -> "4.4.0"
 ```
-
 
