@@ -57,8 +57,6 @@ ESModules の `import ... from "./path"` 構文には弱点があります
 
 app.module を使うとこの弱点をカバーできます。
 
-### 使い方
-
 - app.module.set("name", class) で app.module に class や function を登録します
 - app.module.get("name") 登録した class や function の参照を取り出します
 - has(), delete(), keys() といった Map のメソッドも利用できます
