@@ -16,7 +16,7 @@
   - [npm stop](npm-run#npm-run-stop)
   - [npm restart](npm-run#npm-run-restart)
 - Application Structure
-  - [App](App)
+  - [app](app)
   - [AppGlobal](AppGlobal)
     - [env](AppGlobal#appglobalenv)
     - [vars](AppGlobal#appglobalvars)
