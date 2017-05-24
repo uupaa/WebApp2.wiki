@@ -1,6 +1,7 @@
-このエントリでは動作環境の特定方法と、その結果を格納した AppGlobal.env について説明します。
+このエントリでは動作環境の特定方法と、その結果を格納した app.userAgent.{ [browser](app.userAgent#appuseragentbrowser) |
+[worker](app.userAgent#appuseragentworker) | [node](app.userAgent#appuseragentnode) | [nw](app.userAgent#appuseragentnw) | [electron](app.userAgent#appuseragentelectron) } について説明します。
 
-## Environment detection
+## Runtim detection
 
 JavaScript の実行環境における特徴点を洗い出したものが以下の表になります。
 
@@ -24,44 +25,20 @@ JavaScript の実行環境における特徴点を洗い出したものが以下
 
 ```js
 const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
-const hasGlobal    = !!GlobalObject.global;              // Node.js, NW.js, Electron
-const processType  = !!(GlobalObject.process || 0).type; // Electron(render or main)
-const nativeTimer  = !!/native/.test(setTimeout);        // Node.js, Electron(main)
 
-let env = { // Environment Detection
-  isBrowser:  !hasGlobal && "document"       in GlobalObject, // Browser, Worker
-  isWorker:   !hasGlobal && "WorkerLocation" in GlobalObject, // Worker
-  isNode:      hasGlobal && !processType && !nativeTimer,     // Node.js
-  isNW:        hasGlobal && !processType &&  nativeTimer,     // NW.js
-  isElectron:  hasGlobal &&  processType,                     // Electron(render or main)
-};
+const hasGlobal        = !!(GlobalObject.global);              // Node.js, NW.js, Electron
+const processType      = !!((GlobalObject.process || 0).type); // Electron(render or main)
+const nativeTimer      = !!(/native/.test(setTimeout));        // Node.js, Electron(main)
 
-export let AppGlobal = {
-  env:    env,
-  global: GlobalObject,
-};
-```
+const worker           = !hasGlobal && ("WorkerLocation" in GlobalObject);      // Worker
+const browser          = !hasGlobal && !worker && ("document" in GlobalObject); // Browser
+const node             =  hasGlobal && !processType && !nativeTimer;            // Node.js
+const nw               =  hasGlobal && !processType &&  nativeTimer;            // NW.js
+const electron         =  hasGlobal &&  processType;                            // Electron(render or main)
 
-動作環境の特定結果を反映した AppGlobal.env を使うと、 特定の動作環境で動作するコードを簡単に記述することができます。
-
-Worker には WebWorkers や ServiceWorker が含まれます。
-
-| values                   |                                 |
-|--------------------------|---------------------------------|
-| AppGlobal.env.isBrowser  | Browser または Worker で true |
-| AppGlobal.env.isWorker   | Worker で true |
-| AppGlobal.env.isNode     | Node.js で true |
-| AppGlobal.env.isNW       | NW.js で true |
-| AppGlobal.env.isElectron | Electron で true |
-
-```
-import { AppGlobal } from "./AppGlobal.js";
-
-let env = AppGlobal.env;
-
-if (env.isElectron || env.isNW) {
-    ...
-} else if (env.isBrowser) {
-    ...
-}
+app.userAgent.browser  = browser;
+app.userAgent.worker   = worker;
+app.userAgent.node     = node;
+app.userAgent.nw       = nw;
+app.userAgent.electron = electron;
 ```
