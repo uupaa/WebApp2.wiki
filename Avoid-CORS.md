@@ -1,4 +1,5 @@
-ローカル環境( https://localhost/app )で開発を進めていると、 **サーバ側( https://api.example.com/xxx )のAPIを呼び出せない** という問題が発生します。
+ローカル環境( https://localhost/app )で開発を進めていると、   
+**サーバ側( https://api.example.com/xxx )のAPIを呼び出せない** という問題が発生します。
 
 これは CORS ( Cross-Origin Resource Sharing ) と呼ばれており、ドメイン間をまたいだ通信をしようとする時は、予めサーバ側で許可をしておかないと通信がブロックされてしまいます。
 
