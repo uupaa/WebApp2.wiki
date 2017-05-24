@@ -50,17 +50,13 @@ export let app = new App();
 app.module はアプリ内から参照するclassやfunctionを格納するための [Map](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Map) オブジェクトです。
 WebApp/2 における namespace の役割を持ちます。
 
-ESModules の `import ... from "./path"` 構文には弱点があります
-
-- import 文は if 文の中に設置することができません
-- import 文は 実際のファイルの設置場所(path)を意識せずモジュールを使用することができません
-
-app.module を使うとこの弱点をカバーできます。
-
 - app.module.set("name", class) で app.module に class や function を登録します
 - app.module.get("name") 登録した class や function の参照を取り出します
 - has(), delete(), keys() といった Map のメソッドも利用できます
-- 循環参照の解決もできます
+- 循環参照の解決ができます
+- ESModules の `import ... from "./path"` 構文の弱点を app.module でカバーすることができます
+  - 弱点: import 文は if 文の中に設置することができません
+  - 弱点: import 文は 実際のファイルの設置場所(path)を意識せずモジュールを使用することができません
 
 以下のようにすることと、 FooBar.js の実際のファィルパスを気にせず(import 構文を使わずに)モジュールを利用することができます。
 
