@@ -52,7 +52,7 @@ Access-Control-Allow-Credentials: true           [!] これが必要になりま
 
 復数のサブドメインからのアクセスを許可する場合は **Access-Control-Allow-Origin** ヘッダを動的に書き換える必要があります。
 
-以下の例では api.example.com に対し www.example.com や ope.example.com からのアクセスを許可しています。
+以下の例では https://api.example.com に対し https://www.example.com や https://ope.example.com からのアクセスを許可しています。
 
 ```nginx
 server {
