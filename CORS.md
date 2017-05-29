@@ -17,7 +17,7 @@
 
 - [`Access-Control-Allow-Origin: <origin> | *`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Origin) を追加する
   - 特定のドメイン(`example.com`)または全てのドメイン(`*`)を許可するようにヘッダを設定します
-    - 復数のドメインやサブドメインは記述できません。FQDN か "*" のみ許可されます
+    - FQDN か "*" のみ許可されます。復数のドメインやサブドメインは列挙できません
       - "https://*.example.com" はエラーになります
       - "https://example.com" と設定した場合は、サブドメインの "https://www.example.com" からのアクセスは許可されません
       - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
