@@ -15,7 +15,7 @@
   - [npm start](npm-run#npm-run-start)
   - [npm stop](npm-run#npm-run-stop)
   - [npm restart](npm-run#npm-run-restart)
-- [Deployment](Deployment)
+- [Deployment and Review](Deployment-and-Review)
 - Application Structure
   - [App.js](App.js)
     - [app.module](App.js#appglobal)
