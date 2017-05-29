@@ -28,7 +28,7 @@
         ```
 
 4. Chrome Canary を起動し、 https://localhost/app にアクセスします。
-    - CORS アクセスが必要な場合は、一度全ての Chrome Canary を終了させ、以下のコマンドで Chrome Canary を起動してください
+    - CORS アクセスが必要な場合は、一度全ての Chrome Canary を終了させ、以下のコマンドで Chrome Canary を起動してから https://localhost/app にアクセスしてください
 
         ```sh
         open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end
