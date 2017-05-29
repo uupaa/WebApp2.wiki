@@ -35,10 +35,10 @@ DockerHub 公式の nginx の Dockerfile は
     CMD ["nginx", "-g", "daemon off;"]
     ```
 
-    WebApp2/app ディレクトリがコンテナ起動時にマウントされます。コンテナ側からは /usr/share/nginx/html/app/ で参照できます。
+    MyWebApp/app ディレクトリがコンテナ起動時にマウントされます。コンテナ側からは /usr/share/nginx/html/app/ で参照できます。
 
     ```
-     ▾ WebApp2/
+     ▾ MyWebApp/
         ▾ app/             [*] -> /usr/share/nginx/html/app/
           ▸ assets/        [*] -> /usr/share/nginx/html/app/assets/
           ▸ lib/           [*] -> /usr/share/nginx/html/app/lib/
