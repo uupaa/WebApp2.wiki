@@ -5,16 +5,15 @@ TODO:
 
 ## Review
 
-WebApp を開発環境ごと他の人に渡し、試してもらう方法について説明します。
+開発中の WebApp/2 ベースの WebApplication (MyWebApp) を開発環境ごと他の人に渡して、試してもらうための手順について説明します。
 
-
-1. WebApp 開発環境のコピーを渡します
-    - ルートフォルダごと zip して渡します
+1. MyWebApp をフォルダごと zip して渡します
     - 自己署名証明書( `conf/webapp2-server.{crt|csr|key}` ) も一緒にコピーして渡してください
 
-2. Docker, Chrome Canary がインストールされていない場合はインストールしてもらい、ESModules を有効にしてもらいます
-    - [Docker](Install-Docker)
-    - [Chrome Canary 60 + chrome://flags](Install-Chrome)
+2. 必要に応じて Docker, Chrome Canary をインストールしてもらいます
+    - [Docker Community Edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac?tab=description) から Docker.dmg をダウンロードしインストールします
+    - [Chrome Canary](https://www.google.co.jp/chrome/browser/canary.html) をインストールします
+    - chrome://flags/#enable-experimental-web-platform-features を有効にして Chrome を再起動します
 
 3. DockerImage を作成し、コンテナを起動します
     - node.js(npm) が利用できる場合は、以下のコマンドを実行してください
