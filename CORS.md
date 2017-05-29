@@ -15,16 +15,15 @@
 
 クロスオリジンの通信を成立させるためには、サーバ側が返すレスポンスに以下のHTTPヘッダを付与する必要があります。
 
-- [`Access-Control-Allow-Origin: <origin> | *`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Origin) を追加する
-  - 特定のドメイン(`example.com`)または全てのドメイン(`*`)を許可するようにヘッダを設定します
-    - FQDN か "*" のみ許可されます。復数のドメインやサブドメインは列挙できません
-      - "https://*.example.com" はエラーになります
-      - "https://example.com" と設定した場合は、サブドメインの "https://www.example.com" からのアクセスは許可されません
-      - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
+- [`Access-Control-Allow-Origin: <FQDN> | *`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Origin) を追加する
+  - 特定のドメイン(`https://example.com`)か、全てのドメイン(`*`)を許可するようにヘッダを設定できます
+  - FQDN か "*" のみ許可されます。カンマで復数のドメインやサブドメインを列挙することはできません(エラーになります)
+    - "https://*.example.com" はエラーになります
+    - "https://example.com" と設定した場合は、サブドメインの "https://www.example.com" からのアクセスは許可されません
+    - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
   - `*` を使う時は Cookie が利用できなくなります、つまり Access-Control-Allow-Credentials: true は利用できなくなります
   - `*` を使うとセキュリティの強度が下がるため、別途IPアドレスによるアクセス制限などを設定する必要があるでしょう
-  - [always](http://nginx.org/en/docs/http/ngx_http_headers_module.html) は 200 以外(404や500) の場合にも CORS ヘッダを付与するパラメタです
-    - always を付けないと 404 でも CORS のエラーとしてブラウザがステータスコードを書き換えてしまい、404 かどうかが分からなくなります(エラー原因の調査が難航します)。
+  - [always](http://nginx.org/en/docs/http/ngx_http_headers_module.html) は 200 以外(404や500) の場合にも CORS ヘッダを付与するパラメタです。always を付けないと 404 でも CORS のエラーとしてブラウザがステータスコードを書き換えてしまい、404 かどうかが分からなくなります(エラー原因の調査が難航します)。
 - [`Access-Control-Allow-Methods: <METHOD>, ...`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Methods) を追加する
   - 許可するメソッド(GET, POST, OPTIONS, ...) をカンマ区切りで設定します
   - OPTIONS も許可してください。OPTIONS はプリフライトアクセスで使用します
