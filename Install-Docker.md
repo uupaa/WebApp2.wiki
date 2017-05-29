@@ -6,7 +6,11 @@ docker --version
 > Docker version 17.03.1-ce, build c6d412e
 ```
 
-必要に応じて以下の設定を行ってください(よくわからない場合は何もせずそのままにしてください)
+## Configure
+
+一部の設定は GUI で行います。
+
+そのままでも動作するため、Docker に慣れてくるまではそのままにしておいてください。
 
 - 特定のディレクトリをコンテナと共有するには、 Docker for Mac -> preferences -> Fire Sharing で共有したいディレクトリを追加し、 Apply & Restart ボタンをクリックします
 
