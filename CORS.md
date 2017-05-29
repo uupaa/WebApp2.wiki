@@ -33,7 +33,7 @@
   - これは必須ではなく [Cookie 付きでアクセスをしたい場合に必要](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Requests_with_credentials)です
   - true にした場合は `Access-Control-Allow-Origin: *` を指定できなくなります
 
-まとめると、全オリジンからのAPIの呼び出しを許可する場合は、サーバ側のレスポンスに以下のヘッダを含めるように設定を変えてください。
+まとめると、全オリジンからのAPIの呼び出しを許可する場合は、サーバ側のレスポンスに以下のヘッダを含めるように設定してください。
 
 ```
 Access-Control-Allow-Origin: * always
