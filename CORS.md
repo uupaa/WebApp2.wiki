@@ -94,6 +94,3 @@ open -a Google\ Chrome\ Canary --args \
 ## Nginx の proxy で突破する
 
 [Nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
-
-> 時間を掛けても突破できず努力が報われない事がよくあります。あまりおすすめしません
-
