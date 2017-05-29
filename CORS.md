@@ -10,14 +10,21 @@
 - 方法3. Chrome Canary をオプション付きで起動し突破する
 - 方法4. Nginx の proxy で突破する
 
+
 ## 適切なHTTPレスポンスヘッダを付与する
 
 クロスオリジンの通信を成立させるためには、サーバ側が返すレスポンスに以下のHTTPヘッダを付与する必要があります。
 
 - [`Access-Control-Allow-Origin: <origin> | *`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Origin) を追加する
   - 特定のドメイン(`example.com`)または全てのドメイン(`*`)を許可するようにヘッダを設定します
+    - 復数のドメインやサブドメインは記述できません。FQDN か "*" のみ許可されます
+      - "https://*.example.com" はエラーになります
+      - "https://example.com" と設定した場合は、サブドメインの "https://www.example.com" からのアクセスは許可されません
+      - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
   - `*` を使う時は Cookie が利用できなくなります、つまり Access-Control-Allow-Credentials: true は利用できなくなります
   - `*` を使うとセキュリティの強度が下がるため、別途IPアドレスによるアクセス制限などを設定する必要があるでしょう
+  - [always](http://nginx.org/en/docs/http/ngx_http_headers_module.html) は 200 以外(404や500) の場合にも CORS ヘッダを付与するパラメタです
+    - always を付けないと 404 でも CORS のエラーとしてブラウザがステータスコードを書き換えてしまい、404 かどうかが分からなくなります(エラー原因の調査が難航します)。
 - [`Access-Control-Allow-Methods: <METHOD>, ...`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Methods) を追加する
   - 許可するメソッド(GET, POST, OPTIONS, ...) をカンマ区切りで設定します
   - OPTIONS も許可してください。OPTIONS はプリフライトアクセスで使用します
@@ -29,7 +36,7 @@
 まとめると、全オリジンからのAPIの呼び出しを許可する場合は、サーバ側のレスポンスに以下のヘッダを含めるように設定を変えてください。
 
 ```
-Access-Control-Allow-Origin: *
+Access-Control-Allow-Origin: * always
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 ```
@@ -37,10 +44,34 @@ Access-Control-Allow-Headers: Origin, Authorization, Accept
 Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
 
 ```
-Access-Control-Allow-Origin: https://api.example.com/xxx
+Access-Control-Allow-Origin: https://api.example.com/xxx always
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 Access-Control-Allow-Credentials: true           [!] これが必要になります
+```
+
+復数のサブドメインからのアクセスを許可する場合は **Access-Control-Allow-Origin** ヘッダを動的に書き換える必要があります。
+
+以下の例では api.example.com に対し www.example.com や ope.example.com からのアクセスを許可しています。
+
+```nginx
+server {
+  listen      443;
+  server_name api.example.com;
+
+  location / {
+    if ($http_origin ~* (https://(www|ope)\.example\.com$)) { #
+      set $cors "true";
+    }
+
+    if ($cors = "true") {
+      add_header Access-Control-Allow-Origin $http_origin always;
+      add_header Access-Control-Allow-Methods 'POST, GET, OPTIONS';
+      add_header Access-Control-Allow-Headers 'Origin, Authorization, Accept';
+      add_header Access-Control-Allow-Credentials true;
+    }
+  }
+}
 ```
 
 ## Chrome の拡張機能で制限を突破する
@@ -94,3 +125,5 @@ open -a Google\ Chrome\ Canary --args \
 ## Nginx の proxy で突破する
 
 [Nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
+
+
