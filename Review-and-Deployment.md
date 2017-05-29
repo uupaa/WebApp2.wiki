@@ -1,8 +1,3 @@
-## Deployment
-
-TODO:
-
-
 ## Review
 
 開発中の WebApp/2 ベースの WebApplication (MyWebApp) を開発環境ごと他の人に渡して、試してもらうための手順について説明します。
@@ -40,3 +35,8 @@ TODO:
         ```
 
 インストールの方法や設定の方法で不明な点がありましたら [Docker](Install-Docker), [Chrome](Install-Chrome), [CORS](CORS#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を参照してください。
+
+## Deployment
+
+TODO: write
+
