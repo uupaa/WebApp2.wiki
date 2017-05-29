@@ -41,18 +41,25 @@ Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 ```
 
-Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
+Cookie が必要な場合は **Access-Control-Allow-Origin** にFQDN を指定しドメインを制限することになります。また **Access-Control-Allow-Credentials: true** が必要になります。
 
 ```
-Access-Control-Allow-Origin: https://api.example.com always
+Access-Control-Allow-Origin: https://api.example.com always  # [!] * を指定できなくなります
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
-Access-Control-Allow-Credentials: true           [!] これが必要になります
+Access-Control-Allow-Credentials: true                       # [!] これが必要になります
 ```
 
-復数のサブドメインからのアクセスを許可する場合は **Access-Control-Allow-Origin** ヘッダを動的に書き換える必要があります。
+上記のように、**Access-Control-Allow-Origin: https://api.example.com** を設定してしまうと、 https://localhost から https://api.exmple.com を呼べなくなります(ブラウザ側でエラーにされてしまいます)。
 
-以下の例では https://api.example.com に対し https://www.example.com や https://ope.example.com からのアクセスを許可しています。
+このようなケースでは後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用するか、
+後述する[Subdomain CORS](#subdomain-cors)を使い nginx で **Access-Control-Allow-Origin** を動的に生成してください。
+
+### Subdomain CORS
+
+復数のサブドメインや無関係なドメインからのアクセスを許可する場合は **Access-Control-Allow-Origin** ヘッダを動的に書き換える必要があります。
+
+以下の例では https://api.example.com に対し https://www.example.com や https://ope.example.com そして https://localhost からのアクセスを許可しています。
 
 ```nginx
 server {
@@ -60,7 +67,7 @@ server {
   server_name api.example.com;
 
   location / {
-    if ($http_origin ~* (https://(www|ope)\.example\.com$)) { #
+    if ($http_origin ~* (https://(www\.example\.com|ope\.example\.com|localhost))) { #
       set $cors "true";
     }
 
