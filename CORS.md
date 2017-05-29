@@ -66,8 +66,8 @@ server {
 
     if ($cors = "true") {
       add_header Access-Control-Allow-Origin $http_origin always;
-      add_header Access-Control-Allow-Methods 'POST, GET, OPTIONS';
-      add_header Access-Control-Allow-Headers 'Origin, Authorization, Accept';
+      add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
+      add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
       add_header Access-Control-Allow-Credentials true;
     }
   }
