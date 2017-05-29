@@ -19,6 +19,7 @@
   - 特定のドメイン(`https://example.com`)か、全てのドメイン(`*`)を許可するようにヘッダを設定できます
   - FQDN か "*" のみ許可されます。カンマで復数のドメインやサブドメインを列挙することはできません(エラーになります)
     - "https://*.example.com" はエラーになります
+    - "example.com" はFQDNではないためエラーになります。"https://example.com" とします
     - "https://example.com" と設定した場合は、サブドメインの "https://www.example.com" からのアクセスは許可されません
     - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
   - `*` を使う時は Cookie が利用できなくなります、つまり Access-Control-Allow-Credentials: true は利用できなくなります
