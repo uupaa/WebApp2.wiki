@@ -44,7 +44,7 @@ Access-Control-Allow-Headers: Origin, Authorization, Accept
 Cookie が必要な場合はドメインを制限することになります。この場合 https://localhost からはどうやっても呼べなくなります、後述の [Chrome Canary をオプション付きで起動し突破する](#chrome-canary-%E3%82%92%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%8D%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E7%AA%81%E7%A0%B4%E3%81%99%E3%82%8B) を使用してください。
 
 ```
-Access-Control-Allow-Origin: https://api.example.com/xxx always
+Access-Control-Allow-Origin: https://api.example.com always
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 Access-Control-Allow-Credentials: true           [!] これが必要になります
