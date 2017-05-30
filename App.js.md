@@ -24,11 +24,11 @@ class App {
   }
   init(fn) {
     if (this.debug) {
-      GlobalObject.app = this;      // publish app to window.app
+      GlobalObject.app = this;              // publish app to window.app
     }
     if (this.userAgent.browser) {
       document.onreadystatechange = () => {
-        if (/interactive|complete/.test(document.readyState)) {
+        if (/interactive|complete/.test(document.readyState)) { // DOMContentLoaded or window.onload timming
           document.onreadystatechange = null;
           fn();
         }
