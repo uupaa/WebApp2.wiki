@@ -14,7 +14,7 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
     | [Nginx](Install-Nginx)          | 必要   |        | 必要   |
     | [Node.js](Install-Node.js)      | 必要   |        | 必要   |
     | [ESLint](Install-ESLint)        | 必要   |        | 必要   |
-    | [rollup](Install-rollup)        | 必要   |        | 必要   |
+    | [rollup.js](Install-rollup)     | 必要   |        | 必要   |
 
 2. 次に WebApp/2 のコピーを取得します。
 
