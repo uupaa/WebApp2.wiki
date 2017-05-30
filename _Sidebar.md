@@ -10,14 +10,13 @@
     - [create](webapp2-nginx#create-image)
     - [debug](webapp2-nginx-debug)
 - [Devlopment](Devlopment)
-  - [Distribution](Distribution)
-  - [Deployment](Deployment) **(TODO)**
-  - Commands
-    - [npm run build:image](npm-run#npm-run-buildimage)
-    - [npm run remove:image](npm-run#npm-run-removeimage)
-    - [npm start](npm-run#npm-run-start)
-    - [npm stop](npm-run#npm-run-stop)
-    - [npm restart](npm-run#npm-run-restart)
+  - [npm run build:image](npm-run#npm-run-buildimage)
+  - [npm run remove:image](npm-run#npm-run-removeimage)
+  - [npm start](npm-run#npm-run-start)
+  - [npm stop](npm-run#npm-run-stop)
+  - [npm restart](npm-run#npm-run-restart)
+- [Distribution](Distribution)
+- [Deployment](Deployment) **(TODO)**
 - Application Structure
   - [App.js](App.js)
     - [app.module](App.js#appglobal)
