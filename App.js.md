@@ -14,26 +14,24 @@ import { UserAgent } from "./UserAgent.js";
 const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
 
 // --- class / interfaces ----------------------------------
-class Globals extends Map {
-  get object() {
-    return GlobalObject;
-  }
-}
-
 class App {
   constructor() {
-    this.module    = new Map();     // app.module:Map
-    this.global    = new Globals(); // app.global:Map
-    this.debug     = 0;             // app.debug:Uint8 - debug mode (0: no debug, 1: publish vars, 2: type assert)
-    this.verbose   = 0;             // app.verbose:Uint8 - verbose mode (0: no verbose, 1: verbose, 2: verbose verbose)
-    this.userAgent = UserAgent();   // app.userAgent:Object|null
+    this.module = new Map();                // app.module:Map
+    this.global = { object: GlobalObject }; // app.global:Map
+    this.debug  = 0;                        // app.debug:Uint8 - debug mode (0: no debug, 1: publish app, 2: type assert)
+    this.verbose = 0;                       // app.verbose:Uint8 - verbose mode (0: no verbose, 1: verbose, 2: verbose verbose)
+    this.userAgent = UserAgent.detect();    // app.userAgent:Object
   }
   init(fn) {
     if (this.debug) {
-      GlobalObject.app = this;      // publish. window.app = app;
+      GlobalObject.app = this;      // publish app to window.app
     }
     if (this.userAgent.browser) {
-      document.addEventListener("DOMContentLoaded", fn);
+      document.onreadystatechange = () => {
+        if (/interactive|complete/.test(document.readyState)) {
+          fn();
+        }
+      }
     } else {
       fn();
     }
@@ -93,17 +91,16 @@ app.module.delete("FooBar2000"); // FooBar2000 を削除
 
 ## app.global
 
-app.global はアプリ内から相互に参照する変数の格納や、トップレベルAPIの呼び出しに使用する
-[Map](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Map) を拡張したオブジェクトです。
+app.global はアプリ内から相互に参照する変数の格納や、トップレベルAPIの呼び出しに使用するオブジェクトです。
 
-`app.global` はいわゆるグローバル変数置き場として利用できます。乱用は厳禁です。
+`app.global` はいわゆるグローバル変数置き場として利用できます(**乱用は厳禁です**)。
 
 ```js
 import { app } from "./App.js";
 
-app.global.set("MyGlobalVars", { a: 1, b: 2 });
+app.global.MyGlobalVars = { a: 1, b: 2 };
 
-app.global.get("MyGlobalVars") // -> { a: 1 , b: 2 }
+app.global.MyGlobalVars // -> { a: 1 , b: 2 }
 ```
 
 ## app.global.object
@@ -159,9 +156,11 @@ app.init(() => {
 
 ## app.init
 
-app.init(fn:Function):void は、DOMContentLoaded のタイミングでコールバックします。
+app.init(fn:Function):void は、ページの初期化を待つためのメソッドです。
 
-app.userAgent.browser = true の環境(ブラウザ)では DOMContentLoaded を待ちます。その他の環境ではすぐにコールバックします。
+DOMContentLoaded または window.onload のタイミングで fn をコールバックします。
+
+app.userAgent.browser = true の環境(ブラウザ)では DOMContentLoaded または window.onload を待ちます。 ブラウザ以外の環境ではすぐにコールバックします。
 
 ```js
 import { app } from "./App.js";
