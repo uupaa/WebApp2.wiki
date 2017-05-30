@@ -2,7 +2,7 @@
 
 ## ファイルを事前に統合したい
 
-[rollup.js] を使って npm 由来のコードと WebApp/2 用の ESModules で書かれたコードを事前に結合することができます。
+[rollup.js](rollup.js) を使って npm 由来のコードと WebApp/2 用の ESModules で書かれたコードを事前に結合することができます。
 
 Bable + webpack や Bable + Browserify の組み合わせでも同様の事は可能にみえますが、現状ではその道は[大変険しい](https://mae.chab.in/archives/2849)ようですので、おすすめしません。
 
