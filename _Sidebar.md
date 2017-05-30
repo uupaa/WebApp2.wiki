@@ -5,7 +5,7 @@
   - [nginx.conf](nginx.conf)
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
-    - [api proxy](nginx.conf#api-proxy)
+    - [proxy](nginx.conf#proxy)
   - [webapp2-nginx image](webapp2-nginx)
     - [create](webapp2-nginx#create-image)
     - [debug](webapp2-nginx-debug)
