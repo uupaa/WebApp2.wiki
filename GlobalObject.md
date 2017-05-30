@@ -11,7 +11,7 @@ WebApp/2 は Browser, Worker, Node.js, NW.js, Electron など様々な環境で�
 const GlobalObject = (typeof self !== "undefined") ? self : global;
 ```
 
-このコードは以下のように動作します(scope は WorkerGlobalScope です)
+このコードは環境によって次のように解釈され、各環境における Global Object を獲得します。
 
 | platform                    | self   | global | expression and result |
 |-----------------------------|--------|--------|-----------------------|
