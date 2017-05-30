@@ -1,8 +1,27 @@
-[rollup.js](https://rollupjs.org/) は開発環境と本番環境で必要となります。以下のコマンドでインストールしてください。
+WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合した状態のES6コード(app/bundler.js)を生成することができます。
+
+rollup.js は開発環境と本番環境で使用します。以下のコマンドでインストールしておいてください。
 
 ```sh
 npm install --global rollup
 ```
+
+## app/bunder.js
+
+app/bundler.js は、2通りの利用方法があります
+
+1. ESModules が利用できない環境で lib/AppMain.js の代わりに読み込まれます
+
+    ```html
+    <script type="module" src="./lib/AppMain.js"></script>
+    <script nomodule defer src="./bundler.js"></script>
+    ```
+
+2. パフォーマンスを測定した結果、個別にjsを読み込まず、1つに結合したファイルを読み込んだほうが良いと判断した場合に lib/AppMain.js の代わりに利用します
+
+    ```html
+    <script defer src="./bundler.js"></script>
+    ```
 
 ## rollup.js
 
@@ -18,3 +37,5 @@ rollup.js は、以下の特徴をもっています。
 npm に存在する ESModules 以外の形式で書かれたコードも rollup.js で一旦 ES6 に変換することで、 ESModules を前提とした WebApp/2 のコードと結合することができます。
 
 [Rollupがちょうどいい感じ](http://qiita.com/cognitom/items/e3ac0da00241f427dad6) が参考になるでしょう。
+
+ESModules は始まったばかりなので、数年程は rollup.js のような bundler が必要になってくると考えられます。
