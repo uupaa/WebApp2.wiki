@@ -7,30 +7,30 @@
 以下のディレクトリとファイルの内容を確認し、削除または更新を行ってください。
 
 ```
-   ▾ MyWebApp/
-      ▸ .git/                   -> git clone や git init で作成されるファイルです
-                                   このディレクトリをまるごと削除し、
-                                   あなたが作成する MyWebApp 用の .git/ で置き換えます
-      ▾ app/
-        ▸ assets/               -> ここに静的なアセットを追加していきます
-        ▾ lib/
-            App.js
-            AppMain.js          -> WebAppのブートストラップコードを記述します
-            UserAgent.js
-          index.html            -> WebAppのスタートページです。必要に応じて変更します
-          bundle.js             -> rollup.js で作成する ESModules を利用できないブラウザ用に事前結合したファイルです
-      ▾ conf/
-          webapp2-nginx.conf    -> コンテナ用の nginx.conf です
-          webapp2-server.crt    -> サーバの自己署名証明書です
-          webapp2-server.csr    -> サーバの自己署名証明書です
-          webapp2-server.key    -> サーバの自己署名証明書です
-        .eslintignore           -> ESLint用の設定ファイルです。必要に応じて変更します
-        .eslintrc               -> ESLint用の設定ファイルです。必要に応じて変更します
-        .gitignore              -> Git用の設定ファイルです。必要に応じて変更します
-        .npmignore              -> npm用の設定ファイルです。必要に応じて変更します
-        Dockerfile              -> DockerImage用の設定ファイルです。必要に応じて変更します
-        package.json            -> npm用の設定ファイルです。必要に応じて変更します
-        README.md               -> 必要に応じて変更します
+▾ MyWebApp/
+   ▸ .git/                 -> git clone や git init で作成されるファイルです
+                              このディレクトリをまるごと削除し、
+                              あなたが作成する MyWebApp 用の .git/ で置き換えます
+   ▾ app/
+     ▸ assets/             -> ここに静的なアセットを追加していきます
+     ▾ lib/
+         App.js
+         AppMain.js        -> WebAppのブートストラップコードを記述します
+         UserAgent.js
+       index.html          -> WebAppのスタートページです。必要に応じて変更します
+       bundle.js           -> rollup.js で作成する ESModules を利用できないブラウザ用に事前結合したファイルです
+   ▾ conf/
+       webapp2-nginx.conf  -> コンテナ用の nginx.conf です
+       webapp2-server.crt  -> サーバの自己署名証明書です
+       webapp2-server.csr  -> サーバの自己署名証明書です
+       webapp2-server.key  -> サーバの自己署名証明書です
+     .eslintignore         -> ESLint用の設定ファイルです。必要に応じて変更します
+     .eslintrc             -> ESLint用の設定ファイルです。必要に応じて変更します
+     .gitignore            -> Git用の設定ファイルです。必要に応じて変更します
+     .npmignore            -> npm用の設定ファイルです。必要に応じて変更します
+     Dockerfile            -> DockerImage用の設定ファイルです。必要に応じて変更します
+     package.json          -> npm用の設定ファイルです。必要に応じて変更します
+     README.md             -> 必要に応じて変更します
 ```
 
 必要な処置が終わりましたら、 MyWebApp の肉付け(開発)を進めてください。
@@ -69,6 +69,7 @@ app.init(() => {
 - [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
 
 `npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。ぜひ活用なさってください。
+
 
 
 
