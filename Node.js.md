@@ -1,3 +1,4 @@
+## Install
 
 `brew install node` で node.js と npm をインストールします。
 
