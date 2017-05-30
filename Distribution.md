@@ -11,7 +11,7 @@ WebApp/2 ベースの WebApplication (MyWebApp) を、開発環境以外の場�
     - Chrome Canary で **chrome://flags/#enable-experimental-web-platform-features** にアクセスし **Experimental Web Platform features** を **有効にする** をクリックした後に **今すぐ再起動** で Chrome を再起動します
 
 4. DockerImage を作成し、コンテナを起動します
-    - node.js(npm) が利用できる場合は、以下のコマンドを実行してください
+    - 動作確認環境で node.js(npm) が利用できる場合は、以下のコマンドを実行してください
 
         ```sh
         cd MyWebApp
