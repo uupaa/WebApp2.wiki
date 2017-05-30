@@ -1,0 +1,20 @@
+[rollup.js](https://rollupjs.org/) は開発環境と本番環境で必要となります。以下のコマンドでインストールしてください。
+
+```sh
+npm install --global rollup
+```
+
+## rollup.js
+
+rollup.js は、以下の特徴をもっています。
+
+- ESModules(ES6) のコードをうまく扱う事を出発点に開発された bundler です
+    > ES5 で書かれた Node.js のコードを Browser でも動作するように変換し結合する機能を出発点にしたのが Browserify で、  
+    > 様々なフォーマット(CommonJS, AMD, UMD, ES5/ES6, CSS, image...)を変換し一つに結合する機能を出発点にしたのが webpackです  
+- CommonJS, AMD, UMD 形式で書かれたコードを一旦 ESModules(ES6) 形式に変換する transpiler としての機能をもっています
+- ESModules で書かれたコードを結合する bundler としての機能をもっています
+
+つまり、 rollup.js を通すことで、 ESModules(ES6)で書かれたコードならそのまま結合できますし、
+npm に存在する ESModules 以外の形式で書かれたコードも rollup.js で一旦 ES6 に変換することで、 ESModules を前提とした WebApp/2 のコードと結合することができます。
+
+[Rollupがちょうどいい感じ](http://qiita.com/cognitom/items/e3ac0da00241f427dad6) が参考になるでしょう。
