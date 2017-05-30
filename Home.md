@@ -63,14 +63,14 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 
 |                      | これまでの開発                           | WebApp/2 を使った開発   |
 |----------------------|------------------------------------------|-------------------------|
-| protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
-| debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
-| browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| transpiler           | Babel, Browserify                        | いずれ不要に<br>(今は過渡期なので [rollup.js](rollup.js) を使用)            |
-| bundler              | gulp, webpack,<br>Browserify             | 同上  |
-| css transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
-| programming<br>language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6                     |
-| linter               | ESLint, TSLint                           | ESLint                  |
+| Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
+| Debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
+| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
+| Transpiler           | Babel, Browserify                        | いずれ不要に<br>(今は過渡期なので [rollup.js](rollup.js) を使用)            |
+| Bundler              | gulp, webpack,<br>Browserify             | 同上  |
+| CSS Transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
+| Programming<br>Language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6                     |
+| Linter               | ESLint, TSLint                           | ESLint                  |
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
