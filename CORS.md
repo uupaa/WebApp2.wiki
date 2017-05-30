@@ -24,7 +24,6 @@
     - "https://api.example.com" と設定した場合も、サブドメインの "https://www.example.com" からのアクセスは許可されません
   - `*` を使う時は Cookie が利用できなくなります、つまり Access-Control-Allow-Credentials: true は利用できなくなります
   - `*` を使うとセキュリティの強度が下がるため、別途IPアドレスによるアクセス制限などを設定する必要があるでしょう
-  - [always](http://nginx.org/en/docs/http/ngx_http_headers_module.html) は 200 以外(404や500) の場合にも CORS ヘッダを付与するパラメタです。always を付けないと 404 でも CORS のエラーとしてブラウザがステータスコードを書き換えてしまい、404 かどうかが分からなくなります(エラー原因の調査が難航します)。
 - [`Access-Control-Allow-Methods: <METHOD>, ...`](https://developer.mozilla.org/ja/docs/Web/HTTP/HTTP_access_control#Access-Control-Allow-Methods) を追加する
   - 許可するメソッド(GET, POST, OPTIONS, ...) をカンマ区切りで設定します
   - OPTIONS も許可してください。OPTIONS はプリフライトアクセスで使用します
@@ -36,7 +35,7 @@
 まとめると、全オリジンからのAPIの呼び出しを許可する場合は、サーバ側のレスポンスに以下のヘッダを含めるように設定してください。
 
 ```
-Access-Control-Allow-Origin: * always
+Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 ```
@@ -44,7 +43,7 @@ Access-Control-Allow-Headers: Origin, Authorization, Accept
 Cookie が必要な場合は **Access-Control-Allow-Origin** にFQDN を指定しドメインを制限することになります。また **Access-Control-Allow-Credentials: true** が必要になります。
 
 ```
-Access-Control-Allow-Origin: https://api.example.com always  # [!] * を指定できなくなります
+Access-Control-Allow-Origin: https://api.example.com         # [!] * を指定できなくなります
 Access-Control-Allow-Methods: POST, GET, OPTIONS
 Access-Control-Allow-Headers: Origin, Authorization, Accept
 Access-Control-Allow-Credentials: true                       # [!] これが必要になります
@@ -60,6 +59,7 @@ Access-Control-Allow-Credentials: true                       # [!] これが必�
 復数のサブドメインや無関係なドメインからのアクセスを許可する場合は **Access-Control-Allow-Origin** ヘッダを動的に書き換える必要があります。
 
 以下の例では https://api.example.com に対し https://www.example.com や https://ope.example.com そして https://localhost からのアクセスを許可しています。
+
 
 ```nginx
 server {
@@ -80,6 +80,9 @@ server {
   }
 }
 ```
+
+[always](http://nginx.org/en/docs/http/ngx_http_headers_module.html) は 200 以外(404や500) の場合にも CORS ヘッダを付与するパラメタです。
+always を付けないと 404 でも CORS のエラーとしてブラウザがステータスコードを書き換えてしまい、404 かどうかが分からなくなります(エラー原因の調査が難航します)。
 
 ## Chrome の拡張機能で制限を突破する
 
@@ -132,5 +135,6 @@ open -a Google\ Chrome\ Canary --args \
 ## Nginx の proxy で突破する
 
 [Nginx の proxy で頑張る](nginx.conf#api-proxy)方法です。
+
 
 
