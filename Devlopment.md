@@ -18,6 +18,7 @@
             AppMain.js          -> WebAppのブートストラップコードを記述します
             UserAgent.js
           index.html            -> WebAppのスタートページです。必要に応じて変更します
+          bundle.js             -> rollup.js で生成/更新する事前結合した状態のjsです
       ▾ conf/
           webapp2-nginx.conf    -> コンテナ用の nginx.conf です
           webapp2-server.crt    -> サーバの自己署名証明書です
