@@ -89,7 +89,7 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 ## さぁ始めましょう
 
 ここまで読み進める事ができた方や、使ってみたいと思われた方は [インストールと設定](Install-and-Setup) を行い、
-WebApp/2 を下敷きとした [あなただけの最高のWebApp](WebApp-devlopment)の開発を開始してください。
+WebApp/2 を下敷きとした [あなただけの最高のWebApp](Devlopment)の開発を開始してください。
 
 HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでください。
 
