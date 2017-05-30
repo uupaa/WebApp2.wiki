@@ -31,7 +31,7 @@ class App {
         if (/interactive|complete/.test(document.readyState)) {
           fn();
         }
-      }
+      };
     } else {
       fn();
     }
