@@ -1,3 +1,5 @@
+## Install
+
 [Chrome Canary](https://www.google.co.jp/chrome/browser/canary.html) の Version 60 以上をインストールします。
 
 ## ESModules を有効にする
