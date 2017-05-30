@@ -45,6 +45,7 @@ ESModules はこれまでの問題を抜本的に解決する標準化された�
 - HTTPS を使うために必要となる無料のサーバSSL証明書を発行する [Let's encrypt](https://letsencrypt.org/) が 2016年に運用を開始しました
 - [GeoLocation](https://developers.google.com/web/updates/2016/04/geolocation-on-secure-contexts-only), [WebRTC](https://developers.google.com/web/updates/2015/10/chrome-47-webrtc) や [ServiceWorker](https://developer.mozilla.org/ja/docs/Web/API/ServiceWorker_API/Using_Service_Workers) といった先進的な JavaScript API は HTTPS のみで動作するように制限が加えられています。また、**今後実装されるパワフルな API は基本的に HTTP では動作させない方針**との発表があります
 - [今後「HTTPサイトは安全ではないと明示する」という発表](https://www.chromium.org/Home/chromium-security/marking-http-as-non-secure)がChromeセキュリティチームからありました
+  - [Chrome 62 から HTTP ページにフォームがあると警告を出す](http://www.itmedia.co.jp/news/articles/1704/28/news069.html) ようになります
 - 2015年になると Chrome, Safari 9+, Firefox, Edge といった[主要な全てのブラウザで HTTP/2 が動作する](https://caniuse.com/#feat=http2)ようになります
 
 HTTP/2 は現場レベルで活用できる段階に突入しています。
@@ -92,7 +93,3 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 WebApp/2 を下敷きとした [あなただけの最高のWebApp](Devlopment)の開発を開始してください。
 
 HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでください。
-
-
-
-
