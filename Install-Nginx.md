@@ -1,3 +1,5 @@
+ホストOS(mac)上で Docker を使わずに開発を行う場合は、Nginx をインストールしてください。
+
 `brew install nginx` で HTTP/2 を利用可能な nginx をインストールします。
 
 インストール後に `nginx -V` で configure を確認します。 
