@@ -9,14 +9,14 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
 
     |                                 | 開発で | 確認で | 本番で |
     |---------------------------------|--------|--------|--------|
-    | [Chrome Canary](Install-Chrome) | 必要   | 必要   |        |
-    | [Docker](Install-Docker)        | 必要   | 必要   |        |
-    | [Nginx](Install-Nginx)          | 必要   |        | 必要   |
-    | [Node.js](Install-Node.js)      | 必要   |        | 必要   |
-    | [ESLint](Install-ESLint)        | 必要   |        | 必要   |
-    | [rollup.js](Install-rollup.js)  | 必要   |        | 必要   |
+    | [Chrome Canary](Chrome#install) | 必要   | 必要   |        |
+    | [Docker](Docker#install)        | 必要   | 必要   |        |
+    | [Nginx](Nginx#install)          | 必要   |        | 必要   |
+    | [Node.js](Node.js#install)      | 必要   |        | 必要   |
+    | [ESLint](ESLint#install)        | 必要   |        | 必要   |
+    | [rollup.js](rollup.js#install)  | 必要   |        | 必要   |
 
-2. 次に WebApp/2 のコピーを取得します。
+2. 次に WebApp/2 のコピーを取得し、名前を付けます(ここでは MyWebApp としています)
 
     ```sh
     git clone https://github.com/uupaa/WebApp2.git MyWebApp
@@ -34,7 +34,7 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
               App.js           # WebApp 全体から利用する変数と設定を管理するモジュールです
               AppMain.js       # WebApp の Bootstrap ファイルです
               UserAgent.js     # app.userAgent の実装です
-            bundle.js          # ESModules を利用できないブラウザ用に事前結合したファイルです
+            bundle.js          # rollup.js で作成する ESModules を利用できないブラウザ用に事前結合したファイルです
             index.html         # アプリケーションのエントリポイントです
         ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
             webapp2-nginx.conf # webapp2-nginx 用の nginx.conf です
