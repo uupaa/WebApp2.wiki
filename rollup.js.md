@@ -25,7 +25,7 @@ app/bundler.js は、2通りの利用方法があります
     <script defer src="./bundler.js"></script>
     ```
 
-## rollup.js
+## Overview
 
 rollup.js は、以下の特徴をもっています。
 
