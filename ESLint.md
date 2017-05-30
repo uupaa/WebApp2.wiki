@@ -1,3 +1,4 @@
+## Install
 
 `npm install -g eslint` で [ESLint](http://eslint.org/) をインストールします。
 
