@@ -66,8 +66,8 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | Debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
 | Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| Transpiler           | Babel, Browserify                        | いずれ不要に<br>(今は過渡期なので [rollup.js](rollup.js) を使用)            |
-| Bundler              | gulp, webpack,<br>Browserify             | 同上  |
+| Transpiler           | Babel, Browserify                        | rollup.js (いずれ不要に)  |
+| Bundler              | gulp, webpack,<br>Browserify             | rollup.js (いずれ不要に) |
 | CSS Transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
 | Programming<br>Language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6                     |
 | Linter               | ESLint, TSLint                           | ESLint                  |
@@ -76,7 +76,7 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 
 - IE 対応が必須とされる案件では WebApp/2 は利用できません
 - TypeScript や ES6 + Flow といった環境との親和性もまだ考えられていません
-- npm との親和性もまだまだです(モジュール側が ES6 と ESModules に対応する必要があります)
+- npm との親和性もまだまだです(モジュール側が ES6 と ESModules に対応する必要があります)。過渡期の間は [rollup.js](rollup.js) を使ってしのぐ必要があります
 
 また、パフォーマンスを測定した結果、従来の手法(bundler, transpile)を採用したほうが良い結果となる事もあると思います。
 
