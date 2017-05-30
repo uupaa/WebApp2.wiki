@@ -1,6 +1,4 @@
-## Distribution
-
-開発中の WebApp/2 ベースの WebApplication (MyWebApp) を開発環境ごと他の人に渡して、試してもらうための手順について説明します。
+WebApp/2 ベースの WebApplication (MyWebApp) を、開発環境以外の場所で動作確認するための手順について説明します。
 
 1. MyWebApp をフォルダごと zip して渡します
     - 自己署名証明書( `conf/webapp2-server.{crt|csr|key}` ) も一緒にコピーして渡してください
