@@ -29,6 +29,7 @@ class App {
     if (this.userAgent.browser) {
       document.onreadystatechange = () => {
         if (/interactive|complete/.test(document.readyState)) {
+          document.onreadystatechange = null;
           fn();
         }
       };
