@@ -3,8 +3,8 @@
 WebApp/2 ( Docker + HTTP/2 + ESModules ) 環境で開発を進めるには、Nginx や [H2O](https://github.com/h2o/h2o) などの HTTP/2 対応のサーバを用意し設定を行います。
 
 - [webapp2-nginx](#webapp2-nginx)
-- [mac](#mac)
-- [api proxy](#api-proxy)
+- [Mac](#mac)
+- [Proxy](#proxy)
 
 ## webapp2-nginx
 
@@ -96,7 +96,7 @@ http {
 }
 ```
 
-## mac
+## Mac
 
 Homebrew でインストールした nginx 用の設定です。
 
@@ -186,7 +186,7 @@ http {
 
 使用する場合は、/usr/local/etc/nginx/ 以下に webapp2-server.crt と webapp2-server.key を設置し、 **/Users/{YOUR-NAME}/{PUBLIC-DIR}** を nginx で公開するディレクトリに差し替えてから使用してください。
 
-## api proxy
+## Proxy
 
 API Proxy用の設定です、開発中に必要となる(かもしれない) CORS 対策用のヘッダを付与します。
 
