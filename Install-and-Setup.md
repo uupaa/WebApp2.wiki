@@ -1,13 +1,20 @@
 このエントリでは、WebApp/2 を使用するための環境設定について説明します。
 
-WebApp/2 は mac をホストOSとして想定しています。他の OS をホストOSとして開発する場合は適時読み替えを行ってください。
+WebApp/2 は mac 上での開発を想定しています。他の OS で開発する場合は適時読み替えを行ってください。
 
-1. Docker, Node.js, ESLint, Chrome Canary をインストールします。以下のリンクからインストールと設定を行ってください
-    - [Docker](Install-Docker)
-    - [Node.js](Install-Node.js)
-    - [ESLint](Install-ESLint) 
-    - [Chrome Canary 60 + chrome://flags](Install-Chrome)
-    - [Nginx](Install-Nginx) - 省略可能です。ホストOS(mac)で開発を行う場合にインストールしてください
+1. 関連するソフトウェアをインストールします。以下のリンクからインストールと設定を行ってください
+    - **開発:** WebAppの開発環境で必要となるソフトウェア一式です
+    - **確認:** WebAppの動作確認で必要となるソフトウェア一式です
+    - **本番:** 本番サーバで必要となるソフトウェアの一式です
+
+    |                                 | 開発で | 確認で | 本番で |
+    |---------------------------------|--------|--------|--------|
+    | [Chrome Canary](Install-Chrome) | 必要   | 必要   |        |
+    | [Docker](Install-Docker)        | 必要   | 必要   |        |
+    | [Nginx](Install-Nginx)          | 必要   |        | 必要   |
+    | [Node.js](Install-Node.js)      | 必要   |        | 必要   |
+    | [ESLint](Install-ESLint)        | 必要   |        | 必要   |
+    | [rollup](Install-rollup)        | 必要   |        | 必要   |
 
 2. 次に WebApp/2 のコピーを取得します。
 
@@ -71,3 +78,4 @@ WebApp/2 は mac をホストOSとして想定しています。他の OS をホ
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
 
 警告画面が表示された場合は [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)を参照してください。
+
