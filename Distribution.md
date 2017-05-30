@@ -1,14 +1,16 @@
-WebApp/2 ベースの WebApplication (MyWebApp) を、開発環境以外の場所で動作確認するための手順について説明します。
+WebApp/2 ベースの WebApplication (MyWebApp) を、開発環境以外の場所(動作確認環境)で動作確認するための手順について説明します。
 
-1. MyWebApp をフォルダごと zip して渡します
+1. MyWebApp をフォルダごと zip し、動作確認環境で展開します
     - 自己署名証明書( `conf/webapp2-server.{crt|csr|key}` ) も一緒にコピーして渡してください
 
-2. 必要に応じて Docker, Chrome Canary をインストールしてもらいます
+2. 動作確認環境に Docker をインストールします
     - [Docker Community Edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac?tab=description) から Docker.dmg をダウンロードしインストールします
+
+3. 必要に応じて Chrome Canary をインストールします
     - [Chrome Canary](https://www.google.co.jp/chrome/browser/canary.html) をインストールします
     - Chrome Canary で **chrome://flags/#enable-experimental-web-platform-features** にアクセスし **Experimental Web Platform features** を **有効にする** をクリックした後に **今すぐ再起動** で Chrome を再起動します
 
-3. DockerImage を作成し、コンテナを起動します
+4. DockerImage を作成し、コンテナを起動します
     - node.js(npm) が利用できる場合は、以下のコマンドを実行してください
 
         ```sh
@@ -25,7 +27,7 @@ WebApp/2 ベースの WebApplication (MyWebApp) を、開発環境以外の場�
         docker run --name app -d -p 80:80 -p 443:443 -v $(pwd)/app:/usr/share/nginx/html/app:ro webapp2-nginx
         ```
 
-4. Chrome Canary を起動し、 https://localhost/app にアクセスします。
+5. Chrome Canary を起動し、 https://localhost/app にアクセスします。
     - CORS アクセスが必要な場合は、一度全ての Chrome Canary を終了させ、以下のコマンドで Chrome Canary を起動してから https://localhost/app にアクセスしてください
 
         ```sh
