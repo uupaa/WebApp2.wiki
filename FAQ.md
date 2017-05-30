@@ -2,10 +2,9 @@
 
 ## ファイルを事前に統合したい
 
-[Babel](https://babeljs.io/) は import 構文を使ったコードを CommonJS 形式に変換することができるため、
-Bable + [webpack](https://webpack.github.io/) か Bable + [Browserify](http://browserify.org/) の組み合わせを使うことで、事前統合が可能なはずですが、現状ではその道は[大変険しい](https://mae.chab.in/archives/2849)ようです。
+[rollup.js] を使って npm 由来のコードと WebApp/2 用の ESModules で書かれたコードを事前に結合することができます。
 
-追加情報がありましたら、ここにその方法を追記していきます。
+Bable + webpack や Bable + Browserify の組み合わせでも同様の事は可能にみえますが、現状ではその道は[大変険しい](https://mae.chab.in/archives/2849)ようですので、おすすめしません。
 
 ## ブラウザキャッシュをOFFにしたい
 
