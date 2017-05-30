@@ -156,7 +156,7 @@ app.init(() => {
 
 ## app.init
 
-app.init(fn:Function):void は、ページの初期化を待つためのメソッドです。
+app.init(fn:Function):void は、WebApp の初期化コードを記述するための場所です。
 
 DOMContentLoaded または window.onload のタイミングで fn をコールバックします。
 
