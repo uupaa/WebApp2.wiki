@@ -40,4 +40,6 @@ npm に存在する ESModules 以外の形式で書かれたコードも rollup.
 
 [Rollupがちょうどいい感じ](http://qiita.com/cognitom/items/e3ac0da00241f427dad6) が参考になるでしょう。
 
-ESModules は始まったばかりなので、暫くの間は rollup.js のような bundler/transpiler が必要になってくると考えられます。
+ESModules は始まったばかりなので、既存のコードと WebApp/2 用の ES6 native なコードを結合する何らかのマイグレーションパスが暫くの間は必要となると考えています。
+
+WebApp/2 はマイグレーションパスとして rollup.js を採用しています。
