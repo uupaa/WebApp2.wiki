@@ -37,7 +37,7 @@
 ```
 Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: POST, GET, OPTIONS
-Access-Control-Allow-Headers: Origin, Authorization, Accept
+Access-Control-Allow-Headers: Origin, Authorization, Accept, Cache-Control, Content-Type, DNT, If-Modified-Since, Keep-Alive, User-Agent, X-Requested-With
 ```
 
 Cookie が必要な場合は **Access-Control-Allow-Origin** にFQDN を指定しドメインを制限することになります。また **Access-Control-Allow-Credentials: true** が必要になります。
@@ -45,7 +45,7 @@ Cookie が必要な場合は **Access-Control-Allow-Origin** にFQDN を指定�
 ```
 Access-Control-Allow-Origin: https://api.example.com         # [!] * を指定できなくなります
 Access-Control-Allow-Methods: POST, GET, OPTIONS
-Access-Control-Allow-Headers: Origin, Authorization, Accept
+Access-Control-Allow-Headers: Origin, Authorization, Accept, Cache-Control, Content-Type, DNT, If-Modified-Since, Keep-Alive, User-Agent, X-Requested-With
 Access-Control-Allow-Credentials: true                       # [!] これが必要になります
 ```
 
@@ -74,7 +74,7 @@ server {
     if ($cors = "true") {
       add_header Access-Control-Allow-Origin "$http_origin" always;
       add_header Access-Control-Allow-Methods "POST, GET, OPTIONS";
-      add_header Access-Control-Allow-Headers "Origin, Authorization, Accept";
+      add_header Access-Control-Allow-Headers "Access-Control-Allow-Headers: Origin, Authorization, Accept, Cache-Control, Content-Type, DNT, If-Modified-Since, Keep-Alive, User-Agent, X-Requested-With";
       add_header Access-Control-Allow-Credentials true;
     }
   }
