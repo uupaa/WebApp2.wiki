@@ -66,8 +66,8 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 | protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
 | browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| transpiler           | Babel, Browserify                        | 基本的に不要            |
-| bundler              | gulp, webpack,<br>Browserify             | 基本的に不要<br>(必要に応じて [rollup](https://github.com/rollup/rollup) を使用)  |
+| transpiler           | Babel, Browserify                        | 何れ不要に<br>(過渡期なので [rollup.js](rollup.js) を使用)            |
+| bundler              | gulp, webpack,<br>Browserify             | 何れ不要に<br>(過渡期なので [rollup.js](rollup.js) を使用)  |
 | css transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
 | programming<br>language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6                     |
 | linter               | ESLint, TSLint                           | ESLint                  |
