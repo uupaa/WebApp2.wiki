@@ -15,14 +15,14 @@ const GlobalObject = (typeof self !== "undefined") ? self : global;
 
 | platform                    | self   | global | expression and result |
 |-----------------------------|--------|--------|-----------------------|
-| Browser                     | window |        | `(true) ? window : undefined`<br />→ Window Object |
-| ESModules                   | window |        | `(true) ? window : undefined`<br />→ Window Object |
-| Worker                      | scope  |        | `(true) ? scope : undefined`<br />→ WorkerGlobalScope Object |
-| Node.js                     |        | global | `(false) ? undefined : global`<br />→ Global Object |
-| Electron<br>main            |        | global | `(false) ? undefined : global`<br />→ Global Object |
-| Electron<br>render          | window | global | `(true) ? window : undefined`<br />→ Window Object |
-| NW.js<br>node<br>context    | global | global | `(true) ? global : global`<br />→ Global Object |
-| NW.js<br>browser<br>context | window |        | `(true) ? window : undefined`<br />→ Window Object |
+| Browser                     | window |        | `(true) ? window : undefined` → window |
+| ESModules                   | window |        | `(true) ? window : undefined` → window |
+| Worker                      | scope  |        | `(true) ? scope : undefined` → WorkerGlobalScope |
+| Node.js                     |        | global | `(false) ? undefined : global` → global |
+| Electron<br>main            |        | global | `(false) ? undefined : global` → global |
+| Electron<br>render          | window | global | `(true) ? window : undefined` → window |
+| NW.js<br>node<br>context    | global | global | `(true) ? global : global` → global |
+| NW.js<br>browser<br>context | window |        | `(true) ? window : undefined` → window |
 
 
 
