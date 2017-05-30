@@ -42,7 +42,7 @@ import { app } from "./App.js";
 
 app.verbose = 2;
 app.debug = 2;
-app.init(() => {
+app.init(() => { // DOMContentLoaded でコールバックされます
   console.log("Hello WebApp/2");
 });
 ```
