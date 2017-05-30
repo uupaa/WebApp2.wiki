@@ -66,8 +66,8 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 | protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
 | browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| bundler              | gulp, webpack, Browserify                | 基本的に不要            |
 | transpiler           | Babel, Browserify                        | 基本的に不要            |
+| bundler              | gulp, webpack, Browserify                | 基本的に不要<br>(必要に応じて [rollup](https://github.com/rollup/rollup) を使用)  |
 | css transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
 | programming language | ES5, ES6, ES6 + flow, TypeScript         | ES6                     |
 | linter               | ESLint, TSLint                           | ESLint                  |
@@ -76,7 +76,7 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 
 - IE 対応が必須とされる案件では WebApp/2 は利用できません
 - TypeScript や ES6 + Flow といった環境との親和性もまだ考えられていません
-- npm との親和性も良くありません(モジュール側が ESModules に対応する必要があります)
+- npm との親和性もまだまだです(モジュール側が ES6 と ESModules に対応する必要があります)
 
 また、パフォーマンスを測定した結果、従来の手法(bundler, transpile)を採用したほうが良い結果となる事もあると思います。
 
@@ -92,5 +92,7 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 WebApp/2 を下敷きとした [あなただけの最高のWebApp](WebApp-devlopment)の開発を開始してください。
 
 HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでください。
+
+
 
 
