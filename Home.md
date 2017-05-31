@@ -75,7 +75,7 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 
 > _#1_: ESModules 形式で書かれていないコードや、 node_modules 以下にインストールされる npm モジュールを WebApp から読み込む場合は
  rollup.js が必要になります。   
-> _#2_: ES5, ES6 + flow, TypeScript 形式のコードも rollup.js のプラグイン経由で利用することは可能です。
+> _#2_: ES5, ES6 + flow, TypeScript 形式のコードも rollup.js を経由することで組み合わせる事が可能になります。
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
