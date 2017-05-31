@@ -2,11 +2,17 @@
 
 |  npm run                | function                     |
 |-------------------------|------------------------------|
+| `npm run create:server:certificate` | [自己署名証明書を作成](Self-signed-certificate)します |
 | `npm run build:image`   | webapp2-nginx をビルドします |
 | `npm run remove:image`  | webapp2-nginx を削除します |
 | `npm start`             | app コンテナを起動します |
 | `npm stop`              | app コンテナを停止します |
 | `npm restart`           | app コンテナを再起動します |
+| `npm run bundle`        | app/bundle.js を作成します |
+| `npm run watch`         | app/lib 以下を監視し app/bundle.js の再作成を行います |
+| `npm run unwatch`       | app/lib 以下の監視を止めます |
+| `npm run zip`           | 開発環境一式を zip に固めます。<br>node_modules/* は除外されます |
+| `npm run eslint`        | ESLint で app/lib 以下のチェックを行います |
 
 
 ## npm run build:image
