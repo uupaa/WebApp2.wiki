@@ -2,11 +2,8 @@
 
 WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合した状態のES6コード(app/bundler.js)を生成することができます。
 
-rollup.js は開発環境と本番環境で使用します。以下のコマンドでインストールしておいてください。
+rollup.js は開発環境と本番環境で使用します。 `npm i` コマンドを実行すると自動的にインストールされます。
 
-```sh
-npm install --global rollup
-```
 
 ## app/bunder.js
 
