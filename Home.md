@@ -66,7 +66,7 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 |----------------------|------------------------------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | Debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
-| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
+| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ _(#3)_ |
 | Transpiler           | Babel, Browserify                        | 不要 _(#1)_  |
 | Bundler              | gulp, webpack,<br>Browserify             | 不要 _(#1)_ |
 | CSS Transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
@@ -75,11 +75,12 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 
 > _#1_: ES6+ESModules 形式で書かれていないコードや、 node_modules 以下にインストールされる npm モジュールを WebApp から読み込む場合は
  rollup.js の助けが必要です。   
-> _#2_: ES5, ES6 + flow, TypeScript 形式のコードも rollup.js を経由すると併用可能です。
+> _#2_: ES5, ES6 + flow, TypeScript 形式のコードも rollup.js を経由すると併用可能です。  
+> _#3_: rollup.js があれば、後から IE11 のサポートを追加することも可能です。ですが、その道はできるだけ避けるべきです
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
-- IE 対応が必須とされる案件では WebApp/2 は利用できません
+- IE 対応が必須とされる案件では WebApp/2 は利用できません(開発の初期段階からIE11には対応できないという前提で話を進める必要があります)
 - TypeScript や ES6 + Flow といった環境との親和性もまだ考えられていません
 - npm との親和性もまだまだです(npm モジュール側が ES6+ESModules に対応する必要があります)。過渡期の間は [rollup.js](rollup.js) をマイグレーションのためのツールとして使い、なんとかしのぐ必要があります
 
