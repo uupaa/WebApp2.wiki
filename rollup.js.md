@@ -30,10 +30,7 @@ npm i -D rollup-plugin-flow           # Flow type 用のプラグインをイン
 
 rollup.config.js は、rollup.js の設定ファイルです。 
 
-
-
-
-### ES6 bundle
+### ES6 bundle setting
 
 ES6+ESModules で書かれたモジュールのみで構成されている場合は、以下のように設定してください。
 
@@ -70,7 +67,7 @@ export default {
 }
 ```
 
-### ES5 bundle
+### ES5 bundle setting
 
 ES6+ESModules で書かれたモジュールと、 `npm i -S ...` でインストールするモジュールを併用する場合は、以下のように設定してください。
 
