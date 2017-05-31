@@ -1,8 +1,10 @@
+WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合コード(app/bundler.js)を生成します。
+
+rollup.js は開発環境と本番環境で使用します。 
+
 ## Install 
 
-WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合した状態のES6コード(app/bundler.js)を生成しています。
-
-rollup.js は開発環境と本番環境で使用します。 `npm i` コマンドを実行すると自動的にインストールされます。
+`npm i` コマンドを実行すると自動的にインストールされます。
 
 `npm i` でインストールされる rollup.js と rollup.js の[プラグイン](https://github.com/rollup/rollup/wiki/Plugins) は以下のようになっています(バージョン番号は実際の環境と違っている可能性があります)
 
