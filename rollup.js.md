@@ -1,6 +1,6 @@
 ## Install 
 
-WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合した状態のES6コード(app/bundler.js)を生成することができます。
+WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合した状態のES6コード(app/bundler.js)を生成しています。
 
 rollup.js は開発環境と本番環境で使用します。 `npm i` コマンドを実行すると自動的にインストールされます。
 
@@ -23,6 +23,43 @@ rollup.js は開発環境と本番環境で使用します。 `npm i` コマン�
 npm i -D rollup-plugin-typescript2    # TypeScript 用のプラグインをインストールします
 npm i -D rollup-plugin-flow           # Flow type 用のプラグインをインストールします
 ```
+
+## rollup.config.js
+
+rollup.config.js は、rollup.js の設定ファイルです。 
+
+```js
+import resolve from 'rollup-plugin-node-resolve';
+import commonjs from "rollup-plugin-commonjs";
+import buble from "rollup-plugin-buble";
+import license from "rollup-plugin-license";
+//import path from "path";
+
+export default {
+  format: "iife", // wrap (function(){ code })();
+  entry: "app/lib/AppMain.js",
+  dest: "app/bundle.js",
+  plugins: [
+    resolve({ jsnext: true }),
+    commonjs(),
+    buble(),
+    license({
+      banner: "Copyright 2017 @uupaa",
+      //thirdParty: {
+      //  output: path.join(__dirname, "dependencies.txt"),
+      //  includePrivate: true, // Default is false.
+      //},
+    }),
+  ],
+  intro: "",
+  outro: "",
+  banner: "if (typeof WebApp2 === \"undefined\") { // avoid duplicate running",
+  footer: "}",
+}
+```
+
+独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
+
 
 ## app/bunder.js
 
