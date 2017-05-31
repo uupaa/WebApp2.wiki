@@ -148,6 +148,9 @@ rollup.js を使用することで、以下の対応が可能になります。
   - rollup.js を使い ES6+ESModules 形式に変換することで対応します
   - さらに ES5 形式に変換することもできますが、おそらくそれは WebApp/2 でやるべきではないでしょう
 
+- npm モジュールを WebApp/2 でも利用できます
+  - node_modules 以下に配置されている ES5/ES6 なコードを import { ... } from "モジュール名"; で呼び出す事が可能です(rollup-plugin-node-resolveプラグインの機能です)
+
 - IE 11 対応を後付できます
   - WebApp/2 の建前は「IE 11 は非対応」です。
   - ですが、寝耳に水で後日 IE 11 への対応を要請される事もあるでしょう。そのような場合でも rollup.js を使うことで ES5 な app/bundle.js を作り
