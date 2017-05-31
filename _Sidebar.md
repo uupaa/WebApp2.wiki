@@ -2,7 +2,6 @@
 
 - [Install and Setup](Install-and-Setup)
   - [Chrome](Chrome#install), [Docker](Docker#install), [Nginx](Nginx#install), [Node.js](Node.js#install), [ESLint](ESLint#install), [rollup](rollup.js#install)
-  - [npm run create:server:certificate](npm-run#npm-run-createservercertificate)
   - [nginx.conf](nginx.conf)
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
