@@ -2,6 +2,7 @@
 
 [Chrome Canary](https://www.google.co.jp/chrome/browser/canary.html) の Version 60 以上をインストールします。
 
+
 ## ESModules を有効にする
 
 デフォルトの状態では ESModules は利用できません。設定を変更する必要があります。
@@ -12,6 +13,10 @@ Chrome Canary の アドレスバーに
 
 
 ![](https://gyazo.com/4ac9c35b979953aa0271566105c3c30f.png)
+
+## Chrome for Android と ESModules
+
+ESModules は、 Chrome Canary Version 60 だけではなく [Chrome for Android Canary](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
 
 ## Chromium Development Calendar
 
