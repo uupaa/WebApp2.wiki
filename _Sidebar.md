@@ -1,7 +1,8 @@
 [Overview](Home)
 
 - [Install and Setup](Install-and-Setup)
-  - [Chrome](Chrome#install), [Docker](Docker#install), [Nginx](Nginx#install), [Node.js](Node.js#install), [ESLint](ESLint#install), [rollup](rollup.js#install) 
+  - [Chrome](Chrome#install), [Docker](Docker#install), [Nginx](Nginx#install), [Node.js](Node.js#install), [ESLint](ESLint#install), [rollup](rollup.js#install)
+  - [npm run create:server:certificate](npm-run#npm-run-createservercertificate)
   - [nginx.conf](nginx.conf)
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
@@ -15,7 +16,12 @@
   - [npm start](npm-run#npm-run-start)
   - [npm stop](npm-run#npm-run-stop)
   - [npm restart](npm-run#npm-run-restart)
+  - [npm run bundle](npm-run#npm-run-bundle)
+  - [npm run watch](npm-run#npm-run-watch)
+  - [npm run unwatch](npm-run#npm-run-unwatch)
+  - [npm run eslint](npm-run#npm-run-zip
 - [Distribution](Distribution)
+  - [npm run zip](npm-run#npm-run-zip)
 - [Deployment](Deployment) **(TODO)**
 - Application Structure
   - [App.js](App.js)
