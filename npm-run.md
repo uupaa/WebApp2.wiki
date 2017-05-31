@@ -9,11 +9,14 @@
 | `npm stop`              | app コンテナを停止します |
 | `npm restart`           | app コンテナを再起動します |
 | `npm run bundle`        | app/bundle.js を作成します |
-| `npm run watch`         | app/lib 以下を監視し app/bundle.js の再作成を行います |
+| `npm run watch`         | app/lib 以下を監視します |
 | `npm run unwatch`       | app/lib 以下の監視を止めます |
-| `npm run zip`           | 開発環境一式を zip に固めます。<br>node_modules/* は除外されます |
+| `npm run zip`           | 開発環境一式を zip に固めます |
 | `npm run eslint`        | ESLint で app/lib 以下のチェックを行います |
 
+## npm run create:server:certificate
+
+[自己署名証明書を作成](Self-signed-certificate)します。
 
 ## npm run build:image
 
@@ -37,6 +40,26 @@ app コンテナが起動している場合は、`docker stop app; docker rm app
 
 `npm restart` は app コンテナの再起動(停止→削除→生成→起動)を行います。
 
+## npm run bundle
 
+app/bundle.js を作成します。
 
+## npm run watch
 
+app/lib 以下を監視します。
+
+変更があった場合は app/bundle.js を再作成してます。
+
+## npm run unwatch
+
+app/lib 以下の監視を止めます。
+
+## npm run zip
+
+開発環境一式を zip に固めます。
+
+.git ディレクトリと、 node_modules ディレクトリは含まれません。
+
+## npm run eslint
+
+ESLint で app/lib 以下のチェックを行います。
