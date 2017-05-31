@@ -39,8 +39,9 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
         ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
             webapp2-nginx.conf # webapp2-nginx 用の nginx.conf です
           Dockerfile           # webapp2-nginx 用の Dockerfile です
-          package.json
+          package.json         # npm 用の設定ファイルです
           README.md
+          rollup.config.js     # rollup.js 用の設定ファイルです
     ```
 
 3. `cd MyWebApp` で MyWebApp ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
