@@ -66,22 +66,21 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 |----------------------|------------------------------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | Debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
-| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ _(#3)_ |
-| Transpiler           | Babel, Browserify                        | 不要 _(#1)_  |
-| Bundler              | gulp, webpack,<br>Browserify             | 不要 _(#1)_ |
+| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ _(#1)_ |
+| Transpiler           | Babel, Browserify                        | 不要 _(#2)_  |
+| Bundler              | gulp, webpack,<br>Browserify             | 不要 _(#2)_ |
 | CSS Transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
-| Programming<br>Language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6 + ESModules _(#2)_  |
+| Programming<br>Language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6 + ESModules _(#3)_  |
 | Linter               | ESLint, TSLint                           | ESLint                  |
 
-> _#1_: ES6+ESModules 形式で書かれていないコードや、 node_modules 以下にインストールされる npm モジュールを WebApp から読み込む場合は
- rollup.js の助けが必要です。   
-> _#2_: ES5, ES6 + flow, TypeScript 形式のコードも rollup.js を経由すると併用可能です。  
-> _#3_: rollup.js があれば、後から IE11 のサポートを追加することも可能です。ですが、その道はできるだけ避けるべきです
+> _#1_: [後から IE11 のサポートを追加することも可能](rollup.js#migration)です。  
+> _#2_: [npm モジュールを WebApp/2 でも利用](rollup.js#migration)できます。  
+> _#3_: [ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを混在させることができます](rollup.js#migration)
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
 - IE 対応が必須とされる案件では WebApp/2 は利用できません  
-  (開発の初期段階からIE11対応はしない前提で話を進める必要があります)
+  (IE対応も可能ですが、開発の初期段階から **IE11対応はしない** という前提で話を進める必要があります)
 - npm モジュール側が ES6+ESModules に対応するまでは、親和性もまだまだです。過渡期の間は [rollup.js](rollup.js) をマイグレーションのためのツールとして使い、しのぐ必要があります
 
 また、パフォーマンスを測定した結果、従来の手法(bundler, transpile)を採用したほうが良い結果となる事もあると思います。
@@ -98,3 +97,4 @@ WebApp/2 は旧来の手法から大きくジャンプしてしまうため、�
 WebApp/2 を下敷きとした [あなただけの最高のWebApp](Devlopment)の開発を開始してください。
 
 HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでください。
+
