@@ -16,7 +16,7 @@ Chrome Canary の アドレスバーに
 
 ## Chrome for Android と ESModules
 
-ESModules は、 Chrome Canary Version 60 だけではなく [Chrome for Android Canary](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
+ESModules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
 
 ## Chromium Development Calendar
 
