@@ -4,7 +4,7 @@ WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合�
 
 rollup.js は開発環境と本番環境で使用します。 `npm i` コマンドを実行すると自動的にインストールされます。
 
-`npm i` でインストールされる rollup.js の[プラグイン](https://github.com/rollup/rollup/wiki/Plugins) は以下のようになっています。
+`npm i` でインストールされる rollup.js と rollup.js の[プラグイン](https://github.com/rollup/rollup/wiki/Plugins) は以下のようになっています(バージョン番号は実際の環境と違っている可能性があります)
 
 ```json
   "devDependencies": {
