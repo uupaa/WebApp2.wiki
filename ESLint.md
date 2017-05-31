@@ -14,7 +14,8 @@ npm i
 
 ESLint は JavaScript のエラーチェックを行うコマンドラインツールです。
 
-`npm run eslint [options] file.js [file.js]` や `npm run eslit [options] dir` とタイプすることで、JavaScript ファイルのチェックを行います。
+`npm run eslint [options] file.js [file.js...]` や  
+`npm run eslit [options] dir` とタイプすることで、JavaScript ファイルのチェックを行います。
 
 ```sh
 npm run eslint app/lib
