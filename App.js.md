@@ -16,6 +16,7 @@ const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : 
 // --- class / interfaces ----------------------------------
 class App {
   constructor() {
+    GlobalObject.WebApp2 = { Version: "0.0.1" };
     this.module = new Map();                // app.module:Map
     this.global = { object: GlobalObject }; // app.global:Map
     this.debug  = 0;                        // app.debug:Uint8 - debug mode (0: no debug, 1: publish app, 2: type assert)
