@@ -31,6 +31,7 @@
      Dockerfile            -> DockerImage用の設定ファイルです。必要に応じて変更します
      package.json          -> npm用の設定ファイルです。必要に応じて変更します
      README.md             -> 必要に応じて変更します
+     rollup.config.js      -> rollup.js用の設定ファイルです。必要に応じて変更します
 ```
 
 必要な処置が終わりましたら、 MyWebApp の肉付け(開発)を進めてください。
