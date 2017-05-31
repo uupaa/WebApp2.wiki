@@ -15,6 +15,7 @@ Chrome Canary の アドレスバーに
 
 ## Chromium Development Calendar
 
-2017/08/01 頃になると Chrome Version 60 が stable チャネルにも[配布されます(される予定です)](https://www.chromium.org/developers/calendar)。
+[Chromium Development Calendar](https://www.chromium.org/developers/calendar) を見ると
+2017/08/01 頃に Chrome Version 60 が Stable チャネル(一般の人が利用するChrome)にも配布される予定です。
 
 Stable として配布される頃には `chrome://flags/#enable-experimental-web-platform-features` の設定も不要になっているかもしれません。
