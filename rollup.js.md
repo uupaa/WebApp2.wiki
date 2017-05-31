@@ -4,6 +4,24 @@ WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合�
 
 rollup.js は開発環境と本番環境で使用します。 `npm i` コマンドを実行すると自動的にインストールされます。
 
+`npm i` でインストールされる rollup.js の[プラグイン](https://github.com/rollup/rollup/wiki/Plugins) は以下のようになっています。
+
+```json
+  "devDependencies": {
+    "rollup": "^0.41.6",
+    "rollup-plugin-buble": "^0.15.0",
+    "rollup-plugin-commonjs": "^8.0.2",
+    "rollup-plugin-license": "^0.4.0",
+    "rollup-plugin-node-resolve": "^3.0.0",
+    "rollup-watch": "^3.2.2"
+  }
+```
+
+これ以外のプラグインが必要な場合は、以下のように `npm i -D プラグイン名` でインストールしてください。
+
+```sh
+npm i -D rollup-plugin-typescript2
+```
 
 ## app/bunder.js
 
