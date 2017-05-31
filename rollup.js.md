@@ -9,11 +9,11 @@ rollup.js は開発環境と本番環境で使用します。 `npm i` コマン�
 ```json
   "devDependencies": {
     "rollup": "^0.41.6",
+    "rollup-watch": "^3.2.2",
     "rollup-plugin-buble": "^0.15.0",
     "rollup-plugin-commonjs": "^8.0.2",
     "rollup-plugin-license": "^0.4.0",
-    "rollup-plugin-node-resolve": "^3.0.0",
-    "rollup-watch": "^3.2.2"
+    "rollup-plugin-node-resolve": "^3.0.0"
   }
 ```
 
@@ -24,11 +24,13 @@ npm i -D rollup-plugin-typescript2    # TypeScript 用のプラグインをイ�
 npm i -D rollup-plugin-flow           # Flow type 用のプラグインをインストールします
 ```
 
+独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
+
 ## rollup.config.js
 
 rollup.config.js は、rollup.js の設定ファイルです。 
 
-独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
+
 
 
 ### ES6 bundle
