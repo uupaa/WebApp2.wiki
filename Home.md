@@ -58,7 +58,7 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 
 - ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
 - コンテナを使うことで、開発環境以外の場所での動作確認が簡略化されます。考えなければならない事を減らす事ができます
-- 開発中は transpiler, bundler, minify, sourceMap は不要です
+- 開発中は transpiler, bundler, minify, sourceMap は不要です(npm のモジュールを使う場合は rollup.js が必要になります)
 
 以下は、これまでの開発と、WebApp/2 を使った開発の違いを要約したものです。
 
@@ -67,11 +67,14 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2           |
 | Debug proxy          | Charles 3/4                              | Charles 4 (HTTP/2対応)  |
 | Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, ~~IE11~~ |
-| Transpiler           | Babel, Browserify                        | rollup.js (いずれ不要に)  |
-| Bundler              | gulp, webpack,<br>Browserify             | rollup.js (いずれ不要に) |
+| Transpiler           | Babel, Browserify                        | 不要 (※1)  |
+| Bundler              | gulp, webpack,<br>Browserify             | 不要 (※1) |
 | CSS Transpiler       | Sass, PostCSS など                       | そのまま利用可能        |
 | Programming<br>Language | ES5, ES6, ES6 + flow,<br>TypeScript      | ES6                     |
 | Linter               | ESLint, TSLint                           | ESLint                  |
+
+> ※1 ESModules 形式で書かれていないコードや、 node_modules 以下にインストールされる npm モジュールを WebApp から読み込む場合は
+ rollup.js が必要になります。 
 
 WebApp/2 は旧来の手法から大きくジャンプしてしまうため、整っていない部分や弱点もあります
 
