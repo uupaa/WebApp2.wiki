@@ -32,7 +32,7 @@ rollup.config.js は、rollup.js の設定ファイルです。
 
 ### ES6 bundle setting
 
-ES6+ESModules で書かれたモジュールのみで構成されている場合は、以下のように設定してください。
+WebApp が ES6+ESModules で書かれたモジュールのみで構成されている場合は、以下のように設定してください。
 
 最終的に ES6 のみで構成される app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
 
@@ -69,7 +69,7 @@ export default {
 
 ### ES5 bundle setting
 
-ES6+ESModules で書かれたモジュールと、 `npm i -S ...` でインストールするモジュールを併用する場合は、以下のように設定してください。
+WebApp が ES6+ESModules で書かれたモジュールと、 `npm i -S ...` でインストールする旧来のモジュールを併用している場合は、以下のように設定してください。
 
 最終的に `(function() { ES5 })();` 形式の app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
 
