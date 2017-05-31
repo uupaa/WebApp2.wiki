@@ -28,13 +28,60 @@ npm i -D rollup-plugin-flow           # Flow type 用のプラグインをイン
 
 rollup.config.js は、rollup.js の設定ファイルです。 
 
-```js
-import resolve from 'rollup-plugin-node-resolve';
-import commonjs from "rollup-plugin-commonjs";
-import buble from "rollup-plugin-buble";
-import license from "rollup-plugin-license";
-//import path from "path";
+独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
 
+
+### ES6 bundle
+
+ES6+ESModules で書かれたモジュールのみで構成されている場合は、以下のように設定してください。
+
+最終的に ES6 のみで構成される app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
+
+```js
+import resolve from "rollup-plugin-node-resolve"; // resolve node_modules/index.js to ES6
+import commonjs from "rollup-plugin-commonjs";    // convert CommonJS -> ES6
+import buble from "rollup-plugin-buble";          // convert ES6 -> ES5
+import license from "rollup-plugin-license";      // add License header
+import path from "path";
+
+// ES6+ESModules -> ES6 bundle
+export default {
+  format: "es",
+  entry: "app/lib/AppMain.js",
+  dest: "app/bundle.js",
+  plugins: [
+  //resolve({ jsnext: true }),
+  //commonjs(),
+  //buble(), // ES6 -> ES5
+    license({
+      banner: "Copyright 2017 @uupaa",
+      //thirdParty: {
+      //  output: path.join(__dirname, "dependencies.txt"),
+      //  includePrivate: true, // Default is false.
+      //},
+    }),
+  ],
+  intro: "",
+  outro: "",
+  banner: "if (typeof WebApp2 === \"undefined\") { // avoid duplicate running",
+  footer: "}",
+}
+```
+
+### ES5 bundle
+
+ES6+ESModules で書かれたモジュールと、 `npm i -S ...` でインストールするモジュールを併用する場合は、以下のように設定してください。
+
+最終的に `(function() { ES5 })();` 形式の app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
+
+```js
+import resolve from "rollup-plugin-node-resolve"; // resolve node_modules/index.js to ES6
+import commonjs from "rollup-plugin-commonjs";    // convert CommonJS -> ES6
+import buble from "rollup-plugin-buble";          // convert ES6 -> ES5
+import license from "rollup-plugin-license";      // add License header
+import path from "path";
+
+// ES6+ESModules + node_modules(CommonJS) -> ES6+ESModules -> ES5 bundle 
 export default {
   format: "iife", // wrap (function(){ code })();
   entry: "app/lib/AppMain.js",
@@ -57,9 +104,6 @@ export default {
   footer: "}",
 }
 ```
-
-独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
-
 
 ## app/bunder.js
 
