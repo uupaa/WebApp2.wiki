@@ -48,7 +48,7 @@ ESModules はこれまでの問題を抜本的に解決する標準化された�
   - [Chrome 62 から HTTP ページにフォームがあると警告を出す](http://www.itmedia.co.jp/news/articles/1704/28/news069.html) ようになります
 - 2015年になると Chrome, Safari 9+, Firefox, Edge といった[主要な全てのブラウザで HTTP/2 が動作する](https://caniuse.com/#feat=http2)ようになります
 
-HTTPS の利用がほぼ義務化されてきています。そして HTTP/2 も現場で活用できる段階に突入しています。
+HTTPS の利用はほぼ義務化されています。そして HTTP/2 も現場で活用できる段階に突入しています。
 
 ## WebApp/2
 
