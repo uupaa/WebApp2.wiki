@@ -58,7 +58,7 @@ WebApp/2 は開発者が抱えていた復数の問題を同時に解決しま�
 
 - ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
 - コンテナを使うことで、開発環境以外の場所での動作確認が簡略化されます。考えなければならない事を減らす事ができます
-- 開発中は transpiler, bundler, minify, sourceMap は不要です(npm のモジュールを使う場合は rollup.js が必要になります)
+- 開発中は transpiler, bundler, minify, sourceMap は不要です(npm で管理されているモジュールを使う場合は rollup.js が必要になります)
 
 以下は、これまでの開発と、WebApp/2 を使った開発の違いを要約したものです。
 
