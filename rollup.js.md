@@ -20,7 +20,8 @@ rollup.js は開発環境と本番環境で使用します。 `npm i` コマン�
 これ以外のプラグインが必要な場合は、以下のように `npm i -D プラグイン名` でインストールしてください。
 
 ```sh
-npm i -D rollup-plugin-typescript2
+npm i -D rollup-plugin-typescript2    # TypeScript 用のプラグインをインストールします
+npm i -D rollup-plugin-flow           # Flow type 用のプラグインをインストールします
 ```
 
 ## app/bunder.js
