@@ -20,7 +20,7 @@ ESModules は Chrome Canary Version 60 だけではなく [Chrome for Android](h
 
 ## Chromium Development Calendar
 
-[Chromium Development Calendar](https://www.chromium.org/developers/calendar) を見ると
-2017/08/01 頃に Chrome Version 60 が Stable チャネル(一般の人が利用するChrome)にも配布される予定です。
+[Chromium Development Calendar](https://www.chromium.org/developers/calendar) によると
+Chrome Version 60 は 2017/08/01 頃に Stable チャネルで一般に配布される予定です。
 
 Stable として配布される頃には `chrome://flags/#enable-experimental-web-platform-features` の設定も不要になっているかもしれません。
