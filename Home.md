@@ -67,7 +67,7 @@ WebApp/2 は HTTP/2 と ES6/ESModules を採用することで、開発者が抱
 
 WebApp/2 では、**これまでの開発** と **マイグレーションパス** および **WebApp/2 を使った開発** を次のように定義しています。
 
-|                      | Before<br>(これまでの開発)               | Migration<br>(移行期間) | After<br>(WebApp/2 を使った開発) |
+|                      | Before<br>(これまでの開発)               | Migration<br>(移行期間) | After<br>(WebApp/2 で開発) |
 |----------------------|------------------------------------------|------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2    | HTTP/2                  |
 | Debug proxy          | Charles 3/4                              | Charles 4        | → |
