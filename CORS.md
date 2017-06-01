@@ -109,11 +109,11 @@ Access-Control-Allow-Origin: https://example.com
 Access-Control-Allow-Origin: *
 ```
 
-## Chrome Canary をオプション付きで起動し突破する
+## Chrome をオプション付きで起動し突破する
 
-Chrome Canary を全て終了させ、以下のコマンドを実行すると、CORS が OFF になっている状態で起動します。
+Chrome Canary を全て終了させ、以下のコマンドを実行すると、 CORS が OFF になっている状態で起動します。
 
-```
+```sh
 open -a Google\ Chrome\ Canary --args \
   --allow-cross-origin-auth-prompt \
   --disable-web-security \
