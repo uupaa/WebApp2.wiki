@@ -114,7 +114,7 @@ app/bundler.js は、2通りの利用方法があります
 
     ```html
     <script type="module" src="./lib/AppMain.js"></script>
-    <script nomodule defer src="./bundler.js"></script>
+    <script defer nomodule src="./bundler.js"></script>
     ```
 
 2. IE 11 対応が必要になったり、パフォーマンスを測定した結果、個別にjsを読み込まず、1つに結合したファイルを読み込んだほうが良いと判断した場合に lib/AppMain.js の代わりに利用します。
