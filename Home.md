@@ -76,7 +76,7 @@ WebApp/2 では、**これまでの開発** と **マイグレーションパス
 | Bundler              | gulp, webpack,<br>Browserify             | rollup.js        | → |
 | CSS Transpiler       | Sass, PostCSS, etc...                    | →               | → |
 | Programming<br>Language | ES5, ES6,<br>FlowType,<br>TypeScript  | →              | ES6<br>([コードの混在も可能](rollup.js#migration)) |
-| Module<br>System     | CommonJS,<br>AMD, UMD                    | ESModules,<br>CommonJS | ESModules |
+| Module System        | CommonJS,<br>AMD, UMD                    | ESModules,<br>CommonJS | ESModules |
 | Linter               | ESLint, TSLint                           | →               | ESLint |
 
 これまでのような多数の部品で組まれた(異様に作り込まれた)ビルド周りはあっという間に負債化します。作り込みを最小限に留める事で結果的にシステムは長持ちします。そして開発の立ち上がりは従来よりもずっと速くなります。
