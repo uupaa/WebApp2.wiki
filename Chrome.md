@@ -4,6 +4,8 @@
 
 Chrome Canary は開発者向けの Chrome で Chrome とは別の場所にインストールされます。
 
+インストールが終わったら ESModules を有効にしてください
+
 ## ESModules を有効にする
 
 デフォルトの状態では ESModules は利用できません。設定を変更する必要があります。
