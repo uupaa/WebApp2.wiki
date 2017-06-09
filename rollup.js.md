@@ -1,8 +1,6 @@
 WebApp/2 では [rollup.js](https://rollupjs.org/) を使って、事前結合コード(app/bundler.js)を生成します。
 
-rollup.js は開発環境と本番環境で使用します。 
-
-## Install 
+## Install
 
 `npm i` コマンドを実行すると自動的にインストールされます。
 
@@ -10,50 +8,55 @@ rollup.js は開発環境と本番環境で使用します。
 
 ```json
   "devDependencies": {
+    "eslint": "^3.19.0",
     "rollup": "^0.41.6",
     "rollup-watch": "^3.2.2",
     "rollup-plugin-buble": "^0.15.0",
+    "rollup-plugin-cleanup": "^1.0.0",
     "rollup-plugin-commonjs": "^8.0.2",
+    "rollup-plugin-eslint": "^3.0.0",
     "rollup-plugin-license": "^0.4.0",
     "rollup-plugin-node-resolve": "^3.0.0"
   }
 ```
 
-その他のプラグインが必要な場合は、 `npm i -D プラグイン名` で個別にインストールしてください。
+その他の[プラグイン](https://github.com/rollup/rollup/wiki/Plugins) が必要な場合は、 `npm i -D rollup-plugin-プラグイン名` で個別にインストールしてください。
 
 ```sh
 npm i -D rollup-plugin-typescript2    # TypeScript 用のプラグインをインストールします
 npm i -D rollup-plugin-flow           # Flow type 用のプラグインをインストールします
 ```
 
-独自にプラグインをインストールした場合は、rollup.config.js にも設定を追加してください。
+独自にプラグインをインストールした場合は、後述する `.rollup.es6` や `.rollup.es5` ファイルにも設定を追加してください。
 
-## rollup.config.js
+## Configuration file
 
-rollup.config.js は rollup.js の設定ファイルです。 
+WebApp/2 には 2つの設定ファイル( `.rollup.es6`, `.rollup.es5` )が同梱されています。
 
 ### ES6 bundle setting
 
-WebApp が ES6+ESModules で書かれたモジュールのみで構成されている場合は、以下のように設定してください。
-
-最終的に ES6 のみで構成される app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
+ES6 が動作する環境向けに bundle する場合は、以下のように設定してください。
 
 ```js
+import path from "path";
 import resolve from "rollup-plugin-node-resolve"; // resolve node_modules/index.js to ES6
 import commonjs from "rollup-plugin-commonjs";    // convert CommonJS -> ES6
-import buble from "rollup-plugin-buble";          // convert ES6 -> ES5
+//import buble from "rollup-plugin-buble";          // convert ES6 -> ES5
+import eslint from "rollup-plugin-eslint";        // ESLint
+import cleanup from "rollup-plugin-cleanup";      // clear comments and empty lines
 import license from "rollup-plugin-license";      // add License header
-import path from "path";
 
-// ES6+ESModules -> ES6 bundle
+// --- ES5/ES6/CommonJS/ESModules -> ES6 bundle ---
 export default {
   format: "es",
   entry: "app/lib/AppMain.js",
   dest: "app/bundle.js",
   plugins: [
-  //resolve({ jsnext: true }),
-  //commonjs(),
+    resolve({ jsnext: true }),
+    commonjs(),
   //buble(), // ES6 -> ES5
+    eslint({ configFile: path.resolve("./.eslintrc") }),
+    cleanup(),
     license({
       banner: "Copyright 2017 @uupaa",
       //thirdParty: {
@@ -69,20 +72,22 @@ export default {
 }
 ```
 
+上記の設定で生成されるコードは ES6 ベースになります。import と export は含まれていません。
+
 ### ES5 bundle setting
 
-WebApp が ES6+ESModules で書かれたモジュールと、 `npm i -S ...` でインストールする旧来のモジュールを併用している場合は、以下のように設定してください。
-
-最終的に `(function() { ES5 })();` 形式の app/bundle.js を生成します。生成されるコードには import と export は含まれていません。
+ES6 が動作しない環境向けに bundle する場合は、以下のように設定してください。
 
 ```js
+import path from "path";
 import resolve from "rollup-plugin-node-resolve"; // resolve node_modules/index.js to ES6
 import commonjs from "rollup-plugin-commonjs";    // convert CommonJS -> ES6
 import buble from "rollup-plugin-buble";          // convert ES6 -> ES5
+import eslint from "rollup-plugin-eslint";        // ESLint
+import cleanup from "rollup-plugin-cleanup";      // clear comments and empty lines
 import license from "rollup-plugin-license";      // add License header
-import path from "path";
 
-// ES6+ESModules + node_modules(CommonJS) -> ES6+ESModules -> ES5 bundle 
+// --- ES5/ES6/CommonJS/ESModules -> ES5 bundle ---
 export default {
   format: "iife", // wrap (function(){ code })();
   entry: "app/lib/AppMain.js",
@@ -90,7 +95,9 @@ export default {
   plugins: [
     resolve({ jsnext: true }),
     commonjs(),
-    buble(),
+    buble(), // ES6 -> ES5
+    eslint({ configFile: path.resolve("./.eslintrc.es5") }),
+    cleanup(),
     license({
       banner: "Copyright 2017 @uupaa",
       //thirdParty: {
@@ -106,22 +113,62 @@ export default {
 }
 ```
 
-## app/bunder.js
+上記の設定で生成されるコードは ES5 ベースになります。import と export は含まれていません。
+`(function() { ... })();` でラップされます。
 
-app/bundler.js は、2通りの利用方法があります
+## app/index.html
 
-1. ESModules が利用できない環境で lib/AppMain.js の代わりに読み込まれます
+app/index.html の初期状態は以下のようになっています。
 
-    ```html
-    <script type="module" src="./lib/AppMain.js"></script>
-    <script defer nomodule src="./bundler.js"></script>
-    ```
+```html
+<!DOCTYPE html><head><title>WebApp/2</title>
+</head><body>
+  <h1>WebApp/2 it Works!</h1>
+  <script type="module" src="./lib/AppMain.js"></script>
+  <script defer nomodule src="./assets/modules/es6.polyfill.js"></script><!-- if you need IE11 support -->
+  <script defer nomodule src="./bundle.js"></script><!-- if you need supporting ESModule unavailable browsers -->
+</body>
+</html>
+```
 
-2. IE 11 対応が必要になったり、パフォーマンスを測定した結果、個別にjsを読み込まず、1つに結合したファイルを読み込んだほうが良いと判断した場合に lib/AppMain.js の代わりに利用します。
+このままでも動作しますが、以下の説明を元にチューニングを行ってください。
 
-    ```html
-    <script defer src="./bundler.js"></script>
-    ```
+- ESModules が利用できない環境では AppMain.js は読み込まれますが実行はされません、その場合は AppMain.js の代わりに bundler.js が実行されます。
+- ファイルの読み込みパフォーマンスを測定した結果、1つに結合したファイルを読み込んだほうが良いと判断した場合は AppMain.js を使わず、bundle.js のみを使うようにしてください
+- IE 11 対応が必要な場合
+  - es6.polyfill.js が必要です
+  - [ES5 bundle setting](#es5-bundle-setting) で bundle.js を作成します
+- IE 11 対応が不要な場合
+  - es6.polyfill.js は不要です
+  - [ES6 bundle setting](#es6-bundle-setting) で bundle.js を作成します
+
+
+### Modern Browser
+
+ES6+ESModules が利用できる最新のブラウザと、ES6 は利用できるが ESModules が利用できないブラウザの両方に対応する例です。
+
+```html
+<script type="module" src="./lib/AppMain.js"></script>
+<script defer nomodule src="./bundle.js"></script>
+```
+
+### IE 11 support
+
+ES6+ESModules が利用できる最新のブラウザと、IE 11 の両方に対応する例です。
+
+```html
+<script type="module" src="./lib/AppMain.js"></script>
+<script defer nomodule src="./assets/modules/es6.polyfill.js">
+<script defer nomodule src="./bundle.js"></script>
+```
+
+### use bundle.js only
+
+読み込みパフォーマンスがボトルネックになっているため AppMain.js は使わず、bundle.js のみを使用する例です。
+
+```html
+<script defer src="./bundle.js"></script>
+```
 
 ## Overview
 
@@ -145,7 +192,6 @@ ESModules は始まったばかりなので、既存のコードと WebApp/2 用
 WebApp/2 はマイグレーションパスとして rollup.js を採用しています。
 rollup.js を使用することで、以下の対応が可能になります。
 
-
 - ES6+ESModules で書かれたコードと、ES5, ES6, TypeScript, ES6+FlowType なコードを混在させることも可能です
   - rollup.js を使い ES6+ESModules 形式に変換することで対応します
   - さらに ES5 形式に変換することもできますが、おそらくそれは WebApp/2 でやるべきではないでしょう
@@ -158,3 +204,4 @@ rollup.js を使用することで、以下の対応が可能になります。
 
     > CSS で利用できる機能が大幅に制限されたり、ブラウザが提供している API が足りないなどの問題も発生するでしょう。  
     > そして、IEサポートの強要は **パワハラ** です。 簡単に「やります」と約束してしまう前に、実際にどれぐらいのユーザが IE でアクセスしてきているか、ちゃんと **数字の裏付け** を取りましょう。 [StatCounter](http://gs.statcounter.com/) の数字を見せましょう。 IE 11 をサポートすることで発生するコードの分岐点やテスト工数を、[IEで利用できるJavaScript APIの一覧](https://kangax.github.io/compat-table/es6/)や[CSS, ブラウザAPIの一覧](https://caniuse.com/#compare=ie+11,edge+15) を元に調べましょう。たとえ技術的にそれが可能で、導入も簡単だからやるという判断をしてしまう前に、IEにリソースを割くことで、サービスやプロダクトの成長を長期的に鈍化させる事がないかを事前に良く考えましょう。懸念点がある場合は、きちんと事情を事実を交えて説明しましょう。
+
