@@ -8,15 +8,15 @@ App.js は WebApp 全体で利用する変数や設定を管理するモジュ�
 // GlobalObject Idiom - https://github.com/uupaa/WebApp2/wiki/GlobalObject-Idiom
 
 // --- dependency modules ----------------------------------
-import { UserAgent } from "./UserAgent.js";
+import { UserAgent } from "../assets/modules/UserAgent.js";
 
 // --- define / local variables ----------------------------
-const GlobalObject = (this || 0).self || (typeof self !== "undefined") ? self : global;
+const GlobalObject = (typeof self !== "undefined") ? self : global;
 
 // --- class / interfaces ----------------------------------
 class App {
   constructor() {
-    GlobalObject.WebApp2 = { Version: "0.0.1" };
+    GlobalObject.WebApp2 = { app: null };
     this.module = new Map();                // app.module:Map
     this.global = { object: GlobalObject }; // app.global:Map
     this.debug  = 0;                        // app.debug:Uint8 - debug mode (0: no debug, 1: publish app, 2: type assert)
@@ -25,7 +25,7 @@ class App {
   }
   init(fn) {
     if (this.debug) {
-      GlobalObject.app = this;              // publish app to window.app
+      GlobalObject.WebApp2.app = this;      // publish app namespace to window.WebApp2.app
     }
     if (this.userAgent.browser) {
       document.onreadystatechange = () => {
@@ -132,7 +132,7 @@ app.userAgent は OS, Browser, Runtime, Device, WebView, WebGL に関する情�
 | level     |                              |
 |-----------|------------------------------|
 | 0         | デバッグモードをOFFにします  |
-| 1         | app.init() を実行すると app を window.app として公開します |
+| 1         | app.init() 実行時に app を window.WebApp2.app として公開します |
 | 2         | 上記に加え、型と値のチェックを行います |
 
 ```js
@@ -173,4 +173,5 @@ app.init(() => {
   console.log("HELLO WebApp/2");
 });
 ```
+
 
