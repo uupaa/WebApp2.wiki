@@ -73,8 +73,8 @@ WebApp/2 は HTTP/2 と ES6/ESModules を採用することで、開発者が抱
 
 - ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
 - コンテナを使うことで、開発環境以外の場所での動作確認が簡略化されます。考えなければならない事を減らす事ができます
-- これまで必須とされていたパイプライン構築ツール( Transpiler, Bundler, Minifier, Compiler, SourceMap )の知識は必須ではありません
-    - 必要に応じて WebApp/2 に同梱されている [rollup.js](rollup.js) と、そのプラグインを使用し開発を進めます
+- これまでは必須とされていたパイプライン構築ツール( Transpiler, Bundler, Minifier, Compiler, SourceMap )の知識は、初期段階では必須ありません
+    - 開発中期〜後期になったら WebApp/2 に同梱されている [rollup.js](rollup.js) と、そのプラグインの使い方を学びつつ開発を進められます
     - rollup.js を使うと [ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを混ぜて使用できます](rollup.js#migration)
 
 これまでのような多数の部品で組まれた(異様に作り込まれた)ビルド周りはあっという間に負債化します。作り込みを最小限に留める事で結果的にシステムは長持ちします。そして開発の立ち上がりは従来よりもずっと速くなります。
