@@ -1,4 +1,4 @@
-WebApp/2 は Docker, HTTP/2, ES6+ESModules を使いやすくパッケージ化した WebApplication の開発環境です。
+WebApp/2 は Docker, HTTP/2, ES6+ESModules を使いやすくパッケージ化し、開発者のための地図を添えた WebApplication の開発環境です。
 WebApp/2 を採用することでWebフロントエンドのプログラミングは劇的にシンプルになります。
 
 WebApp/2 の目標は **標準化** と **省力化** にあります。
@@ -16,8 +16,7 @@ JavaScript には、部品を import するという重要な仕様が欠落し�
 ES5 しか動作しないブラウザに合わせてコードを変換する作業はプログラマー側の責務となっており、
 多くのツールを組み合わせてパイプラインを構築する必要がありました。
 
-import 仕様の欠落は **「本来はコンテンツを創る作業に集中すべきなのに、
-開発環境の構築や更新に追われて集中できない」** という重税(Tax)として、
+import 仕様の欠落は、"開発環境の構築や更新に手間がかかりすぎ、コンテンツ作りに集中できない" という税金(**Tax**)として、
 Web開発に関わるプログラマー全員の作業時間を削り続けています。
 
 ## ESModules実装までの流れ
@@ -30,7 +29,7 @@ ESModules は ES6 の仕様の一部で、部品化のためのSyntax( import / 
 - 2009年に Node.js と npm が生まれ「JavaScript で部品を作ろう」「様々な環境で動くようにしよう」という流れが発生しました
 - ユーザベースの増加により変化が生まれました
   - JavaScript の使いづらさを解決しようと AltJS と呼ばれる類似言語が沢山生まれました
-  - 部品を作りたいというニーズを満たすため AMD, CommonJS, UMD, Babel, Browserify, webpack といった発明や実装が多数行われ、これらを組み合わせることで、動く物をなんとかビルドするという **ワークアラウンド** が流行しました
+  - 部品を作りたいというニーズを満たすため AMD, CommonJS, UMD, Babel, Browserify, webpack といった発明や実装が多数行われ、これらを組み合わせることで動く物をビルドするという **ワークアラウンド** が流行しました
   - これらの変化をうけ **「あれが良い」「いやこっちが良い」「この組み合わせでは動かない」「どれを使えばいいのか」「変化が速くて追いつけない」「WebFrontEndはなぜこんなに面倒なのか」** という声が増加します
 - 2011年に[ES6(Harmony)の策定がスタート](https://brendaneich.com/2011/01/harmony-of-my-dreams/)しました
 - 2017/05 になると、[主要なブラウザで ESModules が動作する](https://jakearchibald.com/2017/es-modules-in-browsers/)状態になりました
@@ -54,20 +53,9 @@ HTTPS の利用はほぼ義務化されています。そして HTTP/2 も現場
 
 HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段階に突入しました。
 
-WebApp/2 は HTTP/2 と ES6/ESModules を採用することで、開発者が抱えていた復数の問題を同時に解決します。
+しかし、 **これまでの開発** と **ESModules を使ったこれからの開発** の間には大きな隔たり(ジャンプ)があるため、それらをつなぐ **マイグレーションパス** も必要です。WebApp/2 では次のように定義しています。
 
-- ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
-- コンテナを使うことで、開発環境以外の場所での動作確認が簡略化されます。考えなければならない事を減らす事ができます
-- transpiler, bundler, minifier, compiler, sourceMap は必須ではありません。必要に応じて [rollup.js](rollup.js) とプラグインを使用します。rollup.js を使うことで
-  [ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを混在させることも可能です](rollup.js#migration)
-
-一方、WebApp/2 はこれまでの手法から大きくジャンプしてしまうため、
-しばらくの間は、ESModules に対応していない既存のコードを WebApp/2 で利用する必要があるでしょう。
-つまり、これまでの開発手法と WebApp/2 を使った開発手法の間をつなぐ **マイグレーションパス** が必要になります。
-
-WebApp/2 では、**これまでの開発** と **マイグレーションパス** および **WebApp/2 を使った開発** を次のように定義しています。
-
-|                      | Before<br>(これまでの開発)               | Migration<br>(移行期間) | After<br>(WebApp/2 で開発) |
+|                      | Before<br>(これまでの開発)               | Migration path<br>(移行期間) | After<br>(WebApp/2 で開発) |
 |----------------------|------------------------------------------|------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2    | HTTP/2                  |
 | Debug proxy          | Charles 3/4                              | Charles 4        | → |
@@ -75,9 +63,19 @@ WebApp/2 では、**これまでの開発** と **マイグレーションパス
 | Transpiler           | Babel, Browserify                        | rollup.js        | → |
 | Bundler              | gulp, webpack,<br>Browserify             | rollup.js        | → |
 | CSS Transpiler       | Sass, PostCSS, etc...                    | →               | → |
-| Programming<br>Language | ES5, ES6,<br>FlowType,<br>TypeScript  | →              | ES6<br>([コードの混在も可能](rollup.js#migration)) |
-| Module System        | CommonJS,<br>AMD, UMD                    | ESModules,<br>CommonJS | ESModules |
+| Code Syntax          | ES5, ES6, FlowType,<br>TypeScript        | →               | ES6<br>([コードの混在も可能](rollup.js#migration)) |
+| Module System        | CommonJS, AMD, UMD                       | ESModules,<br>CommonJS | ESModules |
 | Linter               | ESLint, TSLint                           | →               | ESLint |
+
+## Pros/Cons
+
+WebApp/2 は HTTP/2 と ES6/ESModules を採用することで、開発者が抱えていた復数の問題を同時に解決します。
+
+- ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
+- コンテナを使うことで、開発環境以外の場所での動作確認が簡略化されます。考えなければならない事を減らす事ができます
+- これまで必須とされていたパイプライン構築ツール( Transpiler, Bundler, Minifier, Compiler, SourceMap )の知識は必須ではありません
+    - 必要に応じて WebApp/2 に同梱されている [rollup.js](rollup.js) と、そのプラグインを使用し開発を進めます
+    - rollup.js を使うと [ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを混ぜて使用できます](rollup.js#migration)
 
 これまでのような多数の部品で組まれた(異様に作り込まれた)ビルド周りはあっという間に負債化します。作り込みを最小限に留める事で結果的にシステムは長持ちします。そして開発の立ち上がりは従来よりもずっと速くなります。
 
@@ -87,10 +85,10 @@ WebApp/2 にはまだ弱点もあり、クリアになっていない点もあ�
 ですが、このように状況を織り込んだ上で、レガシーブラウザを切り捨てられる新規の開発案件がありましたら、
 ぜひ HTTP/2, ESModules, Docker に実際に触れ、その使い方を学んでみてください。
 
-ルートとなる js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、 **「今までの苦労は一体なんだったんだ…」** とため息が出てしまう事でしょう。
-
 ## さぁ始めましょう
 
 ここまで読み進める事ができた方や、使ってみたいと思われた方は [インストールと設定](Install-and-Setup) を行い、
 WebApp/2 を下敷きとした [あなただけの最高のWebApp](Devlopment)の開発を開始してください。
+
+ルートとなる js に import を1つ書くだけで、必要なモジュールが五月雨でロードされ実行される様を見ると、 **「今までの苦労は一体なんだったんだ…」** とため息が出てしまう事でしょう。
 
