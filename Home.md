@@ -55,13 +55,13 @@ HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段
 
 しかし、 **これまでの開発** と **ESModules を使ったこれからの開発** の間には大きな隔たり(ジャンプ)があるため、それらをつなぐ **マイグレーションパス** も必要です。WebApp/2 では次のように定義しています。
 
-|                      | Before<br>(これまでの開発)               | Migration path<br>(移行期間) | After<br>(WebApp/2 で開発) |
+|                      | Before<br>(これまで)                     | Migration path<br>(移行期間) | After<br>(これから) |
 |----------------------|------------------------------------------|------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2    | HTTP/2                  |
 | Debug proxy          | Charles 3/4                              | Charles 4        | → |
 | Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, [~~IE11~~](rollup.js#migration) | Chrome, Safari,<br>Firefox, Edge |
-| Transpiler           | Babel, Browserify                        | rollup.js        | → |
-| Bundler              | gulp, webpack,<br>Browserify             | rollup.js        | → |
+| Transpiler           | Babel, Browserify                        | rollup.js + plugin | → |
+| Bundler              | gulp, webpack,<br>Browserify             | rollup.js + plugin | → |
 | CSS Transpiler       | Sass, PostCSS, etc...                    | →               | → |
 | Code Syntax          | ES5, ES6, FlowType,<br>TypeScript        | →               | ES6<br>([コードの混在も可能](rollup.js#migration)) |
 | Module System        | CommonJS, AMD, UMD                       | ESModules,<br>CommonJS | ESModules |
