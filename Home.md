@@ -49,7 +49,7 @@ ESModules はこれまでの問題を抜本的に解決する標準化された�
 
 HTTPS の利用はほぼ義務化されています。そして HTTP/2 も現場で活用できる段階に突入しています。
 
-## Migration to WebApp/2
+## Migrate to WebApp/2
 
 HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段階に突入しました。
 
