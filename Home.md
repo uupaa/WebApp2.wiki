@@ -53,9 +53,9 @@ HTTPS の利用はほぼ義務化されています。そして HTTP/2 も現場
 
 HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段階に突入しました。
 
-しかし、 **これまでの開発** と **ESModules を使ったこれからの開発** の間には大きな隔たり(ジャンプ)があるため、それらをつなぐ **マイグレーションパス** も必要です。WebApp/2 では次のように定義しています。
+しかし、 **これまでの開発(before)** と **ESModules を使ったこれからの開発(after)** の間には大きな隔たり(ジャンプ)があるため、それらをつなぐ **移行期間(migration)** も必要です。WebApp/2 では次のように定義しています。
 
-|                      | Before<br>(これまで)                     | Migration path<br>(移行期間) | After<br>(これから) |
+|                      | before                                   | migration        | after                   |
 |----------------------|------------------------------------------|------------------|-------------------------|
 | Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2    | HTTP/2                  |
 | Debug proxy          | Charles 3/4                              | Charles 4        | → |
@@ -63,7 +63,7 @@ HTTP/2 と ESModule の準備が整った事で、WebApp/2 も実用可能な段
 | Transpiler           | Babel, Browserify                        | rollup.js + plugin | → |
 | Bundler              | gulp, webpack,<br>Browserify             | rollup.js + plugin | → |
 | CSS Transpiler       | Sass, PostCSS, etc...                    | →               | → |
-| Code Syntax          | ES5, ES6, FlowType,<br>TypeScript        | →               | ES6<br>([コードの混在も可能](rollup.js#migration)) |
+| Code Syntax          | ES5, ES6, FlowType,<br>TypeScript        | →               | ES6<br>([混在も可能](rollup.js#migration)) |
 | Module System        | CommonJS, AMD, UMD                       | ESModules,<br>CommonJS | ESModules |
 | Linter               | ESLint, TSLint                           | →               | ESLint |
 
