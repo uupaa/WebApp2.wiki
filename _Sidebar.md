@@ -1,7 +1,7 @@
 [Overview](Home)
 
 - [Install and Setup](Install-and-Setup)
-  - [Chrome](Chrome#install), [Docker](Docker#install), [Nginx](Nginx#install), [Node.js](Node.js#install), [ESLint](ESLint#install), [rollup](rollup.js#install), [app/index.html](index.html)
+  - [Chrome](Chrome#install), [Docker](Docker#install), [Nginx](Nginx#install), [Node.js](Node.js#install), [ESLint](ESLint#install), [rollup](rollup.js#install)
   - [nginx.conf](nginx.conf)
     - [webapp2-nginx](nginx.conf#webapp2-nginx)
     - [mac](nginx.conf#mac)
@@ -10,6 +10,7 @@
     - [create](webapp2-nginx#create-image)
     - [debug](webapp2-nginx-debug)
 - [Devlopment](Devlopment)
+  - [app/index.html](index.html)
   - [npm run build:image](npm-run#npm-run-buildimage)
   - [npm run remove:image](npm-run#npm-run-removeimage)
   - [npm start](npm-run#npm-run-start)
