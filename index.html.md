@@ -48,7 +48,7 @@ if (typeof window.WebApp2 === "undefined") {  // avoid duplicate running
 
 bundler.js は WebAppのコードを事前に単一のコードに結合したファイル(事前結合ファイル)です。
 
-ファイルの読み込みパフォーマンスを測定した結果、個別のファイルを読み込まず bundler.js ただ1つだけを読み込んだほうが良いと判断する場合もあると思います。
+ファイルの読み込み速度を測定した結果、個別のファイルを読み込ませず bundler.js のみを使用したほうが良いと判断する場合もあると思います。
 
 そのような場合は `<script type="module" src="./lib/AppMain.js">` を削除し、 bundle.js を使用してください。
 また、 `<script defer nomodule src="bundler.js">` から nomodule 属性を削ってください。
@@ -101,7 +101,7 @@ after:
       ```
 
 - bundle.js only
-  - 読み込みパフォーマンスがボトルネックになっている場合に AppMain.js を削り bundle.js のみを使用する例です
+  - 読み込み速度がボトルネックになっている場合に AppMain.js を削り bundle.js のみを使用する例です
 
       ```html
       <script defer src="./bundle.js"></script>
