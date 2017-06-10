@@ -77,13 +77,9 @@ ESModules と HTTP/2 を利用できる環境では基本的に不要になり�
 復数のjsを一つのファイルに結合する仕組みです。
 ESModules と HTTP/2 を利用できる環境では基本的に不要ですが、パフォーマンス・チューニングが必要となった場合に使用することもあります。
 
-有名な bundler には、gulp や Webpack があります。
+有名な bundler には gulp や Webpack があります。
 
 Webpack は js 以外にも css, png といったアセットを Base64 化して js と一緒に埋め込む事ができます。
-
-## TypeScript
-
-JavaScript に不足している言語機能をモリモリにトッピングした AltJS の一つです。型やジェネリクスのサポートが追加されています。
 
 ## runtime
 
