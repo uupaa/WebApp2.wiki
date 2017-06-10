@@ -116,59 +116,6 @@ export default {
 上記の設定で生成されるコードは ES5 ベースになります。import と export は含まれていません。
 `(function() { ... })();` でラップされます。
 
-## app/index.html
-
-app/index.html の初期状態は以下のようになっています。
-
-```html
-<!DOCTYPE html><head><title>WebApp/2</title>
-</head><body>
-  <h1>WebApp/2 it Works!</h1>
-  <script type="module" src="./lib/AppMain.js"></script>
-  <script defer nomodule src="./assets/modules/es6.polyfill.js"></script><!-- if you need IE11 support -->
-  <script defer nomodule src="./bundle.js"></script><!-- if you need supporting ESModule unavailable browsers -->
-</body>
-</html>
-```
-
-このままでも動作しますが、以下の説明を元にチューニングを行ってください。
-
-- ESModules が利用できない環境では AppMain.js は読み込まれますが実行はされません、その場合は AppMain.js の代わりに bundler.js が実行されます。
-- ファイルの読み込みパフォーマンスを測定した結果、1つに結合したファイルを読み込んだほうが良いと判断した場合は AppMain.js を使わず、bundle.js のみを使うようにしてください
-- IE 11 対応が必要な場合
-  - es6.polyfill.js が必要です
-  - [ES5 bundle setting](#es5-bundle-setting) で bundle.js を作成します
-- IE 11 対応が不要な場合
-  - es6.polyfill.js は不要です
-  - [ES6 bundle setting](#es6-bundle-setting) で bundle.js を作成します
-
-
-### Modern Browser
-
-ES6+ESModules が利用できる最新のブラウザと、ES6 は利用できるが ESModules が利用できないブラウザの両方に対応する例です。
-
-```html
-<script type="module" src="./lib/AppMain.js"></script>
-<script defer nomodule src="./bundle.js"></script>
-```
-
-### IE 11 support
-
-ES6+ESModules が利用できる最新のブラウザと、IE 11 の両方に対応する例です。
-
-```html
-<script type="module" src="./lib/AppMain.js"></script>
-<script defer nomodule src="./assets/modules/es6.polyfill.js">
-<script defer nomodule src="./bundle.js"></script>
-```
-
-### use bundle.js only
-
-読み込みパフォーマンスがボトルネックになっているため AppMain.js は使わず、bundle.js のみを使用する例です。
-
-```html
-<script defer src="./bundle.js"></script>
-```
 
 ## Overview
 
@@ -204,4 +151,5 @@ rollup.js を使用することで、以下の対応が可能になります。
 
     > CSS で利用できる機能が大幅に制限されたり、ブラウザが提供している API が足りないなどの問題も発生するでしょう。  
     > そして、IEサポートの強要は **パワハラ** です。 簡単に「やります」と約束してしまう前に、実際にどれぐらいのユーザが IE でアクセスしてきているか、ちゃんと **数字の裏付け** を取りましょう。 [StatCounter](http://gs.statcounter.com/) の数字を見せましょう。 IE 11 をサポートすることで発生するコードの分岐点やテスト工数を、[IEで利用できるJavaScript APIの一覧](https://kangax.github.io/compat-table/es6/)や[CSS, ブラウザAPIの一覧](https://caniuse.com/#compare=ie+11,edge+15) を元に調べましょう。たとえ技術的にそれが可能で、導入も簡単だからやるという判断をしてしまう前に、IEにリソースを割くことで、サービスやプロダクトの成長を長期的に鈍化させる事がないかを事前に良く考えましょう。懸念点がある場合は、きちんと事情を事実を交えて説明しましょう。
+
 
