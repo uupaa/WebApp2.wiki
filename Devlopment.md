@@ -3,40 +3,43 @@
 > [必要なソフトウェアのインストールと設定](Install-and-Setup) がまだの方は、先にそちらを行ってください。  
 > ここから先は環境構築が完了しているものとして話を進めます。
 
-あなた独自の WebApp (MyWebApp) の開発を進めるために、まずは環境を整えましょう。
-以下のディレクトリとファイルの内容を確認し、削除または更新を行ってください。
+## Directory tree
+
+以下が `git clone https://github.com/uupaa/WebApp2.git MyWebApp` コマンドを実行した直後のディレクトリ構造になります。
 
 ```
 ▾ MyWebApp/
-   ▸ .git/                 -> git clone や git init で作成されるファイルです
-                              このディレクトリをまるごと削除し、
-                              あなたが作成する MyWebApp 用の .git/ で置き換えます
-   ▾ app/
-     ▸ assets/             -> ここに静的なアセットを追加していきます
-     ▾ lib/
-         App.js
-         AppMain.js        -> WebAppのブートストラップコードを記述します
-         UserAgent.js
-       index.html          -> WebAppのスタートページです。必要に応じて変更します
-       bundle.js           -> rollup.js で作成する ESModules を利用できないブラウザ用に事前結合したファイルです
-   ▾ conf/
-       webapp2-nginx.conf  -> コンテナ用の nginx.conf です
-       webapp2-server.crt  -> サーバの自己署名証明書です
-       webapp2-server.csr  -> サーバの自己署名証明書です
-       webapp2-server.key  -> サーバの自己署名証明書です
-     .eslintignore         -> ESLint用の設定ファイルです。必要に応じて変更します
-     .eslintrc             -> ESLint用の設定ファイルです。必要に応じて変更します
-     .gitignore            -> Git用の設定ファイルです。必要に応じて変更します
-     .npmignore            -> npm用の設定ファイルです。必要に応じて変更します
-     Dockerfile            -> DockerImage用の設定ファイルです。必要に応じて変更します
-     package.json          -> npm用の設定ファイルです。必要に応じて変更します
-     README.md             -> 必要に応じて変更します
-     rollup.config.js      -> rollup.js用の設定ファイルです。必要に応じて変更します
+  .git
+  ▾ app/
+    ▾ assets/               # アセット置き場(CSS/画像/動画など)
+      ▾ modules/            # JSモジュール置き場
+          es6.polyfill.js   # ES6 polyfill用モジュール。IE11用
+          UserAgent.js      # 動作環境判別用モジュール
+    ▾ lib/
+        App.js
+        AppMain.js          # MyWebAppのブートストラップコード
+      index.html
+  ▾ conf/
+    webapp2-nginx.conf      # コンテナ用の nginx.conf
+    webapp2-server.crt      # サーバの自己署名証明書
+    webapp2-server.csr      # サーバの自己署名証明書
+    webapp2-server.key      # サーバの自己署名証明書
+  .eslintignore             # ESLint設定ファイル
+  .eslintrc                 # ESLint設定ファイル
+  .eslintrc.es5             # ESLint設定ファイル
+  .gitignore                # Git設定ファイル
+  .npmignore                # npm設定ファイル
+  .rollup.es5               # rollup設定ファイル
+  .rollup.es6               # rollup設定ファイル
+  Dockerfile                # DockerImage設定ファイル
+  package.json              # npm設定ファイル
+  README.md
 ```
 
-必要な処置が終わりましたら、 MyWebApp の肉付け(開発)を進めてください。
+.git ディレクトリを `rm -rf .git` で削除し、
+app/index.html の `<script>` をターゲットブラウザに合わせて[修正](index.html)してください。
 
-手始めに AppMain.js をエディタで開き、構造を把握してください。
+次に、AppMain.js をエディタで開き、構造を把握してください。
 
 ```js
 import { app } from "./App.js";
@@ -70,6 +73,7 @@ app.init(() => { // DOMContentLoaded でコールバックされます
 - [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
 
 `npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。ぜひ活用なさってください。
+
 
 
 
