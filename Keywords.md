@@ -38,17 +38,17 @@ Docker イメージは [DockerHub](https://hub.docker.com/) で公開されて�
 
 以下のブラウザで HTTP/2 を利用できます。
 
-| Browser | HTTP/2 |
-|--------|-----|
-| Chrome | :o: |
-| Chrome for Android | :o: |
-| Mac Safari 9+ | :o: |
-| Mobile Safari 9+ | :o:  |
-| Firefox 34+ | :o: |
-| Edge | :o: |
-| IE 11 (windows 10) | :o: |
+| Browser            | HTTP/2 |
+|--------------------|--------|
+| Chrome             | :o:    |
+| Chrome for Android | :o:    |
+| Mac Safari 9+      | :o:    |
+| Mobile Safari 9+   | :o:    |
+| Firefox 34+        | :o:    |
+| Edge               | :o:    |
+| IE 11 (windows 10) | :o:    |
 | IE 11 (windows 7/8.1) | :x: |
-| IE 8/9/10 | :x: |
+| IE 8/9/10          | :x:    |
 
 ## ESModules
 
@@ -58,14 +58,14 @@ import と export キーワードを使い、他の言語のようにプログ�
 
 [各ブラウザの実装状況](https://jakearchibald.com/2017/es-modules-in-browsers/)は以下のようになります。
 
-| Browser | Version | Shipped   | State        |
-|--------|----|-------|--------------|
-| Chrome | 60 | 2017/05 | experimental |
-| Chrome for Android | 60 | 2017/05 | experimental |
-| Mac Safari | 10.1 | 2017/03 | Stable |
-| Mobile Safari | 10.3 | 2017/03 | Stable  |
-| Firefox | 54 | 2017/06 | experimental |
-| Edge    | 15 |         | experimental |
+| Browser            | Version | type="module" | nomodule | Shipped | Current State |
+|--------------------|---------|---------------|----------|---------|---------------|
+| Chrome             | 60      | :o:           | :o:      | 2017/05 | experimental  |
+| Chrome for Android | 60      | :o:           | :o:      | 2017/05 | experimental  |
+| Mac Safari         | 10.1    | :o:           | :x:      | 2017/03 | Stable        |
+| Mobile Safari      | 10.3    | :o:           | :x:      | 2017/03 | Stable        |
+| Firefox            | 55      | :o:           | :o:      | 2017/06 | experimental  |
+| Edge               | 16?     | :o:           | :o:      | 2017/0? | experimental  |
 
 ## transpile
 
@@ -96,4 +96,5 @@ IE 11 のシェアは PC で 6%, PC+モバイルで 3% です([2017/05](http://g
 また、IE の開発は2015年で正式に終了し、IE はブラウザからランタイム(企業内アプリケーションを実行するための環境)に格下げになりました。
 
 WebApp/2 は IE 11 では利用できません。
+
 
