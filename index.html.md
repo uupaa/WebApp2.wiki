@@ -55,11 +55,11 @@ bundler.js は WebAppのコードを事前に単一のコードに結合した�
 
 ```html
 before:
-<script type="module" src="./lib/AppMain.js"></script>
-<script defer nomodule src="./bundle.js"></script>
+  <script type="module" src="./lib/AppMain.js"></script>
+  <script defer nomodule src="./bundle.js"></script>
 
 after:
-<script defer src="./bundle.js"></script>
+  <script defer src="./bundle.js"></script>
 ```
 
 ## IE 11
