@@ -21,19 +21,17 @@ ESModules 対応ブラウザにおける動作
 
 - `<script type="module" src="AppMain.js">`
     - サーバから AppMain.js を取得します。取得後に **実行します**
-
 - `<script nomodule src="bundler.js">`
-    - サーバから bundler.js を取得しません
+    - サーバから bundler.js を **取得しません**
 
 ESModules 非対応ブラウザにおける動作
 
 - `<script type="module" src="AppMain.js">`
     - サーバから AppMain.js を取得します。取得後に **実行しません**
-
 - `<script nomodule src="bundler.js">`
     - サーバから bundler.js を取得します。取得後に **実行します**
 
-過渡期のため `<script type="module">` はサポートするが `<script nomodule> はサポートしていないブラウザも存在します。
+過渡期のため `<script type="module">` はサポートするが `<script nomodule>` はサポートしていないブラウザも存在します。
 そのようなブラウザに対する対策として WebApp/2 では以下のコードで2重起動を抑止しています。
 
 ```js
@@ -48,9 +46,12 @@ if (typeof window.WebApp2 === "undefined") {  // avoid duplicate running
 
 ## bundler.js
 
-ファイルの読み込みパフォーマンスを測定した結果、1つに結合したファイルを読み込んだほうが良いと判断する場合もあると思います。
-そのような場合は `<script type="module" src="./lib/AppMain.js">` を削除し、bundle.js のみ使用してください。
-また、`<script defer nomodule src="bundler.js">` から nomodule 属性を削ってください。
+bundler.js は WebAppのコードを事前に単一のコードに結合したファイル(事前結合ファイル)です。
+
+ファイルの読み込みパフォーマンスを測定した結果、個別のファイルを読み込まず bundler.js ただ1つだけを読み込んだほうが良いと判断する場合もあると思います。
+
+そのような場合は `<script type="module" src="./lib/AppMain.js">` を削除し、 bundle.js を使用してください。
+また、 `<script defer nomodule src="bundler.js">` から nomodule 属性を削ってください。
 
 ```html
 before:
@@ -64,6 +65,8 @@ after:
 ## IE 11
 
 IE 11 に対応が不要なら `<script defer nomodule src="es6.polyfill.js">` を削ってください。
+
+es6.polyfill.js は古いブラウザに Map, WeakMap, Set 等を追加するためのものです。ES6 対応ブラウザでは不要です。
 
 ```html
 before:
