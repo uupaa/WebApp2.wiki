@@ -25,25 +25,37 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
     clone 直後は、このようなディレクトリ構成になります。
 
     ```
-    tree MyWebApp
-
-      ▾ MyWebApp/
-        ▾ app/                 # /usr/share/nginx/html/app としてコンテナ側から参照されるディレクトリです
-          ▾ assets/            # CSS/画像/動画など、静的なファイルを格納する場所です
-            ▾ modules/         # JSモジュール置き場です
-          ▾ lib/               # ESModules で書かれたコードを格納する場所です
-              App.js           # WebApp 全体から利用する変数と設定を管理するモジュールです
-              AppMain.js       # WebApp の Bootstrap ファイルです
-            bundle.js          # npm run bundle コマンドで作成する事前結合ファイルです
-            index.html         # スタートページです
-        ▾ conf/                # webapp2-nginx image 用の設定ファイルを設置する場所です
-            webapp2-nginx.conf # webapp2-nginx 用の nginx.conf です
-          Dockerfile           # webapp2-nginx 用の Dockerfile です
-          package.json         # npm 用の設定ファイルです
-          README.md
+    ▾ MyWebApp/
+      .git
+      ▾ app/                    # /usr/share/nginx/html/app としてコンテナ側から参照されるディレクトリです
+        ▾ assets/               # CSS/画像/動画など、静的なファイルを格納する場所です
+          ▾ modules/            # JSモジュール置き場です
+              es6.polyfill.js   # ES6 polyfill用モジュール。IE11用
+              UserAgent.js      # 動作環境判別用モジュール
+        ▾ lib/                  # ESModules で書かれたコードを格納する場所です
+            App.js              # WebApp 全体から利用する変数と設定を管理するモジュールです
+            AppMain.js          # WebApp の Bootstrap コードを格納するファイルです
+          bundle.js             # npm run bundle コマンドで作成する事前結合ファイルです
+          index.html            # スタートページです
+      ▾ conf/                   # webapp2-nginx image 用の設定ファイルを設置する場所です
+        webapp2-nginx.conf      # webapp2-nginx 用の nginx.conf です
+      .eslintignore             # ESLintの設定ファイルです
+      .eslintrc                 # ESLintの設定ファイルです
+      .eslintrc.es5             # ESLintの設定ファイルです
+      .gitignore                # Gitの設定ファイルです
+      .npmignore                # npmの設定ファイルです
+      .rollup.es5               # rollupの設定ファイルです
+      .rollup.es6               # rollupの設定ファイルです
+      Dockerfile                # webapp2-nginx(DockerImage) 用の Dockerfile です
+      package.json              # npmの設定ファイルです
+      README.md
     ```
 
-3. `cd MyWebApp` で MyWebApp ディレクトリに移動し、`npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
+3. `cd MyWebApp` で MyWebApp ディレクトリに移動し、.git ディレクトリを `rm -rf .git` で削除します。
+
+4.  app/index.html の `<script>` をターゲットブラウザに合わせて[修正](index.html)します。
+
+5. `npm run create:server:certificate` でサーバの[自己署名証明書](Self-signed-certificate)を作成/更新します。以下のコマンドが展開され実行されます。作成したファイルは conf/ ディレクトリに格納されます
 
     ```sh
     openssl genrsa -out webapp2-server.key 2048
@@ -51,10 +63,10 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
     openssl x509 -in webapp2-server.csr -days 3650 -req -signkey webapp2-server.key > webapp2-server.crt
     ```
 
-4. MyWebApp ディレクトリで DockerImage を作成します。以下のリンクからイメージの作成を行ってください
+6. MyWebApp ディレクトリで DockerImage を作成します。以下のリンクからイメージの作成を行ってください
     - [webapp2-nginx](webapp2-nginx#create-image)
 
-5. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
+7. 必要に応じて conf/webapp2-nginx.conf を編集します。この手順は省略可能です。
    デフォルトのHTTP/2の設定は以下のようになっています
 
     ```nginx
@@ -78,4 +90,28 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
 Chrome を起動し、 https://localhost/app/ にアクセスしてみてください。
 
 警告画面が表示された場合は [自己署名証明書使用時にブラウザに警告が表示される問題について](Self-signed-certificate#problem)を参照してください。
+
+
+## ホストOSを使った開発
+
+開発初期段階ではコンテナを使って実装を進めるよりも、ホストOS(mac)上で開発を進めたほうが効率が良いでしょう。
+
+例えば以下のようにします。
+
+- nginx.conf の設定
+    - `/usr/local/etc/nginx/nginx.conf` を [mac nginx.conf](nginx.conf#mac) を参考に設定し、 webapp2-nginx.conf とほぼ同じ構成になるようにします
+    - 設定が終わったら `sudo nginx -t` でテストし問題が無いことを確認します
+- `sudo nginx` で nginx を 80/443 ポートで起動し開発を進めます
+- `sudo nginx -s stop` で nginx を停止できます
+
+ある程度実装が固まってきたら、 [webapp2-nginx](webapp2-nginx) イメージを使ってコンテナ上でも開発を進められるようになるでしょう。
+
+## コンテナを使った開発
+
+コンテナでの開発は、以下のコマンドを多用することになると思います。
+
+- [npm start](npm-run#npm-run-startapp) でコンテナ起動
+- [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
+
+`npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。
 
