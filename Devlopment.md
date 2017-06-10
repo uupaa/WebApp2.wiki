@@ -21,9 +21,6 @@
       index.html
   ▾ conf/
     webapp2-nginx.conf      # コンテナ用の nginx.conf
-    webapp2-server.crt      # サーバの自己署名証明書
-    webapp2-server.csr      # サーバの自己署名証明書
-    webapp2-server.key      # サーバの自己署名証明書
   .eslintignore             # ESLint設定ファイル
   .eslintrc                 # ESLint設定ファイル
   .eslintrc.es5             # ESLint設定ファイル
