@@ -39,7 +39,7 @@
 .git ディレクトリを `rm -rf .git` で削除し、
 app/index.html の `<script>` をターゲットブラウザに合わせて[修正](index.html)してください。
 
-次に、AppMain.js をエディタで開き、構造を把握してください。
+AppMain.js をエディタで開き構造を把握し、肉付けを行ってください。
 
 ```js
 import { app } from "./App.js";
@@ -72,9 +72,4 @@ app.init(() => { // DOMContentLoaded でコールバックされます
 - [npm start](npm-run#npm-run-startapp) でコンテナ起動
 - [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
 
-`npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。ぜひ活用なさってください。
-
-
-
-
-
+`npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。
