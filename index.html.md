@@ -96,7 +96,7 @@ after:
 
       ```html
       <script type="module" src="./lib/AppMain.js"></script>
-      <script defer nomodule src="./assets/modules/es6.polyfill.js">
+      <script defer nomodule src="./assets/modules/es6.polyfill.js"></script>
       <script defer nomodule src="./bundle.js"></script>
       ```
 
