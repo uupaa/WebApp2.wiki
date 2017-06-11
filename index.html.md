@@ -17,14 +17,14 @@ app/index.html の初期状態は以下のようになっています。
 
 `<script>` の `type="module"`, `nomodule` 属性は ESModules で追加された新しい属性です。
 
-ESModules 対応ブラウザにおける動作
+[ESModules 対応ブラウザ](Keywords#esmodules)における動作
 
 - `<script type="module" src="AppMain.js">`
     - サーバから AppMain.js を取得します。取得後に **実行します**
 - `<script nomodule src="bundler.js">`
     - サーバから bundler.js を **取得しません**
 
-ESModules 非対応ブラウザにおける動作
+[ESModules 非対応ブラウザ](Keywords#esmodules)における動作
 
 - `<script type="module" src="AppMain.js">`
     - サーバから AppMain.js を取得します。取得後に **実行しません**
