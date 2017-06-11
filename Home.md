@@ -66,7 +66,7 @@ HTTP/2 と ESModule の準備が整った事で、それらを組み合わせた
 | Module System        | CommonJS, UMD,<br>AMD                  | CommonJS, UMD,<br>~~AMD~~, ESModules | ESModules |
 | Linter               | ESLint, TSLint                         | →               | ESLint |
 
-rollup.js を使うと、ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを[混在することもできます](rollup.js#migration)。
+rollup.js を使うと、ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを[混在することもできます](rollup.js#overview)。
 
 ## Pros/Cons
 
