@@ -108,10 +108,9 @@ Chrome を起動し、 https://localhost/app/ にアクセスしてみてくだ�
 
 ## コンテナを使った開発
 
-コンテナでの開発は、以下のコマンドを多用することになると思います。
+以下のコマンドでコンテナの起動と停止を行えます。
 
-- [npm start](npm-run#npm-run-startapp) でコンテナ起動
-- [npm stop](npm-run#npm-run-stopapp) でコンテナ停止
-
-`npm run` で利用可能な [npm run](npm-run) コマンドの一覧が表示されます。
+- [npm start](npm-run#npm-run-start) でコンテナ起動
+- [npm stop](npm-run#npm-run-stop) でコンテナ停止
+- [npm restart](npm-run#npm-run-restart) でコンテナ停止
 
