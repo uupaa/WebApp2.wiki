@@ -110,7 +110,7 @@ Chrome を起動し、 https://localhost/app/ にアクセスしてみてくだ�
 
 以下のコマンドでコンテナの起動と停止を行えます。
 
-- [npm start](npm-run#npm-run-start) でコンテナ起動
-- [npm stop](npm-run#npm-run-stop) でコンテナ停止
-- [npm restart](npm-run#npm-run-restart) でコンテナ停止
+- [npm start](npm-run#npm-start) でコンテナ起動
+- [npm stop](npm-run#npm-stop) でコンテナ停止
+- [npm restart](npm-run#npm-restart) でコンテナ停止
 
