@@ -52,20 +52,19 @@ HTTPS の利用はほぼ義務化されています。そして HTTP/2 も現場
 ## Migrate to WebApp/2
 
 HTTP/2 と ESModule の準備が整った事で、それらを組み合わせた WebApp/2 も実用可能な段階に突入しました。
+ただ、これまでの開発(**before**)とESModulesを使った開発(**after**)には大きな隔たりがあるため、移行(**migration**)する方法も必要です。
 
-しかし、これまでの開発(**before**)とESModulesを使った開発(**after**)には大きな隔たりがあるため、移行(**migration**)する方法も必要です。WebApp/2 では次のように定義しています。
-
-|                      | before                                   | migration        | after                   |
-|----------------------|------------------------------------------|------------------|-------------------------|
-| Protocol             | HTTP, HTTPS                              | HTTPS, HTTP/2    | HTTP/2                  |
-| Debug proxy          | Charles 3/4                              | Charles 4        | → |
-| Browser              | Chrome, Safari,<br>Firefox, Edge, IE9/11 | Chrome, Safari,<br>Firefox, Edge, [~~IE11~~](rollup.js#migration) | Chrome, Safari,<br>Firefox, Edge |
-| Transpiler           | Babel, Browserify                        | rollup.js + plugin | → |
-| Bundler              | gulp, webpack,<br>Browserify             | rollup.js + plugin | → |
-| CSS Transpiler       | Sass, PostCSS, etc...                    | →               | → |
-| Code Syntax          | ES5, ES6, FlowType,<br>TypeScript        | →               | ES6<br>([混在も可能](rollup.js#migration)) |
-| Module System        | CommonJS, AMD, UMD                       | ESModules,<br>CommonJS | ESModules |
-| Linter               | ESLint, TSLint                           | →               | ESLint |
+|                      | before                                 | migration        | after                   |
+|----------------------|----------------------------------------|------------------|-------------------------|
+| Protocol             | HTTP, HTTPS                            | HTTPS, HTTP/2    | →                      |
+| Debug proxy          | Charles 3/4                            | Charles 4        | →                      |
+| Browser              | Chrome, Safari,<br>Firefox, Edge, IE11 | Chrome, Safari,<br>Firefox, Edge, [~~IE11~~](rollup.js#migration) | Chrome, Safari,<br>Firefox, Edge |
+| Transpiler           | Babel, Browserify                      | rollup.js + plugin | → |
+| Bundler              | gulp, webpack,<br>Browserify           | rollup.js + plugin | → |
+| CSS Transpiler       | Sass, PostCSS, etc...                  | →               | → |
+| Code Syntax          | ES5, ES6, FlowType,<br>TypeScript      | →               | ES6<br>([混在も可能](rollup.js#migration)) |
+| Module System        | CommonJS, UMD,<br>AMD                  | CommonJS, UMD,<br>ESModules | ESModules |
+| Linter               | ESLint, TSLint                         | →               | ESLint |
 
 rollup.js を使うと、ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを[混在することもできます](rollup.js#migration)。
 
@@ -74,7 +73,7 @@ rollup.js を使うと、ES6+ESModules で書かれたコードと ES5, ES6, Typ
 WebApp/2 は HTTP/2 と ES6/ESModules を採用することで、開発者が抱えていた復数の問題を同時に解決します。
 
 - ESModules は ECMAScript で標準化された仕様です。流行り廃りとは一定の距離をおけるようになります
-- とりあえず開発を始められます。WebApp/2にはrollup.jsが同梱されているためビルドパイプラインで悩む必要はありません
+- とりあえず開発を始められます。WebApp/2にはrollup.jsが同梱されているため bundler や transpiler で悩む必要はありません
 - コンテナを使うことで、考えなければならない事を減らせます
 
 これまでのような多数の部品で組まれた(異様に作り込まれた)パイプラインやビルド周りはあっという間に負債化します。
