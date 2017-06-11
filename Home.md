@@ -56,14 +56,14 @@ HTTP/2 と ESModule の準備が整った事で、それらを組み合わせた
 
 |                      | before                                 | migration        | after                   |
 |----------------------|----------------------------------------|------------------|-------------------------|
-| Protocol             | HTTP, HTTPS                            | HTTPS, HTTP/2    | →                      |
+| Protocol             | HTTP, HTTPS                            | ~~HTTP~~, HTTPS, HTTP/2    | HTTPS, HTTP/2 |
 | Debug proxy          | Charles 3/4                            | Charles 4        | →                      |
 | Browser              | Chrome, Safari,<br>Firefox, Edge, IE11 | Chrome, Safari,<br>Firefox, Edge, [~~IE11~~](rollup.js#migration) | Chrome, Safari,<br>Firefox, Edge |
-| Transpiler           | Babel, Browserify                      | rollup.js + plugin | → |
-| Bundler              | gulp, webpack,<br>Browserify           | rollup.js + plugin | → |
+| Transpiler           | Babel, Browserify                      | ~~Babel~~, ~~Browserify~~,<br>rollup.js + plugin | rollup.js + plugin |
+| Bundler              | gulp, webpack,<br>Browserify           | gulp, webpack,<br>~~Browserify~~,<br>rollup.js + plugin | rollup.js + plugin |
 | CSS Transpiler       | Sass, PostCSS, etc...                  | →               | → |
 | Code Syntax          | ES5, ES6, FlowType,<br>TypeScript      | →               | ES6<br>([混在も可能](rollup.js#migration)) |
-| Module System        | CommonJS, UMD,<br>AMD                  | CommonJS, UMD,<br>ESModules | ESModules |
+| Module System        | CommonJS, UMD,<br>AMD                  | CommonJS, UMD,<br>~~AMD~~, ESModules | ESModules |
 | Linter               | ESLint, TSLint                         | →               | ESLint |
 
 rollup.js を使うと、ES6+ESModules で書かれたコードと ES5, ES6, TypeScript, ES6+FlowType なコードを[混在することもできます](rollup.js#migration)。
