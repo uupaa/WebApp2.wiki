@@ -19,6 +19,7 @@
   - [npm run bundle](npm-run#npm-run-bundle)
   - [npm run watch](npm-run#npm-run-watch)
   - [npm run unwatch](npm-run#npm-run-unwatch)
+  - [npm run zip](npm-run#npm-run-zip)
   - [npm run eslint](npm-run#npm-run-zip)
 - [Distribution](Distribution)
   - [npm run zip](npm-run#npm-run-zip)
