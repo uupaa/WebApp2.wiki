@@ -11,8 +11,8 @@
 | `npm run bundle`        | app/bundle.js を作成します |
 | `npm run watch`         | app/lib 以下を監視します |
 | `npm run unwatch`       | app/lib 以下の監視を止めます |
-| `npm run zip`           | 開発環境一式を zip に固めます |
 | `npm run eslint`        | ESLint で app/lib 以下のチェックを行います |
+| `npm run zip`           | 開発環境一式を zip に固めます |
 
 ## npm run create:server:certificate
 
