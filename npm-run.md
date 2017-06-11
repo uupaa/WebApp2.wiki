@@ -54,12 +54,12 @@ app/lib 以下を監視します。
 
 app/lib 以下の監視を止めます。
 
+## npm run eslint
+
+ESLint で app/lib 以下のチェックを行います。
+
 ## npm run zip
 
 開発環境一式を zip に固めます。
 
 .git ディレクトリと、 node_modules ディレクトリは含まれません。
-
-## npm run eslint
-
-ESLint で app/lib 以下のチェックを行います。
