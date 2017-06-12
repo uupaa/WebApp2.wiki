@@ -52,38 +52,7 @@ Docker イメージは [DockerHub](https://hub.docker.com/) で公開されて�
 
 ## ESModules
 
-ESModules([import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import) / [export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export)) は、ES6 で追加された仕様です。
-
-import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
-
-ESModules をサポートするブラウザでは、[`<script type="module">`](#script-typemodule) と [`<script nomodule>`](#script-nomodule) 属性への対応も追加されています。
-
-### script type="module"
-
-`<script type="module">` は、ESModules のために追加された仕様です。ESModules をサポートするブラウザは type="module" 属性が設定されている script 要素を読み込み実行します。
-
-| Browser            | Version | type="module" |
-|--------------------|---------|---------------|
-| Chrome             | 60      | :o:           |
-| Chrome for Android | 60      | :o:           |
-| Mac Safari         | 10.1    | :o:           |
-| Mobile Safari      | 10.3    | :o:           |
-| Firefox            | 55      | :o:           |
-| Edge               | 16      | :o: (maybe)   |
-
-
-### script nomodule
-
-`<script nomodule>` は、ESModules のために追加された仕様です。ESModules をサポートするブラウザは nomodule 属性が設定されている script 要素を読み込まず、実行もしません。
-
-| Browser            | Version | nomodule |
-|--------------------|---------|----------|
-| Chrome             | 60      | :o:      |
-| Chrome for Android | 60      | :o:      |
-| Mac Safari         | 10.1    | :x:      |
-| Mobile Safari      | 10.3    | :x:      |
-| Firefox            | 55      | :o:      |
-| Edge               | 16      | :o: (maybe)  |
+[ESModules](ESModules) を参照してください。
 
 ## transpile
 
