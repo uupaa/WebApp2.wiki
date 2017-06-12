@@ -41,5 +41,7 @@
   - [CORS](CORS)
   - [FAQ](FAQ)
 - [Keywords](Keywords)
+  - [type="module"](Keywords#type-module)
+  - [nomodule](Keywords#nomodule)
   - [Self-signed certificate](Self-signed-certificate)
  
