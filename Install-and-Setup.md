@@ -16,7 +16,7 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
     | [ESLint](ESLint#install)        | 必要   |        |        |
     | [rollup.js](rollup.js#install)  | 必要   |        |        |
 
-2. 次に WebApp/2 のコピーを取得し、名前を付けます(ここでは MyWebApp としています)
+2. 次に WebApp/2 のコピーを取得します(ここでは MyWebApp と別名をつけて clone しています)
 
     ```sh
     git clone https://github.com/uupaa/WebApp2.git MyWebApp
@@ -40,12 +40,12 @@ WebApp/2 は mac 上での開発を想定しています。他の OS で開発�
       ▾ conf/                   # webapp2-nginx image 用の設定ファイルを設置する場所です
         webapp2-nginx.conf      # webapp2-nginx 用の nginx.conf です
       .eslintignore             # ESLintの設定ファイルです
-      .eslintrc                 # ESLintの設定ファイルです
-      .eslintrc.es5             # ESLintの設定ファイルです
+      .eslintrc                 # ES6用のESLintの設定ファイルです
+      .eslintrc.es5.json        # ES5用のESLintの設定ファイルです
       .gitignore                # Gitの設定ファイルです
       .npmignore                # npmの設定ファイルです
-      .rollup.es5               # rollupの設定ファイルです
-      .rollup.es6               # rollupの設定ファイルです
+      .rollup.es5.js            # ES5用のrollupの設定ファイルです
+      .rollup.es6.js            # ES6用のrollupの設定ファイルです
       Dockerfile                # webapp2-nginx(DockerImage) 用の Dockerfile です
       package.json              # npmの設定ファイルです
       README.md
