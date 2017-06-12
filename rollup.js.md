@@ -44,11 +44,11 @@ npm i -D rollup-plugin-typescript2    # TypeScript 用のプラグインをイ�
 npm i -D rollup-plugin-flow           # Flow type 用のプラグインをインストールします
 ```
 
-独自にプラグインをインストールした場合は、後述する `.rollup.es6` や `.rollup.es5` ファイルにも設定を追加してください。
+独自にプラグインをインストールした場合は、後述する `.rollup.es6.js` や `.rollup.es5.js` ファイルにも設定を追加してください。
 
 ## Configuration file
 
-WebApp/2 には 2つの設定ファイル( `.rollup.es6`, `.rollup.es5` )が同梱されています。
+WebApp/2 には 2つの設定ファイル( `.rollup.es6.js`, `.rollup.es5.js` )が同梱されています。
 
 ### ES6 bundle setting
 
@@ -113,7 +113,7 @@ export default {
     resolve({ jsnext: true }),
     commonjs(),
     buble(), // ES6 -> ES5
-    eslint({ configFile: path.resolve("./.eslintrc.es5") }),
+    eslint({ configFile: path.resolve("./.eslintrc.es5.json") }),
     cleanup(),
     license({
       banner: "Copyright 2017 @uupaa",
