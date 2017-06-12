@@ -56,16 +56,34 @@ ESModules([import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Referenc
 
 import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
 
-[各ブラウザの実装状況](https://jakearchibald.com/2017/es-modules-in-browsers/)は以下のようになります。
+ESModules をサポートするブラウザでは、[`<script type="module">`](#script-type=module) と [`<script nomodule>`](#script-nomodule) 属性への対応も追加されています。
 
-| Browser            | Version | type="module" | nomodule | Shipped | Current State |
-|--------------------|---------|---------------|----------|---------|---------------|
-| Chrome             | 60      | :o:           | :o:      | 2017/05 | experimental  |
-| Chrome for Android | 60      | :o:           | :o:      | 2017/05 | experimental  |
-| Mac Safari         | 10.1    | :o:           | :x:      | 2017/03 | Stable        |
-| Mobile Safari      | 10.3    | :o:           | :x:      | 2017/03 | Stable        |
-| Firefox            | 55      | :o:           | :o:      | 2017/06 | experimental  |
-| Edge               | 16?     | :o:           | :o:      | 2017/0? | experimental  |
+### script type="module"
+
+`<script type="module">` は、ESModules のために追加された仕様です。ESModules をサポートするブラウザは type="module" 属性が設定されている script 要素を読み込み実行します。
+
+| Browser            | Version | type="module" |
+|--------------------|---------|---------------|
+| Chrome             | 60      | :o:           |
+| Chrome for Android | 60      | :o:           |
+| Mac Safari         | 10.1    | :o:           |
+| Mobile Safari      | 10.3    | :o:           |
+| Firefox            | 55      | :o:           |
+| Edge               | 16      | :o: (maybe)   |
+
+
+### script nomodule
+
+`<script nomodule>` は、ESModules のために追加された仕様です。ESModules をサポートするブラウザは nomodule 属性が設定されている script 要素を読み込まず、実行もしません。
+
+| Browser            | Version | nomodule |
+|--------------------|---------|----------|
+| Chrome             | 60      | :o:      |
+| Chrome for Android | 60      | :o:      |
+| Mac Safari         | 10.1    | :x:      |
+| Mobile Safari      | 10.3    | :x:      |
+| Firefox            | 55      | :o:      |
+| Edge               | 16      | :o: (maybe)  |
 
 ## transpile
 
@@ -90,5 +108,6 @@ IE11は開発終了によりランタイムになりました。
 
 IE 11 のシェアは PC で 6%, PC+モバイルで 3% です([2017/05](http://gs.statcounter.com/browser-version-partially-combined-market-share#monthly-201604-201704))。この値は企業内からの利用が主で、今後も減少し続けます。
 また、IE の開発は2015年で正式に終了し、IE はブラウザからランタイム(企業内アプリケーションを実行するための環境)に格下げになりました。
+
 
 
