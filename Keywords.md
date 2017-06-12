@@ -56,7 +56,7 @@ ESModules([import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Referenc
 
 import と export キーワードを使い、他の言語のようにプログラミングが可能になります。
 
-ESModules をサポートするブラウザでは、[`<script type="module">`](#script-type=module) と [`<script nomodule>`](#script-nomodule) 属性への対応も追加されています。
+ESModules をサポートするブラウザでは、[`<script type="module">`](#script-typemodule) と [`<script nomodule>`](#script-nomodule) 属性への対応も追加されています。
 
 ### script type="module"
 
