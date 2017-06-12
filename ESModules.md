@@ -22,7 +22,7 @@ ESModules をサポートするブラウザは `<script type="module">`, `<scrip
     - [適切なMimeType](https://html.spec.whatwg.org/multipage/scripting.html#javascript-mime-type)がレスポンスヘッダで与えられない場合は実行に失敗します
 - `<script nomodule>` は ESModules のために追加された仕様です。ESModules をサポートするブラウザは nomodule 属性が設定されている script 要素を読み込まず、実行もしません。
 
-| Browser            | Version    | import /<br>export | type="module" | nomodule |
+| Browser            | Version    | import / export | type="module" | nomodule |
 |--------------------|------------|--------------------|---------------|----------|
 | Chrome             | 60         | :o:                | :o:           | :o:      |
 | Chrome for Android | 60         | :o:                | :o:           | :o:      |
