@@ -105,6 +105,17 @@ named export を使い export することができます。
 }
 ```
 
+`export { keyword, ... }` の形でまとめて export もできます。
+
+```js
+{ // lib.js
+  let foo = 1;
+  function bar() {}
+
+  export { foo, bar };
+}
+```
+
 ### unexported
 
 モジュール内部で完結している場合は、export を省略できます。
