@@ -83,6 +83,13 @@ import { default as lib } from "./lib.js"; // function foo を lib という名�
 console.log(lib()); // -> "foo"
 ```
 
+以下のコードは構文エラーになります。 `export default` と `let`, `const`, `var` は一緒に使えません。
+
+```js
+export default let 1;    // -> ERROR
+export default const 1;  // -> ERROR
+export default var 1;    // -> ERROR
+```
 
 ### named export
 
