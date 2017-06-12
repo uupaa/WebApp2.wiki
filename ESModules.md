@@ -56,39 +56,37 @@ import { foo } from "http://example.com/bar.js";  -> OK
 
 ### default export
 
-`export default` は module の中に一つだけ記述できます。
 `export default` で宣言された関数は、app.js 内では lib という名前で export され、lib() で呼び出す事ができます。
 
 ```js
-// lib.js
-export default 1; // literal に限らず, object, array, function, class を export できます
+{ // lib.js
+  export default 1; // literal に限らず, object, array, function, class を export できます
+}
 
-// app.js
-import lib from "./lib.js"; // 1 を lib という名前で参照しています
-console.log(lib); // -> 1
+{ // app.js
+  import lib from "./lib.js"; // 1 を lib という名前で参照しています
+  console.log(lib); // -> 1
+}
 ```
 
 ```js
-// lib.js
-export default function foo() { console.log("foo"); } // 関数を export しています
+{ // lib.js
+  export default function foo() { console.log("foo"); } // 関数fooを default という名前で export しています
+}
 
-// app.js
-import lib from "./lib.js"; // function foo を lib という名前で参照しています
-console.log(lib()); // -> "foo"
-
-// { default as lib } と明示して書くこともできます
-
-// app.js
-import { default as lib } from "./lib.js"; // function foo を lib という名前で参照しています
-console.log(lib()); // -> "foo"
+{ // app.js
+  import lib from "./lib.js"; // default(function foo) を lib という名前で参照しています
+  console.log(lib()); // -> "foo"
+}
 ```
 
-以下のコードは構文エラーになります。 `export default` と `let`, `const`, `var` は一緒に使えません。
+`import lib from...` の部分は `import { default as lib } from ...` と書くこともできます。
 
 ```js
-export default let 1;    // -> ERROR
-export default const 1;  // -> ERROR
-export default var 1;    // -> ERROR
+{ // app.js
+  import { default as lib } from "./lib.js"; // default(function foo) を lib という名前で参照しています
+  console.log(lib()); // -> "foo"
+}
 ```
 
 ### named export
@@ -96,14 +94,15 @@ export default var 1;    // -> ERROR
 named export を使い export することができます。
 
 ```js
-// lib.js
-exports let foo = 1;
-exports function bar() {}
+{ // lib.js
+  exports let foo = 1;
+  exports function bar() {}
+}
 
-// app.js
-import { foo, bar } from "./lib.js";
-
-console.log(foo, bar); // -> 1, function bar
+{ // app.js
+  import { foo, bar } from "./lib.js";
+  console.log(foo, bar); // -> 1, function bar
+}
 ```
 
 ### unexported
@@ -111,13 +110,26 @@ console.log(foo, bar); // -> 1, function bar
 モジュール内部で完結している場合は、export を省略できます。
 
 ```js
-// lib.js
-document.body.style.backgroundColor = "red";
+{ // lib.js
+  document.body.style.backgroundColor = "red";
+}
 
-// app.js
-import "./lib.js";
+{ // app.js
+  import "./lib.js";
+}
 ```
 
+### Tips
 
+- `import name from "./lib.js"` 構文は default export 限定で使用できます。named export では、`import { name } from "./lib.js"` のように記述します
+- `import { name as localname } from "./lib.js"` のように as キーワードを使うと、そのスコープでは name を localname で参照できます
+- `export default` は module の中に一つだけ記述できます。復数あるとエラーになります
+- 以下のコードは構文エラーになります。 `export default` キーワードと `let`, `const`, `var` は一緒に使えません
+
+    ```js
+    export default let 1;    // -> ERROR
+    export default const 1;  // -> ERROR
+    export default var 1;    // -> ERROR
+    ```
 
 
