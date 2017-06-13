@@ -95,6 +95,7 @@ app.userAgent.onready は Document が利用可能なタイミングでコール
       };
     }
   }
+  export let app = new App();
 }
 
 { // WebApp2/app/lib/AppMain.js
