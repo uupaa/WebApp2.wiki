@@ -160,18 +160,18 @@ parseInt( app.userAgent.osVersion )    // -> 4
 - silk はベースとなるブラウザにより、webkit または chromium が true になります(どちらか一方のみtrueになります)
 - aosp は Android 4.4 未満に搭載されていた WebKit ベースのブラウザで true になります
 
-| browserName      | ie   | edge | firefox | chrome | safari | silk | aosp | webkit | chromium |
-|------------------|------|------|---------|--------|--------|------|------|--------|----------|
-| "IE"             | true |      |         |        |        |      |      |        |          |
-| "Edge"           |      | true |         |        |        |      |      |        |          |
-| "Firefox"        |      |      | true    |        |        |      |      |        |          |
-| "Chrome"         |      |      |         | true   |        |      |      |        | true     |
-| "Safari"         |      |      |         |        | true   |      |      | true   |          |
-| "Silk"           |      |      |         |        |        | true |      | true   | true     |
-| "AOSP"           |      |      |         |        |        |      | true | true   |          |
-| "WebKit"         |      |      |         |        |        |      |      | true   |          |
-| "Chrome for iOS" |      |      |         |        |        |      |      | true   |          |
-| ""               |      |      |         |        |        |      |      |        |          |
+| browserName      | ie   | edge | firefox | chrome | safari | silk | aosp | webkit | chromium | browserName      |
+|------------------|------|------|---------|--------|--------|------|------|--------|----------|------------------|
+| "IE"             | true |      |         |        |        |      |      |        |          | "IE"             |
+| "Edge"           |      | true |         |        |        |      |      |        |          | "Edge"           |
+| "Firefox"        |      |      | true    |        |        |      |      |        |          | "Firefox"        |
+| "Chrome"         |      |      |         | true   |        |      |      |        | true     | "Chrome"         |
+| "Safari"         |      |      |         |        | true   |      |      | true   |          | "Safari"         |
+| "Silk"           |      |      |         |        |        | true |      | true   | true     | "Silk"           |
+| "AOSP"           |      |      |         |        |        |      | true | true   |          | "AOSP"           |
+| "WebKit"         |      |      |         |        |        |      |      | true   |          | "WebKit"         |
+| "Chrome for iOS" |      |      |         |        |        |      |      | true   |          | "Chrome for iOS" |
+| ""               |      |      |         |        |        |      |      |        |          | ""               |
 
 ```js
 app.userAgent.safari // -> true
