@@ -8,6 +8,7 @@ app.userAgent は、[OS](#os),
 ```js
 import { app } from "./App.js";
 
+app.userAgent.cache            // -> { ios, mac, android, ... language }
 // --- OS ---
 app.userAgent.ios              // -> true
 app.userAgent.mac              // -> false
@@ -49,6 +50,51 @@ app.userAgent.net              // -> { type:String, effectiveType:String, downli
 app.userAgent.webview          // -> false
 app.userAgent.userAgent        // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
 app.userAgent.language         // -> "ja"
+```
+
+# Cache
+
+app.userAgent.cache は分析済みの情報を保持するオブジェクトを返します。
+
+```js
+app.userAgent.cache // -> {
+                    //    ios,
+                    //    mac,
+                    //    android,
+                    //    windows,
+                    //    osName,
+                    //    osVersion,
+                    //    ie,
+                    //    edge,
+                    //    firefox,
+                    //    chrome,
+                    //    safari,
+                    //    silk,
+                    //    aosp,
+                    //    webkit,
+                    //    chromium,
+                    //    baseBrowser,
+                    //    browserName,
+                    //    browserVersion,
+                    //    pc,
+                    //    mobile,
+                    //    browser,
+                    //    worker,
+                    //    node,
+                    //    nw,
+                    //    electron,
+                    //    ipod,
+                    //    ipad,
+                    //    iphone,
+                    //    kindle,
+                    //    deviceName,
+                    //    touch3D,
+                    //    gl,
+                    //    net,
+                    //    webview,
+                    //    userAgent,
+                    //    language,
+                    // }
 ```
 
 # OS
