@@ -83,17 +83,29 @@ app.userAgent.onready は Document が利用可能なタイミングでコール
 - document オブジェクトが存在しない Node.js や Worker 環境では即座にコールバックします
 
 ```js
-// WebApp2/app/lib/App.js
-class App {
-  constructor() {
-    this.userAgent = new UserAgent();       // app.userAgent:UserAgent
+{ // WebApp2/app/lib/App.js
+  class App {
+    constructor() {
+      this.userAgent = new UserAgent();       // app.userAgent:UserAgent
+    }
+    init(fn) {
+      this.userAgent.onready = () => {
+        this.userAgent.onready = null;
+        fn();
+      };
+    }
   }
-  init(fn) {
-    this.userAgent.onready = () => {
-      this.userAgent.onready = null;
-      fn();
-    };
-  }
+}
+
+{ // WebApp2/app/lib/AppMain.js
+  import { app } from "./App.js";
+
+  app.verbose = 2;
+  app.debug = 2;
+  app.init(() => {
+    console.log("Hello WebApp/2");
+    console.log(JSON.stringify(app.userAgent.cache, null, 2));
+  });
 }
 ```
 
