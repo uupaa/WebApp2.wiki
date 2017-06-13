@@ -3,7 +3,7 @@ app.userAgent は、[OS](#os),
 [Runtime](#runtime),
 [Device](#device),
 [WebView](#webview),
-[WebGL](#webgl) に関する情報を保持しているオブジェクトです。
+[WebGL](#webgl), [Network](#network) に関する情報を保持しているオブジェクトです。
 
 ```js
 import { app } from "./App.js";
@@ -43,14 +43,12 @@ app.userAgent.iphone           // -> true
 app.userAgent.kindle           // -> false
 app.userAgent.deviceName       // -> "iPhone 5"
 app.userAgent.touch3D          // -> false
-// --- WebView ---
-app.userAgent.webview          // -> false
-// --- WebGL ---
-app.userAgent.gl               // -> { type:"webgl", version:"...", vendor:"..." renderer:"...", maxTextureSize:4096 }
 // --- Other ---
+app.userAgent.gl               // -> { type:"webgl", version:"...", vendor:"..." renderer:"...", maxTextureSize:4096 }
+app.userAgent.net              // -> { type:String, effectiveType:String, downlinkMax:Number, downlink:Number, rtt:Number }
+app.userAgent.webview          // -> false
 app.userAgent.userAgent        // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
 app.userAgent.language         // -> "ja"
-app.userAgent.esVersion        // -> 6
 ```
 
 # OS
@@ -262,6 +260,8 @@ app.userAgent.deviceName // -> "iPhone 5s"
 | iPhone 4             | "iPhone 4"       | ->                  |
 | iPhone 3GS           | "iPhone 3GS"     | ->                  |
 | iPhone 3G            | "iPhone 3G"      | ->                  |
+| iPad Pro 12.9        | "iPad Pro 12.9"  | ->                  |
+| iPad Pro 10.5        | "iPad Pro 10.5"  | ->                  |
 | iPad Pro 9.7         | "iPad Pro 9.7"   | ->                  |
 | iPad Pro             | "iPad Pro"       | ->                  |
 | iPad Air 2           | "iPad Air 2"     | ->                  |
@@ -339,6 +339,31 @@ app.userAgent.gl // -> {
                  // }
 ```
 
+# Network
+
+Network に関する現在の情報を返します。
+
+戻り値の詳細は http://wicg.github.io/netinfo/ を参照してください。
+
+```js
+app.userAgent.net // -> {
+                  //   type:           "unknown",
+                  //   effectiveType:  "",
+                  //   downlinkMax:    0,
+                  //   downlink:       0,
+                  //   rtt:            0,
+                  // }
+```
+
+downlink と rtt の値が変化した際に通知を受け取るには `app.userAgent.onnetworkchange = (event) => {}` を使用します。
+
+```js
+app.userAgent.onnetworkchange = (event) => {
+  console.dir( app.userAgent.net ); // 変化後の値をdump
+};
+```
+
+
 # Other
 
 ## app.userAgent.userAgent
@@ -364,21 +389,9 @@ app.userAgent.userAgent // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JW
 app.userAgent.language // -> "en"
 ```
 
-## app.userAgent.esVersion
-
-ECMAScript の version を返します。
-
-- String.raw をサポートしている環境なら 6 を返します
-- Object.keys をサポートしている環境なら 5 を返します
-- それ以外なら 3 を返します
-
-```js
-app.userAgen.esVersion // -> 6
-```
-
 ## app.userAgent.has
 
-app.userAgent.has(**property**:String):Boolean は、property が存在する場合に true を返します。
+app.userAgent.has(**property**:String):Boolean は property が存在する場合に true を返します。
 
 ```js
 app.userAgent.osName               // -> "Android"
@@ -389,7 +402,7 @@ app.userAgent.has("osName");       // -> true
 
 ## app.userAgent.get
 
-app.userAgent.get(**property**:String):Any は、property が存在する場合に対応する value を返します。
+app.userAgent.get(**property**:String):Any は property が存在する場合に、対応する value を返します。
 
 ```js
 app.userAgent.osName               // -> "Android"
@@ -398,4 +411,5 @@ app.userAgent.osVersion            // -> "4.4.0"
 app.userAgent.get("osName");       // -> "Android"
 app.userAgent.get("osVersion");    // -> "4.4.0"
 ```
+
 
