@@ -61,42 +61,12 @@ app.userAgent.cache は分析済みの情報を保持するオブジェクトを
 
 ```js
 app.userAgent.cache // -> {
-                    //    ios,
-                    //    mac,
-                    //    android,
-                    //    windows,
-                    //    osName,
-                    //    osVersion,
-                    //    ie,
-                    //    edge,
-                    //    firefox,
-                    //    chrome,
-                    //    safari,
-                    //    silk,
-                    //    aosp,
-                    //    webkit,
-                    //    chromium,
-                    //    baseBrowser,
-                    //    browserName,
-                    //    browserVersion,
-                    //    pc,
-                    //    mobile,
-                    //    browser,
-                    //    worker,
-                    //    node,
-                    //    nw,
-                    //    electron,
-                    //    ipod,
-                    //    ipad,
-                    //    iphone,
-                    //    kindle,
-                    //    deviceName,
-                    //    touch3D,
-                    //    gl,
-                    //    net,
-                    //    webview,
-                    //    userAgent,
-                    //    language,
+                    //    ios, mac, android, windows, osName, osVersion,
+                    //    ie, edge, firefox, chrome, safari, silk, aosp, webkit,
+                    //    chromium, baseBrowser, browserName, browserVersion,
+                    //    pc, mobile, browser, worker, node, nw, electron,
+                    //    ipod, ipad, iphone, kindle, deviceName, touch3D,
+                    //    gl, net, webview, userAgent, language,
                     // }
 ```
 
@@ -477,5 +447,6 @@ app.userAgent.osVersion            // -> "4.4.0"
 app.userAgent.get("osName");       // -> "Android"
 app.userAgent.get("osVersion");    // -> "4.4.0"
 ```
+
 
 
