@@ -89,7 +89,7 @@ class App {
     this.userAgent = new UserAgent();       // app.userAgent:UserAgent
   }
   init(fn) {
-    this.userAgent.onready = () => {        // callback DOMContentLoaded or window.onload fire/fired
+    this.userAgent.onready = () => {
       this.userAgent.onready = null;
       fn();
     };
