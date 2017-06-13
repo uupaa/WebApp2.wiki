@@ -83,10 +83,18 @@ app.userAgent.onready は Document が利用可能なタイミングでコール
 - document オブジェクトが存在しない Node.js や Worker 環境では即座にコールバックします
 
 ```js
-app.userAgent.onready = () => {
-  app.userAgent.onready = null;
-  console.log("DOMContentLoaded or window.onload");
-};
+// WebApp2/app/lib/App.js
+class App {
+  constructor() {
+    this.userAgent = new UserAgent();       // app.userAgent:UserAgent
+  }
+  init(fn) {
+    this.userAgent.onready = () => {        // callback DOMContentLoaded or window.onload fire/fired
+      this.userAgent.onready = null;
+      fn();
+    };
+  }
+}
 ```
 
 
