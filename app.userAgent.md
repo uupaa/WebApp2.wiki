@@ -1,9 +1,12 @@
-app.userAgent は、[OS](#os),
+app.userAgent は、UserAgent の動作環境に関する情報を提供する UserAgent class のインスタンスです。
+
+[Document](#document),
+[OS](#os),
 [Browser](#browser),
 [Runtime](#runtime),
 [Device](#device),
 [WebView](#webview),
-[WebGL](#webgl), [Network](#network) に関する情報を保持しているオブジェクトです。
+[WebGL](#webgl), [Network](#network) に関する情報を提供します。
 
 ```js
 import { app } from "./App.js";
@@ -97,8 +100,25 @@ app.userAgent.cache // -> {
                     // }
 ```
 
-# OS
+# Document
 
+## app.userAgent.onready
+
+app.userAgent.onready は Document が利用可能なタイミングでコールバックする関数(**fn**)を登録できます。document.addEventListener("DOMContentLoaded", fn) または window.onload = fn; 相当の機能として利用できます。
+
+- document オブジェクトが存在する ブラウザ や NW.js, Electron といった環境では `/interactive|complete/.test(document.readyState) === true` が成立したタイミングでコールバックします
+    - `app.userAgent.onready = fn` を実行時に既に成立していた場合は即座にコールバックします
+- document オブジェクトが存在しない Node.js や Worker 環境では、即座にコールバックします。
+
+```js
+app.userAgent.onready = () => {
+  app.userAgent.onready = null;
+  console.log("DOMContentLoaded or window.onload");
+};
+```
+
+
+# OS
 
 ## app.userAgent.ios
 ## app.userAgent.mac
