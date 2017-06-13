@@ -74,9 +74,11 @@ app.userAgent.cache // -> {
 
 ## app.userAgent.onready
 
-app.userAgent.onready は Document が利用可能なタイミングでコールバックする関数を登録できます。`document.addEventListener("DOMContentLoaded", callbackFunction)` または `window.onload = callbackFunction` 相当の機能として利用できます。
+app.userAgent.onready は Document が利用可能なタイミングでコールバックする関数を登録できます。
 
-- document オブジェクトが存在する ブラウザ や NW.js, Electron といった環境では `/interactive|complete/.test(document.readyState) === true` が成立したタイミングで非同期にコールバックします
+`document.addEventListener("DOMContentLoaded", callbackFunction)` または `window.onload = callbackFunction` 相当の機能として利用できます。
+
+- document オブジェクトが存在する ブラウザ や NW.js, Electron といった環境では `document.readyState` が interactive または complete になったタイミングでコールバックします
     - `app.userAgent.onready = callbackFunction` 実行時に、 `document.readyState` が既に interactive または complete になっている場合は即座にコールバックします
 - document オブジェクトが存在しない Node.js や Worker 環境では即座にコールバックします
 
