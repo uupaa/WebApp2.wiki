@@ -105,3 +105,26 @@ require("webapp2-node-tools").module.copy([
 `{ from: "https://github.com/owner/repo/blob/master/package.json#xx_es6js" }` とすると、
 es6js の代わりに xx_es6js プロパティを参照するように指定も可能です。
 
+## 特定 Version を取得する
+
+最新のバージョンではなく、特定のバージョンの外部モジュールを取得するには以下のようにします。
+
+> 前提として、npm で過去のバージョンのモジュールが提供されている物として説明します。
+
+1. package.json の devDependencies にバージョンを明記し、 `npm i` で npm モジュールをローカルに取得します
+
+    ```json
+    "devDependencies": {
+      "foo-bar": "^1.0.0"
+    }
+    ```
+
+2. `npm i` でインストールされた foo-bar モジュールのパスを `.install.local.js` に記述し、 `npm run local:install` でコピーします
+
+    ```js
+    require("webapp2-node-tools").module.copy([
+      { from: "./node_modules/foo-bar/bundle.es6.js", to: "./app/assets/modules/foo-bar.es6.js" },
+    ]);
+    ```
+
+このようにすることで、特定のバージョンのコードを WebApp/2 ベースの WebApp でも利用可能になります。
