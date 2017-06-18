@@ -21,7 +21,7 @@ ES6 Modules スタイルでビルドされた外部モジュールを WebApp か
 
 コピーするモジュール一覧を .local.install.js に記述し、 `npm run local:install` でインストールします。
 
-[local install](local-install)を参照してください。
+[Local Install](local-install)を参照してください。
 
 
 ## npm run create:server:certificate
