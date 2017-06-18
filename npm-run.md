@@ -2,6 +2,7 @@
 
 |  npm run                | function                     |
 |-------------------------|------------------------------|
+| `npm run local:install` | モジュールをローカルにインストールします |
 | `npm run create:server:certificate` | [自己署名証明書を作成](Self-signed-certificate)します |
 | `npm run build:image`   | webapp2-nginx をビルドします |
 | `npm run remove:image`  | webapp2-nginx を削除します |
@@ -13,6 +14,15 @@
 | `npm run unwatch`       | app/lib 以下の監視を止めます |
 | `npm run eslint`        | ESLint で app/lib 以下のチェックを行います |
 | `npm run zip`           | 開発環境一式を zip に固めます |
+
+## npm run local:install
+
+WebApp で利用する外部モジュールをローカルディレクトリにコピーします。
+
+コピーするモジュール一覧を .local.install.js に記述し、 `npm run local:install` でインストールします。
+
+[.local.insta.js](local-install)を参照してください。
+
 
 ## npm run create:server:certificate
 
@@ -63,3 +73,4 @@ ESLint で app/lib 以下のチェックを行います。
 開発環境一式を zip に固めます。
 
 .git ディレクトリと、 node_modules ディレクトリは含まれません。
+
