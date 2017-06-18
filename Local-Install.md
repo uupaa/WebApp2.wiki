@@ -11,7 +11,7 @@
 モジュールの提供は以下のようにします。
 
 1. ES6 Modules スタイルでビルドしたファイルを用意します。
-    - 提供する機能を1ファイル化しファイルの拡張子を `.es6.js` にします。推奨のファイル名は `bundle.es6.js` です
+    - 提供する機能を1ファイル化し、ファイルの拡張子を `.es6.js` にします。推奨のファイル名は `bundle.es6.js` です
     - CommonJS の `module.exports + require` ではなく、ES6 の `export + import` で呼べるようにビルドします
 2. package.json に `es6js` プロパティを追加し、bundle.es6.js のパスを明記します。 例: `{ "es6js": "./bundle.es6.js" }`
 3. github に package.json と bundle.es6.js をコミットします
