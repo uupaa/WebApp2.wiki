@@ -1,4 +1,4 @@
-`npm run local:install` は外部のモジュールを WebApp 配下の指定したディレクトリにコピーします。
+`npm run local:install` は ES6 Modules スタイルでビルドされた外部モジュールを WebApp から利用可能なローカルディレクトリにコピーします。
 
 # build local installable module
 
