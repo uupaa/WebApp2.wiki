@@ -17,7 +17,7 @@
 
 ## npm run local:install
 
-WebApp で利用する外部モジュールをローカルディレクトリにコピーします。
+ES6 Modules スタイルでビルドされた外部モジュールを WebApp から利用可能なローカルディレクトリにコピーします。
 
 コピーするモジュール一覧を .local.install.js に記述し、 `npm run local:install` でインストールします。
 
