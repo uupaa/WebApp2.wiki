@@ -83,11 +83,15 @@ to にはコピー先のファイルパスを指定します。
 `require("webapp2-node-tools").module.copy(list, options)` は、第二引数 **options** を指定することでデフォルトの動作を上書きできます。
 
 ```js
-options = {
+const options = {
   json: "package.json",
   branch: "master",
   property: "es6js",
-}
+};
+
+require("webapp2-node-tools").module.copy([
+  { from: "https://github.com/owner/repo", to: "./app/assets/modules/foo.es6.js" },
+], options);
 ```
 
 | options                      | function                                        |
