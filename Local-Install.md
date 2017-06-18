@@ -1,4 +1,4 @@
-`npm run local:install` は ES6 Modules スタイルでビルドされた外部モジュールを WebApp から利用可能なローカルディレクトリにコピーします。
+`npm run local:install` コマンドを使用すると、 ES6 Modules スタイルでビルドされた外部モジュールを WebApp から利用可能なローカルディレクトリにコピーし、 `import { foo } from "..."` で利用することが可能になります。
 
 # build local installable module
 
