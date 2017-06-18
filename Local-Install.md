@@ -13,6 +13,7 @@
 1. ES6 Modules スタイルでビルドしたファイルを用意します。
     - 提供する機能を1ファイル化し、ファイルの拡張子を `.es6.js` にします。推奨のファイル名は `bundle.es6.js` です
     - CommonJS の `module.exports + require` ではなく、ES6 の `export + import` で呼べるようにビルドします
+    - ファイルの先頭部分にライセンス表記とバージョン番号を埋め込みます
 2. package.json に `es6js` プロパティを追加し、bundle.es6.js のパスを明記します
     - 例: `{ "es6js": "./bundle.es6.js" }`
 3. github に package.json と bundle.es6.js をコミットします
@@ -22,7 +23,7 @@
 
 モジュールの利用は以下のようにします。
 
-1. `.install.local.js` のリストに利用したい外部モジュールを追加し、`npm run local:install` を実行します
+1. `.install.local.js` のリストにモジュールを追加し、`npm run local:install` を実行します
 
     ```js
     require("webapp2-node-tools").module.copy([
