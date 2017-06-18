@@ -42,6 +42,6 @@
   - [CORS](CORS)
   - [FAQ](FAQ)
 - [Keywords](Keywords)
-  - [ESModules](ESModules)
+  - [ES6 Modules](ES6-Modules)
   - [Self-signed certificate](Self-signed-certificate)
  
