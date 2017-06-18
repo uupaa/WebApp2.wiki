@@ -1,6 +1,6 @@
-このエントリでは、ESModules を構成する [import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import) / [export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export) 構文や、`<script type="module">`, `<script nomodule>` 属性について説明します。
+このエントリでは、ES6 Modules を構成する [import](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/import) / [export](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/export) 構文や、`<script type="module">`, `<script nomodule>` 属性について説明します。
 
-ESModules では、import と export キーワードを使い、他の言語のようなモジュールプログラミングが可能になります。
+ES6 Modules では、import と export キーワードを使い、他の言語のようなモジュールプログラミングが可能になります。
 
 - ES6 における import / export 構文は静的解析によるチェックが行われます
 - モジュール内部では strict mode がデフォルトになります
@@ -13,14 +13,14 @@ ESModules では、import と export キーワードを使い、他の言語の�
     }
     ```
 
-ESModules をサポートするブラウザは `<script type="module">`, `<script nomodule>` 属性もサポートします。
+ES6 Modules をサポートするブラウザは `<script type="module">`, `<script nomodule>` 属性もサポートします。
 
-- `<script type="module">` は ESModules のために追加された仕様です。ESModules をサポートするブラウザは type="module" 属性が設定されている script 要素を読み込み実行します。
+- `<script type="module">` は ES6 Modules のために追加された仕様です。ES6 Modules をサポートするブラウザは type="module" 属性が設定されている script 要素を読み込み実行します。
     - type="nomodule" が設定された script 要素は defer属性が設定されているものとして動作します
     - script要素はどこからでも読み込めますが、type="module"が設定されたscript要素はCORSの影響を受けます
     - script要素はcookie付きでサーバにアクセスしますが、type="module"が設定されたscript要素はcookieを付与しません(No credentials)
     - [適切なMimeType](https://html.spec.whatwg.org/multipage/scripting.html#javascript-mime-type)がレスポンスヘッダで与えられない場合は実行に失敗します
-- `<script nomodule>` は ESModules のために追加された仕様です。ESModules をサポートするブラウザは nomodule 属性が設定されている script 要素を読み込まず、実行もしません。
+- `<script nomodule>` は ES6 Modules のために追加された仕様です。ES6 Modules をサポートするブラウザは nomodule 属性が設定されている script 要素を読み込まず、実行もしません。
 
 | Browser            | Version    | import / export | type="module" | nomodule |
 |--------------------|------------|--------------------|---------------|----------|
@@ -34,7 +34,7 @@ ESModules をサポートするブラウザは `<script type="module">`, `<scrip
 
 ## import / export syntax
 
-ESModules の import 構文は node.js の CommonJS に似せて作られました(より洗練された構文になっています)。
+ES6 Modules の import 構文は node.js の CommonJS に似せて作られました(より洗練された構文になっています)。
 
 export の方法は "default export" と "named export" の2つ存在します。
 
@@ -142,5 +142,6 @@ named export を使い export することができます。
     export default const 1;  // -> ERROR
     export default var 1;    // -> ERROR
     ```
+
 
 
