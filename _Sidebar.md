@@ -11,7 +11,7 @@
     - [debug](webapp2-nginx-debug)
 - [Devlopment](Devlopment) **(TODO)**
   - [app/index.html](index.html)
-  - [npm run local:install](npm-run#npm-localinstall)
+  - [npm run local:install](npm-run#npm-run-localinstall)
   - [npm run build:image](npm-run#npm-run-buildimage)
   - [npm run remove:image](npm-run#npm-run-removeimage)
   - [npm start](npm-run#npm-start)
