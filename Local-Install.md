@@ -105,7 +105,7 @@ require("webapp2-node-tools").module.copy([
 `{ from: "https://github.com/owner/repo/blob/master/package.json#xx_es6js" }` とすると、
 es6js の代わりに xx_es6js プロパティを参照するように指定も可能です。
 
-## 特定 Version を取得する
+## 特定の Version の外部モジュールを使用する
 
 最新のバージョンではなく、特定のバージョンの外部モジュールを取得するには以下のようにします。
 
