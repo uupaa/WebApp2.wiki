@@ -4,7 +4,7 @@
 
 bubble で ES6 のコードを ES5 に変換する際に遭遇した不具合です。
 
-1. Spread syntax `[...NodeList]` が正しく変換されない → Array.from() を使う
+1. Spread syntax `[...NodeList]` が正しく変換されない場合は Array.from() で代替えし回避します。
 
   ```js
   // source code
