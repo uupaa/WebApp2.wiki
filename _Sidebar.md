@@ -41,6 +41,7 @@
 - Troubleshooting
   - [CORS](CORS)
   - [FAQ](FAQ)
+  - [Compile Error](Compile-Error)
 - [Keywords](Keywords)
   - [ES6 Modules](ES6-Modules)
   - [Local Install](Local-Install)
