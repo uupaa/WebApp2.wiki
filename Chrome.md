@@ -2,7 +2,7 @@
 
 [Chrome Canary](https://www.google.co.jp/chrome/browser/canary.html) の Version 60 以上をインストールします。
 
-Chrome Canary は開発者向けの Chrome で、通常利用される Chrome (Chrome Stable) とは別の場所にインストールされます。
+Chrome Canary は開発者向けの特別な Chrome で、通常利用される Chrome (Chrome Stable) とは別の場所にインストールされます。
 
 インストールが終わったら ES6 Modules を有効にしてください。
 
