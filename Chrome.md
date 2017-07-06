@@ -21,6 +21,8 @@ Chrome Canary の アドレスバーに
 
 ## CORS を無効にする
 
+Chrome Canary のプロセスを全て終了させてから、以下のコマンドを実行することで、サイバーノーガード状態で Chrome Canary を起動することができます。
+
 `open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
 ## Chrome for Android と ES6 Modules
