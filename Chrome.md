@@ -4,11 +4,13 @@
 
 Chrome Canary は開発者向けの Chrome で Chrome とは別の場所にインストールされます。
 
-インストールが終わったら ESModules を有効にしてください
+インストールが終わったら ES6 Modules を有効にしてください
 
-## ESModules を有効にする
+## ES6 Modules を有効にする
 
-デフォルトの状態では ESModules は利用できません。設定を変更する必要があります。
+**ES6 Modules は Chrome 61 以降であればデフォルトで有効な状態です。以下は Chrome 60 に対する説明になります。**
+
+Chrome 60 のデフォルトの状態では ES6 Modules は利用できません。設定を変更する必要があります。
 
 Chrome Canary の アドレスバーに  
 `chrome://flags/#enable-experimental-web-platform-features`  
@@ -23,11 +25,9 @@ Chrome Canary の アドレスバーに
 
 ## Chrome for Android と ESModules
 
-ESModules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
+ES6 Modules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
 
 ## Chromium Development Calendar
 
 [Chromium Development Calendar](https://www.chromium.org/developers/calendar) によると
-Chrome Version 60 は 2017/08/01 頃に Stable チャネルで一般に配布される予定です。
-
-Stable として配布される頃には `chrome://flags/#enable-experimental-web-platform-features` の設定も不要になっているかもしれません。
+Chrome Version 61 は 2017/09/12 頃に Stable チャネルで一般に配布される予定です。
