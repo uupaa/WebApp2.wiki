@@ -43,6 +43,15 @@ if (needVendorModule) {
 }
 ```
 
+```js
+(async () => {
+  const modulePath = `./dist/modules`;
+  const Util = await import(`${modulePath}/Util.js`);
+  const { NiceClass, NiceFunction } = await import(`${modulePath}/Util.js`);
+})().catch(err => {
+});
+```
+
 ## Chrome for Android
 
 ES6 Modules は [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
