@@ -23,11 +23,13 @@ Chrome Canary の アドレスバーに
 
 Chrome Canary のプロセスを全て終了させてから、以下のコマンドを実行することで、サイバーノーガード状態で Chrome Canary を起動することができます。
 
-`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
+`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --enable-module-scripts-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
 ## Chrome for Android と ES6 Modules
 
 ES6 Modules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
+
+動的なimport (Dynamic import)は、Safari TP と Chrome Canary で試す事ができます。 Chrome の起動フラグに `--enable-module-scripts-dynamic-import` を付けることで試せます。
 
 ## Chromium Development Calendar
 
