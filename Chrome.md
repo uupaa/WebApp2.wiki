@@ -29,7 +29,7 @@ Chrome Canary のプロセスを全て終了させてから、以下のコマン
 
 ES6 Modules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
 
-動的なimport (Dynamic import)は、Safari TP と Chrome Canary で試す事ができます。 Chrome の起動フラグに `--enable-module-scripts-dynamic-import` を付けることで試せます。
+動的なimport ([Dynamic import](https://tc39.github.io/proposal-dynamic-import/))は、Safari TP と Chrome Canary で試す事ができます。 Chrome の起動フラグに `--enable-module-scripts-dynamic-import` を付けることで試せます。
 
 ## Chromium Development Calendar
 
