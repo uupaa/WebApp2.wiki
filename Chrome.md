@@ -25,11 +25,28 @@ Chrome Canary のプロセスを全て終了させてから、以下のコマン
 
 `open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --enable-module-scripts-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
-## Chrome for Android と ES6 Modules
+## Dynamic import
 
-ES6 Modules は Chrome Canary Version 60 だけではなく [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
+Dynamic import は、 Safari TP と Chrome Canary で試す事ができます。 Chrome の場合は `--enable-module-scripts-dynamic-import` をつけて起動してください。
 
-動的なimport ([Dynamic import](https://tc39.github.io/proposal-dynamic-import/))は、Safari TP と Chrome Canary で試す事ができます。 Chrome の起動フラグに `--enable-module-scripts-dynamic-import` を付けることで試せます。
+- spec: https://tc39.github.io/proposal-dynamic-import/
+- how to use: http://2ality.com/2017/01/import-operator.html
+
+```js
+if (needVendorModule) {
+  let moduleFooURL = `//example.com/module/foo.js`;
+
+  import(moduleFooURL).then(Foo => {
+    let foo = new Foo();
+  }).catch(err => {
+  });
+}
+```
+
+## Chrome for Android
+
+ES6 Modules は [Chrome for Android](https://play.google.com/store/apps/details?id=com.chrome.canary&hl=ja) でも動作します。
+
 
 ## Chromium Development Calendar
 
