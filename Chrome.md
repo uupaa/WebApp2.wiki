@@ -23,11 +23,11 @@ Chrome Canary の アドレスバーに
 
 Chrome Canary のプロセスを全て終了させてから、以下のコマンドを実行することで、サイバーノーガード状態で Chrome Canary を起動することができます。
 
-`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --enable-module-scripts-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
+`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt--enable-module-scripts-dynamic-import --harmony-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
 ## Dynamic import
 
-Dynamic import は、 Safari TP と Chrome Canary で試す事ができます。 Chrome の場合は `--enable-module-scripts-dynamic-import` をつけて起動してください。
+Dynamic import は、 Safari TP と Chrome Canary で試す事ができます。 Chrome の場合は `--enable-module-scripts-dynamic-import` と ` --harmony-dynamic-import` をつけて起動してください。
 
 - spec: https://tc39.github.io/proposal-dynamic-import/
 - how to use: http://2ality.com/2017/01/import-operator.html
