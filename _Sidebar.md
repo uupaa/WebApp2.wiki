@@ -36,7 +36,7 @@
     - [app.init](App.js#appinit)
   - [AppMain.js](AppMain)
 - Idioms
-  - [GlobalObject](GlobalObject)
+  - [Global Object](Global-Object)
   - [Runtime Detection](Runtime-Detection)
 - Troubleshooting
   - [CORS](CORS)
