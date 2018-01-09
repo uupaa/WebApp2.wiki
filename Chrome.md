@@ -23,7 +23,7 @@ Chrome Canary の アドレスバーに
 
 Chrome Canary のプロセスを全て終了させてから、以下のコマンドを実行することで、サイバーノーガード状態で Chrome Canary を起動することができます。
 
-`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt--enable-module-scripts-dynamic-import --harmony-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
+`open -a Google\ Chrome\ Canary --args --allow-cross-origin-auth-prompt --enable-module-scripts-dynamic-import --harmony-dynamic-import --disable-web-security --user-data-dir ~/ --flag-switches-begin --enable-experimental-web-platform-features --flag-switches-end`
 
 ## Dynamic import
 
